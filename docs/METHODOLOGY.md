@@ -146,3 +146,19 @@ the fuzz leak count, or the test fails.
   answered 429, or 503 with Retry-After, is shed for the webhook class too, and the gateway retries it on its fixed
   provider schedule. Each step also reports how many payment events were never delivered after every retry. Deliveries
   recorded before Dec 25 have no Retry-After, so their 503s stay failures.
+- **Race runs are judged on whether each race really ran (Dec 26).** Every racing cart is built in `setup()`, one after
+  another, and handed to its VU with its session cookies and shopper address. Each attempt records won, lost (a refusal
+  the adapter names by code or message), shed, engine error or never raced, and `report.py` marks a race run invalid
+  when a scenario did not test what it claims (details in ARCHITECTURE, Races). Race runs before Dec 26 recorded every
+  attempt without an order as lost: on re-judging, Cartwright's restock had never run, EverShop's double capture had
+  never run, and WooCommerce's last-units buyers mostly never got a cart.
+- **Calibration uses only probes measured on held steps (Dec 26).** A probe that held no step used to be measured over
+  all its steps, where journeys abort after a request or two, and pooled recalibration weighted probes by iteration
+  count, so an overloaded probe, with thousands of iterations on its upper steps, outweighed every held probe and each
+  recalibration landed back near 1 request per browse journey. A full-scale Saleor campaign probed three times in a row
+  against a calibration of 1.06 while measuring 4.54. The same Saleor probe on smoke data, measured both ways: 4.72
+  requests per browse journey over its two held steps (174 journeys), 1.22 over all eight steps (14,353 journeys). A probe that
+  holds no step is now measured on its first step only and marked as such, and only probes measured on held steps are
+  pooled. With that, the smoke Saleor probe loop converged at the first recalibration (calibrated probe valid, knee
+  16 req/s offered). Saleor's, Medusa's, Vendure's and EverShop's committed calibrations predate the Dec 25 browse change
+  (browse about 1.0): the first probe of a campaign runs with them and re-calibrates.

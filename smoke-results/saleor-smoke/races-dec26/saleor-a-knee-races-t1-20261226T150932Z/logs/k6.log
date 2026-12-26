@@ -1,0 +1,976 @@
+time="2026-12-26T15:16:52Z" level=warning msg="[fail] payment_gateway POST http://127.0.0.1:9099/v1/intents/pi_00000120/confirm -> 500 {\"error\":{\"code\":\"gateway_error\"}}" source=console
+time="2026-12-26T15:16:55Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/graphql/\": request timeout"
+time="2026-12-26T15:16:55Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 0 null" source=console
+time="2026-12-26T15:16:55Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/graphql/\": request timeout"
+time="2026-12-26T15:16:55Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 0 null" source=console
+time="2026-12-26T15:16:55Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/graphql/\": request timeout"
+time="2026-12-26T15:16:55Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 0 null" source=console
+time="2026-12-26T15:16:55Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/graphql/\": request timeout"
+time="2026-12-26T15:16:55Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 0 null" source=console
+time="2026-12-26T15:16:55Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/graphql/\": request timeout"
+time="2026-12-26T15:16:55Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 0 null" source=console
+time="2026-12-26T15:16:55Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/graphql/\": request timeout"
+time="2026-12-26T15:16:55Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 0 null" source=console
+time="2026-12-26T15:16:55Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/graphql/\": request timeout"
+time="2026-12-26T15:16:55Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 0 null" source=console
+time="2026-12-26T15:16:55Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/graphql/\": request timeout"
+time="2026-12-26T15:16:55Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 0 null" source=console
+time="2026-12-26T15:16:55Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/graphql/\": request timeout"
+time="2026-12-26T15:16:55Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 0 null" source=console
+time="2026-12-26T15:16:55Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/graphql/\": request timeout"
+time="2026-12-26T15:16:55Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 0 null" source=console
+time="2026-12-26T15:16:55Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/graphql/\": request timeout"
+time="2026-12-26T15:16:55Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 0 null" source=console
+time="2026-12-26T15:16:55Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/graphql/\": request timeout"
+time="2026-12-26T15:16:55Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 0 null" source=console
+time="2026-12-26T15:16:55Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/graphql/\": request timeout"
+time="2026-12-26T15:16:55Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 0 null" source=console
+time="2026-12-26T15:16:55Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/graphql/\": request timeout"
+time="2026-12-26T15:16:55Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 0 null" source=console
+time="2026-12-26T15:16:55Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/graphql/\": request timeout"
+time="2026-12-26T15:16:55Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 0 null" source=console
+time="2026-12-26T15:16:55Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/graphql/\": request timeout"
+time="2026-12-26T15:16:55Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 0 null" source=console
+time="2026-12-26T15:16:55Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/graphql/\": request timeout"
+time="2026-12-26T15:16:55Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 0 null" source=console
+time="2026-12-26T15:16:55Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/graphql/\": request timeout"
+time="2026-12-26T15:16:55Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 0 null" source=console
+time="2026-12-26T15:16:55Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/graphql/\": request timeout"
+time="2026-12-26T15:16:55Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 0 null" source=console
+time="2026-12-26T15:16:55Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/graphql/\": request timeout"
+time="2026-12-26T15:16:55Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 0 null" source=console
+time="2026-12-26T15:16:55Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/graphql/\": request timeout"
+time="2026-12-26T15:16:55Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 0 null" source=console
+time="2026-12-26T15:16:55Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/graphql/\": request timeout"
+time="2026-12-26T15:16:55Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 0 null" source=console
+time="2026-12-26T15:16:55Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/graphql/\": request timeout"
+time="2026-12-26T15:16:55Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 0 null" source=console
+time="2026-12-26T15:16:55Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/graphql/\": request timeout"
+time="2026-12-26T15:16:55Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 0 null" source=console
+time="2026-12-26T15:16:55Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/graphql/\": request timeout"
+time="2026-12-26T15:16:55Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 0 null" source=console
+time="2026-12-26T15:16:55Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/graphql/\": request timeout"
+time="2026-12-26T15:16:55Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 0 null" source=console
+time="2026-12-26T15:16:55Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/graphql/\": request timeout"
+time="2026-12-26T15:16:55Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 0 null" source=console
+time="2026-12-26T15:16:55Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/graphql/\": request timeout"
+time="2026-12-26T15:16:55Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 0 null" source=console
+time="2026-12-26T15:16:55Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/graphql/\": request timeout"
+time="2026-12-26T15:16:55Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 0 null" source=console
+time="2026-12-26T15:16:55Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/graphql/\": request timeout"
+time="2026-12-26T15:16:55Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 0 null" source=console
+time="2026-12-26T15:16:55Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/graphql/\": request timeout"
+time="2026-12-26T15:16:55Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 0 null" source=console
+time="2026-12-26T15:16:55Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/graphql/\": request timeout"
+time="2026-12-26T15:16:55Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 0 null" source=console
+time="2026-12-26T15:16:55Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/graphql/\": request timeout"
+time="2026-12-26T15:16:55Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 0 null" source=console
+time="2026-12-26T15:16:55Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/graphql/\": request timeout"
+time="2026-12-26T15:16:55Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 0 null" source=console
+time="2026-12-26T15:16:55Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/graphql/\": request timeout"
+time="2026-12-26T15:16:55Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 0 null" source=console
+time="2026-12-26T15:16:55Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/graphql/\": request timeout"
+time="2026-12-26T15:16:55Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 0 null" source=console
+time="2026-12-26T15:16:55Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/graphql/\": request timeout"
+time="2026-12-26T15:16:55Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 0 null" source=console
+time="2026-12-26T15:16:55Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/graphql/\": request timeout"
+time="2026-12-26T15:16:55Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 0 null" source=console
+time="2026-12-26T15:16:55Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/graphql/\": request timeout"
+time="2026-12-26T15:16:55Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 0 null" source=console
+time="2026-12-26T15:16:55Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/graphql/\": request timeout"
+time="2026-12-26T15:16:55Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 0 null" source=console
+time="2026-12-26T15:16:55Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/graphql/\": request timeout"
+time="2026-12-26T15:16:55Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 0 null" source=console
+time="2026-12-26T15:16:55Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/graphql/\": request timeout"
+time="2026-12-26T15:16:55Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 0 null" source=console
+time="2026-12-26T15:16:55Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/graphql/\": request timeout"
+time="2026-12-26T15:16:55Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 0 null" source=console
+time="2026-12-26T15:16:55Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/graphql/\": request timeout"
+time="2026-12-26T15:16:55Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 0 null" source=console
+time="2026-12-26T15:16:55Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/graphql/\": request timeout"
+time="2026-12-26T15:16:55Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 0 null" source=console
+time="2026-12-26T15:16:55Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/graphql/\": request timeout"
+time="2026-12-26T15:16:55Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 0 null" source=console
+time="2026-12-26T15:16:55Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/graphql/\": request timeout"
+time="2026-12-26T15:16:55Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 0 null" source=console
+time="2026-12-26T15:16:55Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/graphql/\": request timeout"
+time="2026-12-26T15:16:55Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 0 null" source=console
+time="2026-12-26T15:16:55Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/graphql/\": request timeout"
+time="2026-12-26T15:16:55Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 0 null" source=console
+time="2026-12-26T15:16:55Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/graphql/\": request timeout"
+time="2026-12-26T15:16:55Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 0 null" source=console
+time="2026-12-26T15:16:55Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/graphql/\": request timeout"
+time="2026-12-26T15:16:55Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 0 null" source=console
+time="2026-12-26T15:16:55Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/graphql/\": request timeout"
+time="2026-12-26T15:16:55Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 0 null" source=console
+time="2026-12-26T15:16:55Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/graphql/\": request timeout"
+time="2026-12-26T15:16:55Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 0 null" source=console
+time="2026-12-26T15:16:55Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/graphql/\": request timeout"
+time="2026-12-26T15:16:55Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 0 null" source=console
+time="2026-12-26T15:16:55Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/graphql/\": request timeout"
+time="2026-12-26T15:16:55Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 0 null" source=console
+time="2026-12-26T15:16:55Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/graphql/\": request timeout"
+time="2026-12-26T15:16:55Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 0 null" source=console
+time="2026-12-26T15:16:55Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/graphql/\": request timeout"
+time="2026-12-26T15:16:55Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 0 null" source=console
+time="2026-12-26T15:16:55Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/graphql/\": request timeout"
+time="2026-12-26T15:16:55Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 0 null" source=console
+time="2026-12-26T15:16:55Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/graphql/\": request timeout"
+time="2026-12-26T15:16:55Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 0 null" source=console
+time="2026-12-26T15:16:55Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/graphql/\": request timeout"
+time="2026-12-26T15:16:55Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 0 null" source=console
+time="2026-12-26T15:16:55Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/graphql/\": request timeout"
+time="2026-12-26T15:16:55Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 0 null" source=console
+time="2026-12-26T15:16:55Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/graphql/\": request timeout"
+time="2026-12-26T15:16:55Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 0 null" source=console
+time="2026-12-26T15:16:55Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/graphql/\": request timeout"
+time="2026-12-26T15:16:55Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 0 null" source=console
+time="2026-12-26T15:16:55Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/graphql/\": request timeout"
+time="2026-12-26T15:16:55Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 0 null" source=console
+time="2026-12-26T15:16:55Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/graphql/\": request timeout"
+time="2026-12-26T15:16:55Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 0 null" source=console
+time="2026-12-26T15:16:55Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/graphql/\": request timeout"
+time="2026-12-26T15:16:55Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 0 null" source=console
+time="2026-12-26T15:16:55Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/graphql/\": request timeout"
+time="2026-12-26T15:16:55Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 0 null" source=console
+time="2026-12-26T15:16:55Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/graphql/\": request timeout"
+time="2026-12-26T15:16:55Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 0 null" source=console
+time="2026-12-26T15:16:55Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/graphql/\": request timeout"
+time="2026-12-26T15:16:55Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 0 null" source=console
+time="2026-12-26T15:16:55Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/graphql/\": request timeout"
+time="2026-12-26T15:16:55Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 0 null" source=console
+time="2026-12-26T15:16:55Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/graphql/\": request timeout"
+time="2026-12-26T15:16:55Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 0 null" source=console
+time="2026-12-26T15:16:55Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/graphql/\": request timeout"
+time="2026-12-26T15:16:55Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 0 null" source=console
+time="2026-12-26T15:16:55Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/graphql/\": request timeout"
+time="2026-12-26T15:16:55Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 0 null" source=console
+time="2026-12-26T15:16:55Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/graphql/\": request timeout"
+time="2026-12-26T15:16:55Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 0 null" source=console
+time="2026-12-26T15:16:55Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/graphql/\": request timeout"
+time="2026-12-26T15:16:55Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 0 null" source=console
+time="2026-12-26T15:16:55Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/graphql/\": request timeout"
+time="2026-12-26T15:16:55Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 0 null" source=console
+time="2026-12-26T15:16:55Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/graphql/\": request timeout"
+time="2026-12-26T15:16:55Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 0 null" source=console
+time="2026-12-26T15:16:55Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/graphql/\": request timeout"
+time="2026-12-26T15:16:55Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 0 null" source=console
+time="2026-12-26T15:16:55Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/graphql/\": request timeout"
+time="2026-12-26T15:16:55Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 0 null" source=console
+time="2026-12-26T15:16:55Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/graphql/\": request timeout"
+time="2026-12-26T15:16:55Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 0 null" source=console
+time="2026-12-26T15:16:55Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/graphql/\": request timeout"
+time="2026-12-26T15:16:55Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 0 null" source=console
+time="2026-12-26T15:16:55Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/graphql/\": request timeout"
+time="2026-12-26T15:16:55Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 0 null" source=console
+time="2026-12-26T15:16:55Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/graphql/\": request timeout"
+time="2026-12-26T15:16:55Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 0 null" source=console
+time="2026-12-26T15:16:55Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/graphql/\": request timeout"
+time="2026-12-26T15:16:55Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 0 null" source=console
+time="2026-12-26T15:16:55Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/graphql/\": request timeout"
+time="2026-12-26T15:16:55Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 0 null" source=console
+time="2026-12-26T15:16:55Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/graphql/\": request timeout"
+time="2026-12-26T15:16:55Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 0 null" source=console
+time="2026-12-26T15:16:55Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/graphql/\": request timeout"
+time="2026-12-26T15:16:55Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 0 null" source=console
+time="2026-12-26T15:16:55Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/graphql/\": request timeout"
+time="2026-12-26T15:16:55Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 0 null" source=console
+time="2026-12-26T15:16:55Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/graphql/\": request timeout"
+time="2026-12-26T15:16:55Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 0 null" source=console
+time="2026-12-26T15:16:55Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/graphql/\": request timeout"
+time="2026-12-26T15:16:55Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 0 null" source=console
+time="2026-12-26T15:16:55Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/graphql/\": request timeout"
+time="2026-12-26T15:16:55Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 0 null" source=console
+time="2026-12-26T15:16:55Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/graphql/\": request timeout"
+time="2026-12-26T15:16:55Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 0 null" source=console
+time="2026-12-26T15:16:57Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/graphql/\": request timeout"
+time="2026-12-26T15:16:57Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 0 null" source=console
+time="2026-12-26T15:16:57Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/graphql/\": request timeout"
+time="2026-12-26T15:16:57Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 0 null" source=console
+time="2026-12-26T15:16:58Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/graphql/\": request timeout"
+time="2026-12-26T15:16:58Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 0 null" source=console
+time="2026-12-26T15:16:58Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/graphql/\": request timeout"
+time="2026-12-26T15:16:58Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 0 null" source=console
+time="2026-12-26T15:16:58Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/graphql/\": request timeout"
+time="2026-12-26T15:16:58Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 0 null" source=console
+time="2026-12-26T15:16:58Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/graphql/\": request timeout"
+time="2026-12-26T15:16:58Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 0 null" source=console
+time="2026-12-26T15:16:58Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/graphql/\": request timeout"
+time="2026-12-26T15:16:58Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 0 null" source=console
+time="2026-12-26T15:16:58Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/graphql/\": request timeout"
+time="2026-12-26T15:16:58Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 0 null" source=console
+time="2026-12-26T15:16:58Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/graphql/\": request timeout"
+time="2026-12-26T15:16:58Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 0 null" source=console
+time="2026-12-26T15:16:59Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/graphql/\": request timeout"
+time="2026-12-26T15:16:59Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 0 null" source=console
+time="2026-12-26T15:16:59Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/graphql/\": request timeout"
+time="2026-12-26T15:16:59Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 0 null" source=console
+time="2026-12-26T15:16:59Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/graphql/\": request timeout"
+time="2026-12-26T15:16:59Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 0 null" source=console
+time="2026-12-26T15:16:59Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/graphql/\": request timeout"
+time="2026-12-26T15:16:59Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 0 null" source=console
+time="2026-12-26T15:16:59Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/graphql/\": request timeout"
+time="2026-12-26T15:16:59Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 0 null" source=console
+time="2026-12-26T15:16:59Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/graphql/\": request timeout"
+time="2026-12-26T15:16:59Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 0 null" source=console
+time="2026-12-26T15:16:59Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/graphql/\": request timeout"
+time="2026-12-26T15:16:59Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 0 null" source=console
+time="2026-12-26T15:16:59Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/graphql/\": request timeout"
+time="2026-12-26T15:16:59Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 0 null" source=console
+time="2026-12-26T15:16:59Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 200 {\"errors\": [{\"message\": \"Internal Server Error\", \"locations\": [{\"line\": 1, \"column\": 34}], \"path\": [\"transactionProcess\"], \"extensions\": {\"exception\": {\"code\": \"OperationalError\"}}}, {\"message\": \"Internal Server Error\", \"locations\": [{\"line\": 1, \"column\": 108}], \"path\": [\"checkoutComplete\"], \"extens" source=console
+time="2026-12-26T15:16:59Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/graphql/\": request timeout"
+time="2026-12-26T15:16:59Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 0 null" source=console
+time="2026-12-26T15:16:59Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/graphql/\": request timeout"
+time="2026-12-26T15:16:59Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 0 null" source=console
+time="2026-12-26T15:16:59Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/graphql/\": request timeout"
+time="2026-12-26T15:16:59Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 0 null" source=console
+time="2026-12-26T15:16:59Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/graphql/\": request timeout"
+time="2026-12-26T15:16:59Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 0 null" source=console
+time="2026-12-26T15:16:59Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/graphql/\": request timeout"
+time="2026-12-26T15:16:59Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 0 null" source=console
+time="2026-12-26T15:16:59Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/graphql/\": request timeout"
+time="2026-12-26T15:16:59Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 0 null" source=console
+time="2026-12-26T15:16:59Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/graphql/\": request timeout"
+time="2026-12-26T15:16:59Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 0 null" source=console
+time="2026-12-26T15:16:59Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/graphql/\": request timeout"
+time="2026-12-26T15:16:59Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 0 null" source=console
+time="2026-12-26T15:16:59Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/graphql/\": request timeout"
+time="2026-12-26T15:16:59Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 0 null" source=console
+time="2026-12-26T15:16:59Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/graphql/\": request timeout"
+time="2026-12-26T15:16:59Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 0 null" source=console
+time="2026-12-26T15:17:00Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/graphql/\": request timeout"
+time="2026-12-26T15:17:00Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 0 null" source=console
+time="2026-12-26T15:17:00Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/graphql/\": request timeout"
+time="2026-12-26T15:17:00Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 0 null" source=console
+time="2026-12-26T15:17:00Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 200 {\"errors\": [{\"message\": \"Internal Server Error\", \"locations\": [{\"line\": 1, \"column\": 34}], \"path\": [\"transactionProcess\"], \"extensions\": {\"exception\": {\"code\": \"OperationalError\"}}}, {\"message\": \"Internal Server Error\", \"locations\": [{\"line\": 1, \"column\": 108}], \"path\": [\"checkoutComplete\"], \"extens" source=console
+time="2026-12-26T15:17:00Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 200 {\"errors\": [{\"message\": \"Internal Server Error\", \"locations\": [{\"line\": 1, \"column\": 34}], \"path\": [\"transactionProcess\"], \"extensions\": {\"exception\": {\"code\": \"OperationalError\"}}}, {\"message\": \"Internal Server Error\", \"locations\": [{\"line\": 1, \"column\": 108}], \"path\": [\"checkoutComplete\"], \"extens" source=console
+time="2026-12-26T15:17:00Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/graphql/\": request timeout"
+time="2026-12-26T15:17:00Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 0 null" source=console
+time="2026-12-26T15:17:00Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 200 {\"errors\": [{\"message\": \"Internal Server Error\", \"locations\": [{\"line\": 1, \"column\": 34}], \"path\": [\"transactionProcess\"], \"extensions\": {\"exception\": {\"code\": \"OperationalError\"}}}, {\"message\": \"Internal Server Error\", \"locations\": [{\"line\": 1, \"column\": 108}], \"path\": [\"checkoutComplete\"], \"extens" source=console
+time="2026-12-26T15:17:00Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/graphql/\": request timeout"
+time="2026-12-26T15:17:00Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 0 null" source=console
+time="2026-12-26T15:17:00Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 200 {\"errors\": [{\"message\": \"Internal Server Error\", \"locations\": [{\"line\": 1, \"column\": 34}], \"path\": [\"transactionProcess\"], \"extensions\": {\"exception\": {\"code\": \"OperationalError\"}}}, {\"message\": \"Internal Server Error\", \"locations\": [{\"line\": 1, \"column\": 108}], \"path\": [\"checkoutComplete\"], \"extens" source=console
+time="2026-12-26T15:17:00Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/graphql/\": request timeout"
+time="2026-12-26T15:17:00Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 0 null" source=console
+time="2026-12-26T15:17:00Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 200 {\"errors\": [{\"message\": \"Internal Server Error\", \"locations\": [{\"line\": 1, \"column\": 34}], \"path\": [\"transactionProcess\"], \"extensions\": {\"exception\": {\"code\": \"OperationalError\"}}}, {\"message\": \"Internal Server Error\", \"locations\": [{\"line\": 1, \"column\": 108}], \"path\": [\"checkoutComplete\"], \"extens" source=console
+time="2026-12-26T15:17:00Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/graphql/\": request timeout"
+time="2026-12-26T15:17:00Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 0 null" source=console
+time="2026-12-26T15:17:00Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 200 {\"errors\": [{\"message\": \"Internal Server Error\", \"locations\": [{\"line\": 1, \"column\": 34}], \"path\": [\"transactionProcess\"], \"extensions\": {\"exception\": {\"code\": \"OperationalError\"}}}, {\"message\": \"Internal Server Error\", \"locations\": [{\"line\": 1, \"column\": 108}], \"path\": [\"checkoutComplete\"], \"extens" source=console
+time="2026-12-26T15:17:00Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 200 {\"errors\": [{\"message\": \"Internal Server Error\", \"locations\": [{\"line\": 1, \"column\": 34}], \"path\": [\"transactionProcess\"], \"extensions\": {\"exception\": {\"code\": \"OperationalError\"}}}, {\"message\": \"Internal Server Error\", \"locations\": [{\"line\": 1, \"column\": 108}], \"path\": [\"checkoutComplete\"], \"extens" source=console
+time="2026-12-26T15:17:00Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/graphql/\": request timeout"
+time="2026-12-26T15:17:00Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 0 null" source=console
+time="2026-12-26T15:17:00Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/graphql/\": request timeout"
+time="2026-12-26T15:17:00Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 0 null" source=console
+time="2026-12-26T15:17:00Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/graphql/\": request timeout"
+time="2026-12-26T15:17:00Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 0 null" source=console
+time="2026-12-26T15:17:00Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/graphql/\": request timeout"
+time="2026-12-26T15:17:00Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 0 null" source=console
+time="2026-12-26T15:17:00Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/graphql/\": request timeout"
+time="2026-12-26T15:17:00Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 0 null" source=console
+time="2026-12-26T15:17:00Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/graphql/\": request timeout"
+time="2026-12-26T15:17:00Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 0 null" source=console
+time="2026-12-26T15:17:00Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/graphql/\": request timeout"
+time="2026-12-26T15:17:00Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 0 null" source=console
+time="2026-12-26T15:17:00Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/graphql/\": request timeout"
+time="2026-12-26T15:17:00Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 0 null" source=console
+time="2026-12-26T15:17:01Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/graphql/\": request timeout"
+time="2026-12-26T15:17:01Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 0 null" source=console
+time="2026-12-26T15:17:01Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/graphql/\": request timeout"
+time="2026-12-26T15:17:01Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 0 null" source=console
+time="2026-12-26T15:17:01Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/graphql/\": request timeout"
+time="2026-12-26T15:17:01Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 0 null" source=console
+time="2026-12-26T15:17:01Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/graphql/\": request timeout"
+time="2026-12-26T15:17:01Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 0 null" source=console
+time="2026-12-26T15:17:01Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/graphql/\": request timeout"
+time="2026-12-26T15:17:01Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 0 null" source=console
+time="2026-12-26T15:17:01Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 200 {\"errors\": [{\"message\": \"Internal Server Error\", \"locations\": [{\"line\": 1, \"column\": 34}], \"path\": [\"transactionProcess\"], \"extensions\": {\"exception\": {\"code\": \"OperationalError\"}}}, {\"message\": \"Internal Server Error\", \"locations\": [{\"line\": 1, \"column\": 108}], \"path\": [\"checkoutComplete\"], \"extens" source=console
+time="2026-12-26T15:17:01Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/graphql/\": request timeout"
+time="2026-12-26T15:17:01Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 0 null" source=console
+time="2026-12-26T15:17:01Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/graphql/\": request timeout"
+time="2026-12-26T15:17:01Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 0 null" source=console
+time="2026-12-26T15:17:01Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/graphql/\": request timeout"
+time="2026-12-26T15:17:01Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 0 null" source=console
+time="2026-12-26T15:17:01Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/graphql/\": request timeout"
+time="2026-12-26T15:17:01Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 0 null" source=console
+time="2026-12-26T15:17:01Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/graphql/\": request timeout"
+time="2026-12-26T15:17:01Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 0 null" source=console
+time="2026-12-26T15:17:01Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/graphql/\": request timeout"
+time="2026-12-26T15:17:01Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 0 null" source=console
+time="2026-12-26T15:17:01Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/graphql/\": request timeout"
+time="2026-12-26T15:17:01Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 0 null" source=console
+time="2026-12-26T15:17:01Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/graphql/\": request timeout"
+time="2026-12-26T15:17:01Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 0 null" source=console
+time="2026-12-26T15:17:01Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/graphql/\": request timeout"
+time="2026-12-26T15:17:01Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 0 null" source=console
+time="2026-12-26T15:17:01Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/graphql/\": request timeout"
+time="2026-12-26T15:17:01Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 0 null" source=console
+time="2026-12-26T15:17:01Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/graphql/\": request timeout"
+time="2026-12-26T15:17:01Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 0 null" source=console
+time="2026-12-26T15:17:01Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/graphql/\": request timeout"
+time="2026-12-26T15:17:01Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 0 null" source=console
+time="2026-12-26T15:17:01Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/graphql/\": request timeout"
+time="2026-12-26T15:17:01Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 0 null" source=console
+time="2026-12-26T15:17:02Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/graphql/\": request timeout"
+time="2026-12-26T15:17:02Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 0 null" source=console
+time="2026-12-26T15:17:02Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/graphql/\": request timeout"
+time="2026-12-26T15:17:02Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 0 null" source=console
+time="2026-12-26T15:17:02Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/graphql/\": request timeout"
+time="2026-12-26T15:17:02Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 0 null" source=console
+time="2026-12-26T15:17:02Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/graphql/\": request timeout"
+time="2026-12-26T15:17:02Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 0 null" source=console
+time="2026-12-26T15:17:02Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/graphql/\": request timeout"
+time="2026-12-26T15:17:02Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 0 null" source=console
+time="2026-12-26T15:17:02Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/graphql/\": request timeout"
+time="2026-12-26T15:17:02Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 0 null" source=console
+time="2026-12-26T15:17:02Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/graphql/\": request timeout"
+time="2026-12-26T15:17:02Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 0 null" source=console
+time="2026-12-26T15:17:02Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/graphql/\": request timeout"
+time="2026-12-26T15:17:02Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 0 null" source=console
+time="2026-12-26T15:17:02Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/graphql/\": request timeout"
+time="2026-12-26T15:17:02Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 0 null" source=console
+time="2026-12-26T15:17:02Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/graphql/\": request timeout"
+time="2026-12-26T15:17:02Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 0 null" source=console
+time="2026-12-26T15:17:02Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/graphql/\": request timeout"
+time="2026-12-26T15:17:02Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 0 null" source=console
+time="2026-12-26T15:17:02Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/graphql/\": request timeout"
+time="2026-12-26T15:17:02Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 0 null" source=console
+time="2026-12-26T15:17:02Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/graphql/\": request timeout"
+time="2026-12-26T15:17:02Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 0 null" source=console
+time="2026-12-26T15:17:02Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/graphql/\": request timeout"
+time="2026-12-26T15:17:02Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 0 null" source=console
+time="2026-12-26T15:17:02Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/graphql/\": request timeout"
+time="2026-12-26T15:17:02Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 0 null" source=console
+time="2026-12-26T15:17:02Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/graphql/\": request timeout"
+time="2026-12-26T15:17:02Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 0 null" source=console
+time="2026-12-26T15:17:02Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/graphql/\": request timeout"
+time="2026-12-26T15:17:02Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 0 null" source=console
+time="2026-12-26T15:17:02Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/graphql/\": request timeout"
+time="2026-12-26T15:17:02Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 0 null" source=console
+time="2026-12-26T15:17:02Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/graphql/\": request timeout"
+time="2026-12-26T15:17:02Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 0 null" source=console
+time="2026-12-26T15:17:02Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/graphql/\": request timeout"
+time="2026-12-26T15:17:02Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 0 null" source=console
+time="2026-12-26T15:17:02Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/graphql/\": request timeout"
+time="2026-12-26T15:17:02Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 0 null" source=console
+time="2026-12-26T15:17:02Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/graphql/\": request timeout"
+time="2026-12-26T15:17:02Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 0 null" source=console
+time="2026-12-26T15:17:02Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/graphql/\": request timeout"
+time="2026-12-26T15:17:02Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 0 null" source=console
+time="2026-12-26T15:17:02Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/graphql/\": request timeout"
+time="2026-12-26T15:17:02Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 0 null" source=console
+time="2026-12-26T15:17:02Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/graphql/\": request timeout"
+time="2026-12-26T15:17:02Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 0 null" source=console
+time="2026-12-26T15:17:02Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/graphql/\": request timeout"
+time="2026-12-26T15:17:02Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 0 null" source=console
+time="2026-12-26T15:17:02Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/graphql/\": request timeout"
+time="2026-12-26T15:17:02Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 0 null" source=console
+time="2026-12-26T15:17:02Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/graphql/\": request timeout"
+time="2026-12-26T15:17:02Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 0 null" source=console
+time="2026-12-26T15:17:02Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/graphql/\": request timeout"
+time="2026-12-26T15:17:02Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 0 null" source=console
+time="2026-12-26T15:17:03Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/graphql/\": request timeout"
+time="2026-12-26T15:17:03Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 0 null" source=console
+time="2026-12-26T15:17:03Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/graphql/\": request timeout"
+time="2026-12-26T15:17:03Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 0 null" source=console
+time="2026-12-26T15:17:03Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/graphql/\": request timeout"
+time="2026-12-26T15:17:03Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 0 null" source=console
+time="2026-12-26T15:17:03Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/graphql/\": request timeout"
+time="2026-12-26T15:17:03Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 0 null" source=console
+time="2026-12-26T15:17:03Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/graphql/\": request timeout"
+time="2026-12-26T15:17:03Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 0 null" source=console
+time="2026-12-26T15:17:04Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/graphql/\": request timeout"
+time="2026-12-26T15:17:04Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 0 null" source=console
+time="2026-12-26T15:17:04Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/graphql/\": request timeout"
+time="2026-12-26T15:17:04Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 0 null" source=console
+time="2026-12-26T15:17:04Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/graphql/\": request timeout"
+time="2026-12-26T15:17:04Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 0 null" source=console
+time="2026-12-26T15:17:04Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/graphql/\": request timeout"
+time="2026-12-26T15:17:04Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 0 null" source=console
+time="2026-12-26T15:17:04Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/graphql/\": request timeout"
+time="2026-12-26T15:17:04Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 0 null" source=console
+time="2026-12-26T15:17:05Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/graphql/\": request timeout"
+time="2026-12-26T15:17:05Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 0 null" source=console
+time="2026-12-26T15:19:21Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:9099/v1/intents/pi_00000212/confirm\": EOF"
+time="2026-12-26T15:19:21Z" level=warning msg="[fail] payment_gateway POST http://127.0.0.1:9099/v1/intents/pi_00000212/confirm -> 0 null" source=console
+time="2026-12-26T15:19:21Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:9099/v1/intents/pi_00000211/confirm\": read tcp 127.0.0.1:58740->127.0.0.1:9099: read: connection reset by peer"
+time="2026-12-26T15:19:21Z" level=warning msg="[fail] payment_gateway POST http://127.0.0.1:9099/v1/intents/pi_00000211/confirm -> 0 null" source=console
+time="2026-12-26T15:19:25Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/graphql/\": request timeout"
+time="2026-12-26T15:19:25Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 0 null" source=console
+time="2026-12-26T15:19:25Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/graphql/\": request timeout"
+time="2026-12-26T15:19:25Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 0 null" source=console
+time="2026-12-26T15:19:25Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/graphql/\": request timeout"
+time="2026-12-26T15:19:25Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 0 null" source=console
+time="2026-12-26T15:19:25Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/graphql/\": request timeout"
+time="2026-12-26T15:19:25Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 0 null" source=console
+time="2026-12-26T15:19:25Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/graphql/\": request timeout"
+time="2026-12-26T15:19:25Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 0 null" source=console
+time="2026-12-26T15:19:25Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/graphql/\": request timeout"
+time="2026-12-26T15:19:25Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 0 null" source=console
+time="2026-12-26T15:19:25Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/graphql/\": request timeout"
+time="2026-12-26T15:19:25Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 0 null" source=console
+time="2026-12-26T15:19:25Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/graphql/\": request timeout"
+time="2026-12-26T15:19:25Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 0 null" source=console
+time="2026-12-26T15:19:25Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/graphql/\": request timeout"
+time="2026-12-26T15:19:25Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 0 null" source=console
+time="2026-12-26T15:19:25Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/graphql/\": request timeout"
+time="2026-12-26T15:19:25Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 0 null" source=console
+time="2026-12-26T15:19:25Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/graphql/\": request timeout"
+time="2026-12-26T15:19:25Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 0 null" source=console
+time="2026-12-26T15:19:25Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/graphql/\": request timeout"
+time="2026-12-26T15:19:25Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 0 null" source=console
+time="2026-12-26T15:19:25Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/graphql/\": request timeout"
+time="2026-12-26T15:19:25Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 0 null" source=console
+time="2026-12-26T15:19:25Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/graphql/\": request timeout"
+time="2026-12-26T15:19:25Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 0 null" source=console
+time="2026-12-26T15:19:25Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/graphql/\": request timeout"
+time="2026-12-26T15:19:25Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 0 null" source=console
+time="2026-12-26T15:19:25Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/graphql/\": request timeout"
+time="2026-12-26T15:19:25Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 0 null" source=console
+time="2026-12-26T15:19:25Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/graphql/\": request timeout"
+time="2026-12-26T15:19:25Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 0 null" source=console
+time="2026-12-26T15:19:25Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/graphql/\": request timeout"
+time="2026-12-26T15:19:25Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 0 null" source=console
+time="2026-12-26T15:19:25Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/graphql/\": request timeout"
+time="2026-12-26T15:19:25Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 0 null" source=console
+time="2026-12-26T15:19:25Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/graphql/\": request timeout"
+time="2026-12-26T15:19:25Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 0 null" source=console
+time="2026-12-26T15:19:25Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/graphql/\": request timeout"
+time="2026-12-26T15:19:25Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 0 null" source=console
+time="2026-12-26T15:19:25Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/graphql/\": request timeout"
+time="2026-12-26T15:19:25Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 0 null" source=console
+time="2026-12-26T15:19:25Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/graphql/\": request timeout"
+time="2026-12-26T15:19:25Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 0 null" source=console
+time="2026-12-26T15:19:25Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/graphql/\": request timeout"
+time="2026-12-26T15:19:25Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 0 null" source=console
+time="2026-12-26T15:19:25Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/graphql/\": request timeout"
+time="2026-12-26T15:19:25Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 0 null" source=console
+time="2026-12-26T15:19:25Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/graphql/\": request timeout"
+time="2026-12-26T15:19:25Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 0 null" source=console
+time="2026-12-26T15:19:25Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/graphql/\": request timeout"
+time="2026-12-26T15:19:25Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 0 null" source=console
+time="2026-12-26T15:19:27Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 200 {\"data\": {\"transactionProcess\": {\"transactionEvent\": {\"type\": \"CHARGE_SUCCESS\"}, \"errors\": []}, \"checkoutComplete\": {\"order\": null, \"errors\": [{\"field\": \"id\", \"code\": \"CHECKOUT_NOT_FULLY_PAID\"}]}}, \"extensions\": {\"cost\": {\"requestedQueryCost\": 0, \"maximumAvailable\": 50000}}}" source=console
+time="2026-12-26T15:19:29Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/graphql/\": request timeout"
+time="2026-12-26T15:19:29Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 0 null" source=console
+time="2026-12-26T15:19:29Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 200 {\"data\": {\"transactionProcess\": {\"transactionEvent\": {\"type\": \"CHARGE_ACTION_REQUIRED\"}, \"errors\": []}, \"checkoutComplete\": {\"order\": null, \"errors\": [{\"field\": \"id\", \"code\": \"CHECKOUT_NOT_FULLY_PAID\"}]}}, \"extensions\": {\"cost\": {\"requestedQueryCost\": 0, \"maximumAvailable\": 50000}}}" source=console
+time="2026-12-26T15:19:30Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/graphql/\": request timeout"
+time="2026-12-26T15:19:30Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 0 null" source=console
+time="2026-12-26T15:19:30Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/graphql/\": request timeout"
+time="2026-12-26T15:19:30Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 0 null" source=console
+time="2026-12-26T15:19:30Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/graphql/\": request timeout"
+time="2026-12-26T15:19:30Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 0 null" source=console
+time="2026-12-26T15:19:31Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/graphql/\": request timeout"
+time="2026-12-26T15:19:31Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 0 null" source=console
+time="2026-12-26T15:19:31Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/graphql/\": request timeout"
+time="2026-12-26T15:19:31Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 0 null" source=console
+time="2026-12-26T15:19:31Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/graphql/\": request timeout"
+time="2026-12-26T15:19:31Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 0 null" source=console
+time="2026-12-26T15:19:31Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/graphql/\": request timeout"
+time="2026-12-26T15:19:31Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 0 null" source=console
+time="2026-12-26T15:19:31Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/graphql/\": request timeout"
+time="2026-12-26T15:19:31Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 0 null" source=console
+time="2026-12-26T15:19:31Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/graphql/\": request timeout"
+time="2026-12-26T15:19:31Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 0 null" source=console
+time="2026-12-26T15:19:31Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/graphql/\": request timeout"
+time="2026-12-26T15:19:31Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 0 null" source=console
+time="2026-12-26T15:19:31Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/graphql/\": request timeout"
+time="2026-12-26T15:19:31Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 0 null" source=console
+time="2026-12-26T15:19:31Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/graphql/\": request timeout"
+time="2026-12-26T15:19:31Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 0 null" source=console
+time="2026-12-26T15:19:31Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/graphql/\": request timeout"
+time="2026-12-26T15:19:31Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 0 null" source=console
+time="2026-12-26T15:19:31Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/graphql/\": request timeout"
+time="2026-12-26T15:19:31Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 0 null" source=console
+time="2026-12-26T15:19:32Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/graphql/\": request timeout"
+time="2026-12-26T15:19:32Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 0 null" source=console
+time="2026-12-26T15:19:32Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/graphql/\": request timeout"
+time="2026-12-26T15:19:32Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 0 null" source=console
+time="2026-12-26T15:19:32Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/graphql/\": request timeout"
+time="2026-12-26T15:19:32Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 0 null" source=console
+time="2026-12-26T15:19:32Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/graphql/\": request timeout"
+time="2026-12-26T15:19:32Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 0 null" source=console
+time="2026-12-26T15:19:32Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/graphql/\": request timeout"
+time="2026-12-26T15:19:32Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 0 null" source=console
+time="2026-12-26T15:19:32Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/graphql/\": request timeout"
+time="2026-12-26T15:19:32Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 0 null" source=console
+time="2026-12-26T15:19:32Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/graphql/\": request timeout"
+time="2026-12-26T15:19:32Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 0 null" source=console
+time="2026-12-26T15:19:32Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/graphql/\": request timeout"
+time="2026-12-26T15:19:32Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 0 null" source=console
+time="2026-12-26T15:19:32Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/graphql/\": request timeout"
+time="2026-12-26T15:19:32Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 0 null" source=console
+time="2026-12-26T15:19:32Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/graphql/\": request timeout"
+time="2026-12-26T15:19:32Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 0 null" source=console
+time="2026-12-26T15:19:32Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/graphql/\": request timeout"
+time="2026-12-26T15:19:32Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 0 null" source=console
+time="2026-12-26T15:19:33Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/graphql/\": request timeout"
+time="2026-12-26T15:19:33Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 0 null" source=console
+time="2026-12-26T15:19:33Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/graphql/\": request timeout"
+time="2026-12-26T15:19:33Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 0 null" source=console
+time="2026-12-26T15:19:33Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/graphql/\": request timeout"
+time="2026-12-26T15:19:33Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 0 null" source=console
+time="2026-12-26T15:19:33Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/graphql/\": request timeout"
+time="2026-12-26T15:19:33Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 0 null" source=console
+time="2026-12-26T15:19:33Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/graphql/\": request timeout"
+time="2026-12-26T15:19:33Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 0 null" source=console
+time="2026-12-26T15:19:33Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/graphql/\": request timeout"
+time="2026-12-26T15:19:33Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 0 null" source=console
+time="2026-12-26T15:19:33Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/graphql/\": request timeout"
+time="2026-12-26T15:19:33Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 0 null" source=console
+time="2026-12-26T15:19:33Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/graphql/\": request timeout"
+time="2026-12-26T15:19:33Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 0 null" source=console
+time="2026-12-26T15:19:33Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/graphql/\": request timeout"
+time="2026-12-26T15:19:33Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 0 null" source=console
+time="2026-12-26T15:19:33Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/graphql/\": request timeout"
+time="2026-12-26T15:19:33Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 0 null" source=console
+time="2026-12-26T15:19:33Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/graphql/\": request timeout"
+time="2026-12-26T15:19:33Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 0 null" source=console
+time="2026-12-26T15:19:33Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/graphql/\": request timeout"
+time="2026-12-26T15:19:33Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 0 null" source=console
+time="2026-12-26T15:19:33Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/graphql/\": request timeout"
+time="2026-12-26T15:19:33Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 0 null" source=console
+time="2026-12-26T15:19:33Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/graphql/\": request timeout"
+time="2026-12-26T15:19:33Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 0 null" source=console
+time="2026-12-26T15:19:33Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/graphql/\": request timeout"
+time="2026-12-26T15:19:33Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 0 null" source=console
+time="2026-12-26T15:19:33Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/graphql/\": request timeout"
+time="2026-12-26T15:19:33Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 0 null" source=console
+time="2026-12-26T15:19:33Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/graphql/\": request timeout"
+time="2026-12-26T15:19:33Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 0 null" source=console
+time="2026-12-26T15:19:33Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/graphql/\": request timeout"
+time="2026-12-26T15:19:33Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 0 null" source=console
+time="2026-12-26T15:19:33Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/graphql/\": request timeout"
+time="2026-12-26T15:19:33Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 0 null" source=console
+time="2026-12-26T15:19:33Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/graphql/\": request timeout"
+time="2026-12-26T15:19:33Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 0 null" source=console
+time="2026-12-26T15:19:33Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/graphql/\": request timeout"
+time="2026-12-26T15:19:33Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 0 null" source=console
+time="2026-12-26T15:19:33Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/graphql/\": request timeout"
+time="2026-12-26T15:19:33Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 0 null" source=console
+time="2026-12-26T15:19:33Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/graphql/\": request timeout"
+time="2026-12-26T15:19:33Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 0 null" source=console
+time="2026-12-26T15:19:33Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/graphql/\": request timeout"
+time="2026-12-26T15:19:33Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 0 null" source=console
+time="2026-12-26T15:19:34Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/graphql/\": request timeout"
+time="2026-12-26T15:19:34Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 0 null" source=console
+time="2026-12-26T15:19:34Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/graphql/\": request timeout"
+time="2026-12-26T15:19:34Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 0 null" source=console
+time="2026-12-26T15:19:34Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/graphql/\": request timeout"
+time="2026-12-26T15:19:34Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 0 null" source=console
+time="2026-12-26T15:19:34Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/graphql/\": request timeout"
+time="2026-12-26T15:19:34Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 0 null" source=console
+time="2026-12-26T15:19:34Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/graphql/\": request timeout"
+time="2026-12-26T15:19:34Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 0 null" source=console
+time="2026-12-26T15:19:34Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/graphql/\": request timeout"
+time="2026-12-26T15:19:34Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 0 null" source=console
+time="2026-12-26T15:19:34Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/graphql/\": request timeout"
+time="2026-12-26T15:19:34Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 0 null" source=console
+time="2026-12-26T15:19:34Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/graphql/\": request timeout"
+time="2026-12-26T15:19:34Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 0 null" source=console
+time="2026-12-26T15:19:34Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/graphql/\": request timeout"
+time="2026-12-26T15:19:34Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 0 null" source=console
+time="2026-12-26T15:19:34Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/graphql/\": request timeout"
+time="2026-12-26T15:19:34Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 0 null" source=console
+time="2026-12-26T15:19:35Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/graphql/\": request timeout"
+time="2026-12-26T15:19:35Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 0 null" source=console
+time="2026-12-26T15:19:35Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/graphql/\": request timeout"
+time="2026-12-26T15:19:35Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 0 null" source=console
+time="2026-12-26T15:19:35Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/graphql/\": request timeout"
+time="2026-12-26T15:19:35Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 0 null" source=console
+time="2026-12-26T15:19:35Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/graphql/\": request timeout"
+time="2026-12-26T15:19:35Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 0 null" source=console
+time="2026-12-26T15:19:35Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/graphql/\": request timeout"
+time="2026-12-26T15:19:35Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 0 null" source=console
+time="2026-12-26T15:19:35Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/graphql/\": request timeout"
+time="2026-12-26T15:19:35Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 0 null" source=console
+time="2026-12-26T15:19:35Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/graphql/\": request timeout"
+time="2026-12-26T15:19:35Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 0 null" source=console
+time="2026-12-26T15:19:35Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/graphql/\": request timeout"
+time="2026-12-26T15:19:35Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 0 null" source=console
+time="2026-12-26T15:19:35Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/graphql/\": request timeout"
+time="2026-12-26T15:19:35Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 0 null" source=console
+time="2026-12-26T15:19:35Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/graphql/\": request timeout"
+time="2026-12-26T15:19:35Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 0 null" source=console
+time="2026-12-26T15:19:35Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/graphql/\": request timeout"
+time="2026-12-26T15:19:35Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 0 null" source=console
+time="2026-12-26T15:21:52Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 200 {\"data\": {\"transactionProcess\": {\"transactionEvent\": {\"type\": \"CHARGE_SUCCESS\"}, \"errors\": []}, \"checkoutComplete\": {\"order\": null, \"errors\": [{\"field\": \"id\", \"code\": \"CHECKOUT_NOT_FULLY_PAID\"}]}}, \"extensions\": {\"cost\": {\"requestedQueryCost\": 0, \"maximumAvailable\": 50000}}}" source=console
+time="2026-12-26T15:21:54Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 200 {\"data\": {\"transactionProcess\": {\"transactionEvent\": {\"type\": \"CHARGE_SUCCESS\"}, \"errors\": []}, \"checkoutComplete\": {\"order\": null, \"errors\": [{\"field\": \"id\", \"code\": \"CHECKOUT_NOT_FULLY_PAID\"}]}}, \"extensions\": {\"cost\": {\"requestedQueryCost\": 0, \"maximumAvailable\": 50000}}}" source=console
+time="2026-12-26T15:21:57Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/graphql/\": request timeout"
+time="2026-12-26T15:21:57Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 0 null" source=console
+time="2026-12-26T15:21:57Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/graphql/\": request timeout"
+time="2026-12-26T15:21:57Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 0 null" source=console
+time="2026-12-26T15:21:57Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/graphql/\": request timeout"
+time="2026-12-26T15:21:57Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 0 null" source=console
+time="2026-12-26T15:21:57Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/graphql/\": request timeout"
+time="2026-12-26T15:21:57Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 0 null" source=console
+time="2026-12-26T15:21:57Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/graphql/\": request timeout"
+time="2026-12-26T15:21:57Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 0 null" source=console
+time="2026-12-26T15:21:58Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/graphql/\": request timeout"
+time="2026-12-26T15:21:58Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 0 null" source=console
+time="2026-12-26T15:21:58Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/graphql/\": request timeout"
+time="2026-12-26T15:21:58Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 0 null" source=console
+time="2026-12-26T15:21:58Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 200 {\"errors\": [{\"message\": \"Internal Server Error\", \"locations\": [{\"line\": 1, \"column\": 34}], \"path\": [\"transactionProcess\"], \"extensions\": {\"exception\": {\"code\": \"OperationalError\"}}}, {\"message\": \"Internal Server Error\", \"locations\": [{\"line\": 1, \"column\": 108}], \"path\": [\"checkoutComplete\"], \"extens" source=console
+time="2026-12-26T15:21:58Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 200 {\"errors\": [{\"message\": \"Internal Server Error\", \"locations\": [{\"line\": 1, \"column\": 34}], \"path\": [\"transactionProcess\"], \"extensions\": {\"exception\": {\"code\": \"OperationalError\"}}}, {\"message\": \"Internal Server Error\", \"locations\": [{\"line\": 1, \"column\": 108}], \"path\": [\"checkoutComplete\"], \"extens" source=console
+time="2026-12-26T15:21:58Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/graphql/\": request timeout"
+time="2026-12-26T15:21:58Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 0 null" source=console
+time="2026-12-26T15:21:58Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/graphql/\": request timeout"
+time="2026-12-26T15:21:58Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 0 null" source=console
+time="2026-12-26T15:21:58Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/graphql/\": request timeout"
+time="2026-12-26T15:21:58Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 0 null" source=console
+time="2026-12-26T15:21:58Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/graphql/\": request timeout"
+time="2026-12-26T15:21:58Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 0 null" source=console
+time="2026-12-26T15:21:59Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/graphql/\": request timeout"
+time="2026-12-26T15:21:59Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 0 null" source=console
+time="2026-12-26T15:21:59Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/graphql/\": request timeout"
+time="2026-12-26T15:21:59Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 0 null" source=console
+time="2026-12-26T15:21:59Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 200 {\"errors\": [{\"message\": \"Internal Server Error\", \"locations\": [{\"line\": 1, \"column\": 34}], \"path\": [\"transactionProcess\"], \"extensions\": {\"exception\": {\"code\": \"OperationalError\"}}}, {\"message\": \"Internal Server Error\", \"locations\": [{\"line\": 1, \"column\": 108}], \"path\": [\"checkoutComplete\"], \"extens" source=console
+time="2026-12-26T15:21:59Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 200 {\"errors\": [{\"message\": \"Internal Server Error\", \"locations\": [{\"line\": 1, \"column\": 34}], \"path\": [\"transactionProcess\"], \"extensions\": {\"exception\": {\"code\": \"OperationalError\"}}}, {\"message\": \"Internal Server Error\", \"locations\": [{\"line\": 1, \"column\": 108}], \"path\": [\"checkoutComplete\"], \"extens" source=console
+time="2026-12-26T15:21:59Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/graphql/\": request timeout"
+time="2026-12-26T15:21:59Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 0 null" source=console
+time="2026-12-26T15:21:59Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/graphql/\": request timeout"
+time="2026-12-26T15:21:59Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 0 null" source=console
+time="2026-12-26T15:21:59Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/graphql/\": request timeout"
+time="2026-12-26T15:21:59Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 0 null" source=console
+time="2026-12-26T15:21:59Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 200 {\"errors\": [{\"message\": \"Internal Server Error\", \"locations\": [{\"line\": 1, \"column\": 34}], \"path\": [\"transactionProcess\"], \"extensions\": {\"exception\": {\"code\": \"OperationalError\"}}}, {\"message\": \"Internal Server Error\", \"locations\": [{\"line\": 1, \"column\": 108}], \"path\": [\"checkoutComplete\"], \"extens" source=console
+time="2026-12-26T15:21:59Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/graphql/\": request timeout"
+time="2026-12-26T15:21:59Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 0 null" source=console
+time="2026-12-26T15:21:59Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/graphql/\": request timeout"
+time="2026-12-26T15:21:59Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 0 null" source=console
+time="2026-12-26T15:21:59Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/graphql/\": request timeout"
+time="2026-12-26T15:21:59Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 0 null" source=console
+time="2026-12-26T15:21:59Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/graphql/\": request timeout"
+time="2026-12-26T15:21:59Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 0 null" source=console
+time="2026-12-26T15:21:59Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 200 {\"errors\": [{\"message\": \"Internal Server Error\", \"locations\": [{\"line\": 1, \"column\": 34}], \"path\": [\"transactionProcess\"], \"extensions\": {\"exception\": {\"code\": \"OperationalError\"}}}, {\"message\": \"Internal Server Error\", \"locations\": [{\"line\": 1, \"column\": 108}], \"path\": [\"checkoutComplete\"], \"extens" source=console
+time="2026-12-26T15:21:59Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 200 {\"errors\": [{\"message\": \"Internal Server Error\", \"locations\": [{\"line\": 1, \"column\": 34}], \"path\": [\"transactionProcess\"], \"extensions\": {\"exception\": {\"code\": \"OperationalError\"}}}, {\"message\": \"Internal Server Error\", \"locations\": [{\"line\": 1, \"column\": 108}], \"path\": [\"checkoutComplete\"], \"extens" source=console
+time="2026-12-26T15:21:59Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/graphql/\": request timeout"
+time="2026-12-26T15:21:59Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 0 null" source=console
+time="2026-12-26T15:21:59Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/graphql/\": request timeout"
+time="2026-12-26T15:21:59Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 0 null" source=console
+time="2026-12-26T15:21:59Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/graphql/\": request timeout"
+time="2026-12-26T15:21:59Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 0 null" source=console
+time="2026-12-26T15:21:59Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 200 {\"errors\": [{\"message\": \"Internal Server Error\", \"locations\": [{\"line\": 1, \"column\": 34}], \"path\": [\"transactionProcess\"], \"extensions\": {\"exception\": {\"code\": \"OperationalError\"}}}, {\"message\": \"Internal Server Error\", \"locations\": [{\"line\": 1, \"column\": 108}], \"path\": [\"checkoutComplete\"], \"extens" source=console
+time="2026-12-26T15:21:59Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/graphql/\": request timeout"
+time="2026-12-26T15:21:59Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 0 null" source=console
+time="2026-12-26T15:21:59Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/graphql/\": request timeout"
+time="2026-12-26T15:21:59Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 0 null" source=console
+time="2026-12-26T15:21:59Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/graphql/\": request timeout"
+time="2026-12-26T15:21:59Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 0 null" source=console
+time="2026-12-26T15:21:59Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/graphql/\": request timeout"
+time="2026-12-26T15:21:59Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 0 null" source=console
+time="2026-12-26T15:21:59Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/graphql/\": request timeout"
+time="2026-12-26T15:21:59Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 0 null" source=console
+time="2026-12-26T15:21:59Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/graphql/\": request timeout"
+time="2026-12-26T15:21:59Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 0 null" source=console
+time="2026-12-26T15:22:00Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/graphql/\": request timeout"
+time="2026-12-26T15:22:00Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 0 null" source=console
+time="2026-12-26T15:22:00Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/graphql/\": request timeout"
+time="2026-12-26T15:22:00Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 0 null" source=console
+time="2026-12-26T15:22:00Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:9099/v1/intents/pi_00000360/confirm\": request timeout"
+time="2026-12-26T15:22:00Z" level=warning msg="[fail] payment_gateway POST http://127.0.0.1:9099/v1/intents/pi_00000360/confirm -> 0 null" source=console
+time="2026-12-26T15:22:00Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/graphql/\": request timeout"
+time="2026-12-26T15:22:00Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 0 null" source=console
+time="2026-12-26T15:22:00Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/graphql/\": request timeout"
+time="2026-12-26T15:22:00Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 0 null" source=console
+time="2026-12-26T15:22:00Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/graphql/\": request timeout"
+time="2026-12-26T15:22:00Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 0 null" source=console
+time="2026-12-26T15:22:00Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/graphql/\": request timeout"
+time="2026-12-26T15:22:00Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 0 null" source=console
+time="2026-12-26T15:22:00Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/graphql/\": request timeout"
+time="2026-12-26T15:22:00Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 0 null" source=console
+time="2026-12-26T15:22:00Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/graphql/\": request timeout"
+time="2026-12-26T15:22:00Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 0 null" source=console
+time="2026-12-26T15:22:00Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/graphql/\": request timeout"
+time="2026-12-26T15:22:00Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 0 null" source=console
+time="2026-12-26T15:22:00Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/graphql/\": request timeout"
+time="2026-12-26T15:22:00Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 0 null" source=console
+time="2026-12-26T15:22:00Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/graphql/\": request timeout"
+time="2026-12-26T15:22:00Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 0 null" source=console
+time="2026-12-26T15:22:00Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/graphql/\": request timeout"
+time="2026-12-26T15:22:00Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 0 null" source=console
+time="2026-12-26T15:22:00Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/graphql/\": request timeout"
+time="2026-12-26T15:22:00Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 0 null" source=console
+time="2026-12-26T15:22:00Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/graphql/\": request timeout"
+time="2026-12-26T15:22:00Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 0 null" source=console
+time="2026-12-26T15:22:00Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/graphql/\": request timeout"
+time="2026-12-26T15:22:00Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 0 null" source=console
+time="2026-12-26T15:22:00Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/graphql/\": request timeout"
+time="2026-12-26T15:22:00Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 0 null" source=console
+time="2026-12-26T15:22:00Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/graphql/\": request timeout"
+time="2026-12-26T15:22:00Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 0 null" source=console
+time="2026-12-26T15:22:00Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/graphql/\": request timeout"
+time="2026-12-26T15:22:00Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 0 null" source=console
+time="2026-12-26T15:22:00Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/graphql/\": request timeout"
+time="2026-12-26T15:22:00Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 0 null" source=console
+time="2026-12-26T15:22:00Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/graphql/\": request timeout"
+time="2026-12-26T15:22:00Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 0 null" source=console
+time="2026-12-26T15:22:00Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/graphql/\": request timeout"
+time="2026-12-26T15:22:00Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 0 null" source=console
+time="2026-12-26T15:22:00Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/graphql/\": request timeout"
+time="2026-12-26T15:22:00Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 0 null" source=console
+time="2026-12-26T15:22:00Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/graphql/\": request timeout"
+time="2026-12-26T15:22:00Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 0 null" source=console
+time="2026-12-26T15:22:00Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/graphql/\": request timeout"
+time="2026-12-26T15:22:00Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 0 null" source=console
+time="2026-12-26T15:22:00Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/graphql/\": request timeout"
+time="2026-12-26T15:22:00Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 0 null" source=console
+time="2026-12-26T15:22:00Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/graphql/\": request timeout"
+time="2026-12-26T15:22:00Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 0 null" source=console
+time="2026-12-26T15:22:00Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/graphql/\": request timeout"
+time="2026-12-26T15:22:00Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 0 null" source=console
+time="2026-12-26T15:22:00Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/graphql/\": request timeout"
+time="2026-12-26T15:22:00Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 0 null" source=console
+time="2026-12-26T15:22:00Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/graphql/\": request timeout"
+time="2026-12-26T15:22:00Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 0 null" source=console
+time="2026-12-26T15:22:00Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/graphql/\": request timeout"
+time="2026-12-26T15:22:00Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 0 null" source=console
+time="2026-12-26T15:22:00Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/graphql/\": request timeout"
+time="2026-12-26T15:22:00Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 0 null" source=console
+time="2026-12-26T15:22:00Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/graphql/\": request timeout"
+time="2026-12-26T15:22:00Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 0 null" source=console
+time="2026-12-26T15:22:00Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/graphql/\": request timeout"
+time="2026-12-26T15:22:00Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 0 null" source=console
+time="2026-12-26T15:22:00Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/graphql/\": request timeout"
+time="2026-12-26T15:22:00Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 0 null" source=console
+time="2026-12-26T15:22:00Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/graphql/\": request timeout"
+time="2026-12-26T15:22:00Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 0 null" source=console
+time="2026-12-26T15:22:00Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/graphql/\": request timeout"
+time="2026-12-26T15:22:00Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 0 null" source=console
+time="2026-12-26T15:22:00Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/graphql/\": request timeout"
+time="2026-12-26T15:22:00Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 0 null" source=console
+time="2026-12-26T15:22:00Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/graphql/\": request timeout"
+time="2026-12-26T15:22:00Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 0 null" source=console
+time="2026-12-26T15:22:00Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:9099/v1/intents/pi_00000370/confirm\": request timeout"
+time="2026-12-26T15:22:00Z" level=warning msg="[fail] payment_gateway POST http://127.0.0.1:9099/v1/intents/pi_00000370/confirm -> 0 null" source=console
+time="2026-12-26T15:22:00Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/graphql/\": request timeout"
+time="2026-12-26T15:22:00Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 0 null" source=console
+time="2026-12-26T15:22:01Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/graphql/\": request timeout"
+time="2026-12-26T15:22:01Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 0 null" source=console
+time="2026-12-26T15:22:01Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/graphql/\": request timeout"
+time="2026-12-26T15:22:01Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 0 null" source=console
+time="2026-12-26T15:22:01Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/graphql/\": request timeout"
+time="2026-12-26T15:22:01Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 0 null" source=console
+time="2026-12-26T15:22:01Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/graphql/\": request timeout"
+time="2026-12-26T15:22:01Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 0 null" source=console
+time="2026-12-26T15:22:01Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/graphql/\": request timeout"
+time="2026-12-26T15:22:01Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 0 null" source=console
+time="2026-12-26T15:22:01Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/graphql/\": request timeout"
+time="2026-12-26T15:22:01Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 0 null" source=console
+time="2026-12-26T15:22:01Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/graphql/\": request timeout"
+time="2026-12-26T15:22:01Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 0 null" source=console
+time="2026-12-26T15:22:01Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/graphql/\": request timeout"
+time="2026-12-26T15:22:01Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 0 null" source=console
+time="2026-12-26T15:22:01Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/graphql/\": request timeout"
+time="2026-12-26T15:22:01Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 0 null" source=console
+time="2026-12-26T15:22:01Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/graphql/\": request timeout"
+time="2026-12-26T15:22:01Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 0 null" source=console
+time="2026-12-26T15:22:01Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/graphql/\": request timeout"
+time="2026-12-26T15:22:01Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 0 null" source=console
+time="2026-12-26T15:22:02Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/graphql/\": request timeout"
+time="2026-12-26T15:22:02Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 0 null" source=console
+time="2026-12-26T15:22:02Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/graphql/\": request timeout"
+time="2026-12-26T15:22:02Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 0 null" source=console
+time="2026-12-26T15:22:02Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/graphql/\": request timeout"
+time="2026-12-26T15:22:02Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 0 null" source=console
+time="2026-12-26T15:22:02Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/graphql/\": request timeout"
+time="2026-12-26T15:22:02Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 0 null" source=console
+time="2026-12-26T15:22:02Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/graphql/\": request timeout"
+time="2026-12-26T15:22:02Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 0 null" source=console
+time="2026-12-26T15:22:02Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/graphql/\": request timeout"
+time="2026-12-26T15:22:02Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 0 null" source=console
+time="2026-12-26T15:22:02Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/graphql/\": request timeout"
+time="2026-12-26T15:22:02Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 0 null" source=console
+time="2026-12-26T15:22:02Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/graphql/\": request timeout"
+time="2026-12-26T15:22:02Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 0 null" source=console
+time="2026-12-26T15:22:02Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/graphql/\": request timeout"
+time="2026-12-26T15:22:02Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 0 null" source=console
+time="2026-12-26T15:22:06Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 200 {\"data\": {\"transactionProcess\": {\"transactionEvent\": {\"type\": \"CHARGE_SUCCESS\"}, \"errors\": []}, \"checkoutComplete\": {\"order\": null, \"errors\": [{\"field\": \"id\", \"code\": \"CHECKOUT_NOT_FULLY_PAID\"}]}}, \"extensions\": {\"cost\": {\"requestedQueryCost\": 0, \"maximumAvailable\": 50000}}}" source=console
+time="2026-12-26T15:24:16Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 200 {\"data\": {\"transactionProcess\": {\"transactionEvent\": {\"type\": \"CHARGE_SUCCESS\"}, \"errors\": []}, \"checkoutComplete\": {\"order\": null, \"errors\": [{\"field\": \"id\", \"code\": \"CHECKOUT_NOT_FULLY_PAID\"}]}}, \"extensions\": {\"cost\": {\"requestedQueryCost\": 0, \"maximumAvailable\": 50000}}}" source=console
+time="2026-12-26T15:24:17Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 200 {\"data\": {\"transactionProcess\": {\"transactionEvent\": {\"type\": \"CHARGE_SUCCESS\"}, \"errors\": []}, \"checkoutComplete\": {\"order\": null, \"errors\": [{\"field\": \"id\", \"code\": \"CHECKOUT_NOT_FULLY_PAID\"}]}}, \"extensions\": {\"cost\": {\"requestedQueryCost\": 0, \"maximumAvailable\": 50000}}}" source=console
+time="2026-12-26T15:24:17Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 200 {\"data\": {\"transactionProcess\": {\"transactionEvent\": {\"type\": \"CHARGE_SUCCESS\"}, \"errors\": []}, \"checkoutComplete\": {\"order\": null, \"errors\": [{\"field\": \"id\", \"code\": \"CHECKOUT_NOT_FULLY_PAID\"}]}}, \"extensions\": {\"cost\": {\"requestedQueryCost\": 0, \"maximumAvailable\": 50000}}}" source=console
+time="2026-12-26T15:24:25Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/graphql/\": request timeout"
+time="2026-12-26T15:24:25Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 0 null" source=console
+time="2026-12-26T15:24:25Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/graphql/\": request timeout"
+time="2026-12-26T15:24:25Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 0 null" source=console
+time="2026-12-26T15:24:25Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/graphql/\": request timeout"
+time="2026-12-26T15:24:25Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 0 null" source=console
+time="2026-12-26T15:24:25Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/graphql/\": request timeout"
+time="2026-12-26T15:24:25Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 0 null" source=console
+time="2026-12-26T15:24:25Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/graphql/\": request timeout"
+time="2026-12-26T15:24:25Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 0 null" source=console
+time="2026-12-26T15:24:25Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/graphql/\": request timeout"
+time="2026-12-26T15:24:25Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 0 null" source=console
+time="2026-12-26T15:24:25Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/graphql/\": request timeout"
+time="2026-12-26T15:24:25Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 0 null" source=console
+time="2026-12-26T15:24:25Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/graphql/\": request timeout"
+time="2026-12-26T15:24:25Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 0 null" source=console
+time="2026-12-26T15:24:25Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/graphql/\": request timeout"
+time="2026-12-26T15:24:25Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 0 null" source=console
+time="2026-12-26T15:24:25Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/graphql/\": request timeout"
+time="2026-12-26T15:24:25Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 0 null" source=console
+time="2026-12-26T15:24:25Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/graphql/\": request timeout"
+time="2026-12-26T15:24:25Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 0 null" source=console
+time="2026-12-26T15:24:25Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/graphql/\": request timeout"
+time="2026-12-26T15:24:25Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 0 null" source=console
+time="2026-12-26T15:24:25Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/graphql/\": request timeout"
+time="2026-12-26T15:24:25Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 0 null" source=console
+time="2026-12-26T15:24:25Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/graphql/\": request timeout"
+time="2026-12-26T15:24:25Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 0 null" source=console
+time="2026-12-26T15:24:25Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/graphql/\": request timeout"
+time="2026-12-26T15:24:25Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 0 null" source=console
+time="2026-12-26T15:24:25Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/graphql/\": request timeout"
+time="2026-12-26T15:24:25Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 0 null" source=console
+time="2026-12-26T15:24:25Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/graphql/\": request timeout"
+time="2026-12-26T15:24:25Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 0 null" source=console
+time="2026-12-26T15:24:25Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/graphql/\": request timeout"
+time="2026-12-26T15:24:25Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 0 null" source=console
+time="2026-12-26T15:24:25Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/graphql/\": request timeout"
+time="2026-12-26T15:24:25Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 0 null" source=console
+time="2026-12-26T15:24:25Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/graphql/\": request timeout"
+time="2026-12-26T15:24:25Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 0 null" source=console
+time="2026-12-26T15:24:25Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/graphql/\": request timeout"
+time="2026-12-26T15:24:25Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 0 null" source=console
+time="2026-12-26T15:24:25Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/graphql/\": request timeout"
+time="2026-12-26T15:24:25Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 0 null" source=console
+time="2026-12-26T15:24:25Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/graphql/\": request timeout"
+time="2026-12-26T15:24:25Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 0 null" source=console
+time="2026-12-26T15:24:25Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/graphql/\": request timeout"
+time="2026-12-26T15:24:25Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 0 null" source=console
+time="2026-12-26T15:24:25Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/graphql/\": request timeout"
+time="2026-12-26T15:24:25Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 0 null" source=console
+time="2026-12-26T15:24:25Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/graphql/\": request timeout"
+time="2026-12-26T15:24:25Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 0 null" source=console
+time="2026-12-26T15:24:25Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/graphql/\": request timeout"
+time="2026-12-26T15:24:25Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 0 null" source=console
+time="2026-12-26T15:24:25Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/graphql/\": request timeout"
+time="2026-12-26T15:24:25Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 0 null" source=console
+time="2026-12-26T15:24:25Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/graphql/\": request timeout"
+time="2026-12-26T15:24:25Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 0 null" source=console
+time="2026-12-26T15:24:25Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/graphql/\": request timeout"
+time="2026-12-26T15:24:25Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 0 null" source=console
+time="2026-12-26T15:24:25Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/graphql/\": request timeout"
+time="2026-12-26T15:24:25Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 0 null" source=console
+time="2026-12-26T15:24:25Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/graphql/\": request timeout"
+time="2026-12-26T15:24:25Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 0 null" source=console
+time="2026-12-26T15:24:25Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/graphql/\": request timeout"
+time="2026-12-26T15:24:25Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 0 null" source=console
+time="2026-12-26T15:24:25Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/graphql/\": request timeout"
+time="2026-12-26T15:24:25Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 0 null" source=console
+time="2026-12-26T15:26:57Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/graphql/\": request timeout"
+time="2026-12-26T15:26:57Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 0 null" source=console
+time="2026-12-26T15:26:57Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/graphql/\": request timeout"
+time="2026-12-26T15:26:57Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 0 null" source=console
+time="2026-12-26T15:26:57Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/graphql/\": request timeout"
+time="2026-12-26T15:26:57Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 0 null" source=console
+time="2026-12-26T15:26:57Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/graphql/\": request timeout"
+time="2026-12-26T15:26:57Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 0 null" source=console
+time="2026-12-26T15:26:57Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/graphql/\": request timeout"
+time="2026-12-26T15:26:57Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 0 null" source=console
+time="2026-12-26T15:26:57Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/graphql/\": request timeout"
+time="2026-12-26T15:26:57Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 0 null" source=console
+time="2026-12-26T15:26:57Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/graphql/\": request timeout"
+time="2026-12-26T15:26:57Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 0 null" source=console
+time="2026-12-26T15:26:57Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/graphql/\": request timeout"
+time="2026-12-26T15:26:57Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 0 null" source=console
+time="2026-12-26T15:26:57Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/graphql/\": request timeout"
+time="2026-12-26T15:26:57Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 0 null" source=console
+time="2026-12-26T15:26:57Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/graphql/\": request timeout"
+time="2026-12-26T15:26:57Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 0 null" source=console
+time="2026-12-26T15:26:57Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/graphql/\": request timeout"
+time="2026-12-26T15:26:57Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 0 null" source=console
+time="2026-12-26T15:26:57Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/graphql/\": request timeout"
+time="2026-12-26T15:26:57Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 0 null" source=console
+time="2026-12-26T15:26:57Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/graphql/\": request timeout"
+time="2026-12-26T15:26:57Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 0 null" source=console
+time="2026-12-26T15:26:57Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/graphql/\": request timeout"
+time="2026-12-26T15:26:57Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 0 null" source=console
+time="2026-12-26T15:26:57Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/graphql/\": request timeout"
+time="2026-12-26T15:26:57Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 0 null" source=console
+time="2026-12-26T15:26:57Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/graphql/\": request timeout"
+time="2026-12-26T15:26:57Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 0 null" source=console
+time="2026-12-26T15:26:57Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/graphql/\": request timeout"
+time="2026-12-26T15:26:57Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 0 null" source=console
+time="2026-12-26T15:26:57Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/graphql/\": request timeout"
+time="2026-12-26T15:26:57Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 0 null" source=console
+time="2026-12-26T15:26:58Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/graphql/\": request timeout"
+time="2026-12-26T15:26:58Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 0 null" source=console
+time="2026-12-26T15:26:58Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/graphql/\": request timeout"
+time="2026-12-26T15:26:58Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 0 null" source=console
+time="2026-12-26T15:26:58Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/graphql/\": request timeout"
+time="2026-12-26T15:26:58Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 0 null" source=console
+time="2026-12-26T15:26:58Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/graphql/\": request timeout"
+time="2026-12-26T15:26:58Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 0 null" source=console
+time="2026-12-26T15:26:58Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/graphql/\": request timeout"
+time="2026-12-26T15:26:58Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 0 null" source=console
+time="2026-12-26T15:26:58Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/graphql/\": request timeout"
+time="2026-12-26T15:26:58Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 0 null" source=console
+time="2026-12-26T15:26:58Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/graphql/\": request timeout"
+time="2026-12-26T15:26:58Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 0 null" source=console
+time="2026-12-26T15:26:58Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/graphql/\": request timeout"
+time="2026-12-26T15:26:58Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 0 null" source=console
+time="2026-12-26T15:26:58Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/graphql/\": request timeout"
+time="2026-12-26T15:26:58Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 0 null" source=console
+time="2026-12-26T15:26:58Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/graphql/\": request timeout"
+time="2026-12-26T15:26:58Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 0 null" source=console
+time="2026-12-26T15:26:58Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/graphql/\": request timeout"
+time="2026-12-26T15:26:58Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 0 null" source=console
+time="2026-12-26T15:26:58Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/graphql/\": request timeout"
+time="2026-12-26T15:26:58Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 0 null" source=console
+time="2026-12-26T15:26:58Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/graphql/\": request timeout"
+time="2026-12-26T15:26:58Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 0 null" source=console
+time="2026-12-26T15:26:58Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/graphql/\": request timeout"
+time="2026-12-26T15:26:58Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 0 null" source=console
+time="2026-12-26T15:26:58Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/graphql/\": request timeout"
+time="2026-12-26T15:26:58Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 0 null" source=console
+time="2026-12-26T15:26:58Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/graphql/\": request timeout"
+time="2026-12-26T15:26:58Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 0 null" source=console
+time="2026-12-26T15:26:58Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/graphql/\": request timeout"
+time="2026-12-26T15:26:58Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 0 null" source=console
+time="2026-12-26T15:26:58Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/graphql/\": request timeout"
+time="2026-12-26T15:26:58Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 0 null" source=console
+time="2026-12-26T15:26:58Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/graphql/\": request timeout"
+time="2026-12-26T15:26:58Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 0 null" source=console
+time="2026-12-26T15:26:58Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/graphql/\": request timeout"
+time="2026-12-26T15:26:58Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 0 null" source=console
+time="2026-12-26T15:26:58Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/graphql/\": request timeout"
+time="2026-12-26T15:26:58Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 0 null" source=console
+time="2026-12-26T15:26:58Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/graphql/\": request timeout"
+time="2026-12-26T15:26:58Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 0 null" source=console
+time="2026-12-26T15:26:58Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/graphql/\": request timeout"
+time="2026-12-26T15:26:58Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 0 null" source=console
+time="2026-12-26T15:26:58Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/graphql/\": request timeout"
+time="2026-12-26T15:26:58Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 0 null" source=console
+time="2026-12-26T15:26:58Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/graphql/\": request timeout"
+time="2026-12-26T15:26:58Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 0 null" source=console
+time="2026-12-26T15:26:58Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/graphql/\": request timeout"
+time="2026-12-26T15:26:58Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 0 null" source=console
+time="2026-12-26T15:26:58Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/graphql/\": request timeout"
+time="2026-12-26T15:26:58Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 0 null" source=console
+time="2026-12-26T15:26:58Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/graphql/\": request timeout"
+time="2026-12-26T15:26:58Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 0 null" source=console
+time="2026-12-26T15:26:58Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/graphql/\": request timeout"
+time="2026-12-26T15:26:58Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 0 null" source=console
+time="2026-12-26T15:26:58Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/graphql/\": request timeout"
+time="2026-12-26T15:26:58Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 0 null" source=console
+time="2026-12-26T15:26:58Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/graphql/\": request timeout"
+time="2026-12-26T15:26:58Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 0 null" source=console
+time="2026-12-26T15:26:59Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/graphql/\": request timeout"
+time="2026-12-26T15:26:59Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 0 null" source=console
+time="2026-12-26T15:26:59Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/graphql/\": request timeout"
+time="2026-12-26T15:26:59Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 0 null" source=console
+time="2026-12-26T15:26:59Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/graphql/\": request timeout"
+time="2026-12-26T15:26:59Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 0 null" source=console
+time="2026-12-26T15:26:59Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/graphql/\": request timeout"
+time="2026-12-26T15:26:59Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 0 null" source=console
+time="2026-12-26T15:26:59Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/graphql/\": request timeout"
+time="2026-12-26T15:26:59Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 0 null" source=console
+time="2026-12-26T15:26:59Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/graphql/\": request timeout"
+time="2026-12-26T15:26:59Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 0 null" source=console
+time="2026-12-26T15:26:59Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/graphql/\": request timeout"
+time="2026-12-26T15:26:59Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 0 null" source=console
+time="2026-12-26T15:26:59Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/graphql/\": request timeout"
+time="2026-12-26T15:26:59Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 0 null" source=console
+time="2026-12-26T15:26:59Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/graphql/\": request timeout"
+time="2026-12-26T15:26:59Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 0 null" source=console
+time="2026-12-26T15:26:59Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/graphql/\": request timeout"
+time="2026-12-26T15:26:59Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 0 null" source=console
+time="2026-12-26T15:27:00Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/graphql/\": request timeout"
+time="2026-12-26T15:27:00Z" level=warning msg="[fail] checkout_internal POST /graphql/ -> 0 null" source=console

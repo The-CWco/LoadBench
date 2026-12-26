@@ -1,0 +1,46 @@
+{
+ "run": "woocommerce-a-knee-races-t1-20261226T164138Z",
+ "ladder": [],
+ "buckets": "all",
+ "engine": "woocommerce",
+ "tier": "a",
+ "mode": "knee",
+ "trial": 1,
+ "suite": "races",
+ "valid": true,
+ "invalid_reasons": [],
+ "k6_exit": 0,
+ "races": {
+  "double_capture:done": 16,
+  "double_capture:engine_error": 34,
+  "double_submit:engine_error": 60,
+  "double_submit:lost": 1,
+  "double_submit:won": 39,
+  "last_units:engine_error": 76,
+  "last_units:lost": 119,
+  "last_units:won": 5,
+  "restock_vs_buy:lost": 50,
+  "restock_vs_buy:restocked": 1,
+  "restock_vs_buy:won": 10,
+  "single_use_coupon:lost": 99,
+  "single_use_coupon:won": 1
+ },
+ "race_errors": {
+  "last_units: checkout_internal fail": 76,
+  "double_submit: checkout_internal fail": 60,
+  "double_capture: checkout_internal fail": 34
+ },
+ "invariants": {
+  "oversold_units": 0,
+  "coupon_overburns": 0,
+  "info_paid_orders": 100,
+  "info_orders_total": 146,
+  "duplicate_captures": 0,
+  "negative_stock_rows": 0,
+  "orphan_reservations": 0,
+  "info_checkout_drafts": 39,
+  "ledger_mismatch_rows": 0,
+  "duplicate_orders_per_cart": 8,
+  "info_orders_waiting_for_payment": 46
+ }
+}

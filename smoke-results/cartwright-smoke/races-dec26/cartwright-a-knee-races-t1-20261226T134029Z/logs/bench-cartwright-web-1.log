@@ -1,0 +1,300 @@
+127.0.0.1 - - [26/Dec/2026:13:48:57 +0000] "POST /api/v1/webhooks/bench/ HTTP/1.1" 200 48 "-" "-"
+INFO 2026-12-26 13:48:57,201 orders.webhooks request_id=3608b7df943642a081f96e156a593e19 Payment webhook evt_00000108: replay of an already-recorded event (applied)
+127.0.0.1 - - [26/Dec/2026:13:48:57 +0000] "GET /api/v1/store/orders/guest/ORD-2026-C2377758/ HTTP/1.1" 200 1096 "-" "Grafana k6/2.4.0"
+127.0.0.1 - - [26/Dec/2026:13:48:57 +0000] "POST /api/v1/webhooks/bench/ HTTP/1.1" 200 48 "-" "-"
+INFO 2026-12-26 13:48:57,212 orders.webhooks request_id=ebea14eb5d0f4909850e2c45187a31cf Payment webhook evt_00000111: replay of an already-recorded event (applied)
+INFO 2026-12-26 13:48:57,216 orders.webhooks request_id=645680f8789d46eca99d3c058f803b21 Payment webhook evt_00000109: replay of an already-recorded event (applied)
+127.0.0.1 - - [26/Dec/2026:13:48:57 +0000] "GET /api/v1/store/orders/guest/ORD-2026-403C202E/ HTTP/1.1" 200 1099 "-" "Grafana k6/2.4.0"
+127.0.0.1 - - [26/Dec/2026:13:48:57 +0000] "POST /api/v1/webhooks/bench/ HTTP/1.1" 200 48 "-" "-"
+INFO 2026-12-26 13:48:57,222 orders.webhooks request_id=dd04776a9fc6429586720dd2afeb3787 Payment webhook evt_00000111: replay of an already-recorded event (applied)
+127.0.0.1 - - [26/Dec/2026:13:48:57 +0000] "POST /api/v1/webhooks/bench/ HTTP/1.1" 200 48 "-" "-"
+127.0.0.1 - - [26/Dec/2026:13:48:57 +0000] "GET /api/v1/store/orders/guest/ORD-2026-1DAD0CA0/ HTTP/1.1" 200 1049 "-" "Grafana k6/2.4.0"
+INFO 2026-12-26 13:48:57,227 orders.webhooks request_id=30076fd806ea4e27a69f2368a1403a05 Payment webhook evt_00000110: replay of an already-recorded event (applied)
+INFO 2026-12-26 13:48:57,230 orders.webhooks request_id=67828b663964457cb66baef6e666f4b2 Payment webhook evt_00000109: replay of an already-recorded event (applied)
+127.0.0.1 - - [26/Dec/2026:13:48:57 +0000] "POST /api/v1/webhooks/bench/ HTTP/1.1" 200 48 "-" "-"
+127.0.0.1 - - [26/Dec/2026:13:48:57 +0000] "POST /api/v1/webhooks/bench/ HTTP/1.1" 200 48 "-" "-"
+127.0.0.1 - - [26/Dec/2026:13:48:57 +0000] "POST /api/v1/webhooks/bench/ HTTP/1.1" 200 48 "-" "-"
+INFO 2026-12-26 13:48:57,240 orders.webhooks request_id=1dcdace0c3514a29994d0eb4133ffbe3 Payment webhook evt_00000110: replay of an already-recorded event (applied)
+INFO 2026-12-26 13:48:57,244 orders.webhooks request_id=b8dbff8cc7734823a527a85fa3d137fa Payment webhook evt_00000111: replay of an already-recorded event (applied)
+127.0.0.1 - - [26/Dec/2026:13:48:57 +0000] "POST /api/v1/webhooks/bench/ HTTP/1.1" 200 48 "-" "-"
+INFO 2026-12-26 13:48:57,246 orders.webhooks request_id=5314501a0c154bb28c212e6cf5a0061d Payment webhook evt_00000110: replay of an already-recorded event (applied)
+127.0.0.1 - - [26/Dec/2026:13:48:57 +0000] "POST /api/v1/webhooks/bench/ HTTP/1.1" 200 48 "-" "-"
+127.0.0.1 - - [26/Dec/2026:13:48:57 +0000] "POST /api/v1/webhooks/bench/ HTTP/1.1" 200 48 "-" "-"
+INFO 2026-12-26 13:48:57,261 orders.webhooks request_id=d14f36b573e746c49b2ed0a48476933c Payment webhook evt_00000111: replay of an already-recorded event (applied)
+127.0.0.1 - - [26/Dec/2026:13:48:57 +0000] "GET /api/v1/store/orders/guest/ORD-2026-CC4FD911/ HTTP/1.1" 200 1049 "-" "Grafana k6/2.4.0"
+INFO 2026-12-26 13:48:57,268 orders.webhooks request_id=bffdff5f4d52401e9a3209d0f344ca68 Payment webhook evt_00000111: replay of an already-recorded event (applied)
+127.0.0.1 - - [26/Dec/2026:13:48:57 +0000] "POST /api/v1/webhooks/bench/ HTTP/1.1" 200 48 "-" "-"
+127.0.0.1 - - [26/Dec/2026:13:48:57 +0000] "POST /api/v1/webhooks/bench/ HTTP/1.1" 200 48 "-" "-"
+127.0.0.1 - - [26/Dec/2026:13:48:57 +0000] "GET /api/v1/store/orders/guest/ORD-2026-1CE92F21/ HTTP/1.1" 200 1095 "-" "Grafana k6/2.4.0"
+127.0.0.1 - - [26/Dec/2026:13:48:57 +0000] "POST /api/v1/webhooks/bench/ HTTP/1.1" 200 93 "-" "-"
+127.0.0.1 - - [26/Dec/2026:13:48:57 +0000] "GET /api/v1/store/orders/guest/ORD-2026-7984BB14/ HTTP/1.1" 200 1053 "-" "Grafana k6/2.4.0"
+127.0.0.1 - - [26/Dec/2026:13:48:57 +0000] "GET /api/v1/store/orders/guest/ORD-2026-57AB777C/ HTTP/1.1" 200 1049 "-" "Grafana k6/2.4.0"
+127.0.0.1 - - [26/Dec/2026:13:48:57 +0000] "GET /api/v1/store/orders/guest/ORD-2026-30FC27EF/ HTTP/1.1" 200 1052 "-" "Grafana k6/2.4.0"
+127.0.0.1 - - [26/Dec/2026:13:48:57 +0000] "GET /api/v1/store/orders/guest/ORD-2026-A21E58FE/ HTTP/1.1" 200 1055 "-" "Grafana k6/2.4.0"
+127.0.0.1 - - [26/Dec/2026:13:48:57 +0000] "GET /api/v1/store/orders/guest/ORD-2026-C98FBBD2/ HTTP/1.1" 200 1049 "-" "Grafana k6/2.4.0"
+127.0.0.1 - - [26/Dec/2026:13:48:57 +0000] "GET /api/v1/store/orders/guest/ORD-2026-C5B30DC6/ HTTP/1.1" 200 1050 "-" "Grafana k6/2.4.0"
+127.0.0.1 - - [26/Dec/2026:13:48:57 +0000] "GET /api/v1/store/orders/guest/ORD-2026-A6E8D410/ HTTP/1.1" 200 1046 "-" "Grafana k6/2.4.0"
+127.0.0.1 - - [26/Dec/2026:13:48:57 +0000] "GET /api/v1/store/orders/guest/ORD-2026-E32D0BF5/ HTTP/1.1" 200 1049 "-" "Grafana k6/2.4.0"
+127.0.0.1 - - [26/Dec/2026:13:48:57 +0000] "GET /api/v1/store/orders/guest/ORD-2026-A3A61D89/ HTTP/1.1" 200 1052 "-" "Grafana k6/2.4.0"
+127.0.0.1 - - [26/Dec/2026:13:48:57 +0000] "GET /api/v1/store/orders/guest/ORD-2026-F57F6800/ HTTP/1.1" 200 1052 "-" "Grafana k6/2.4.0"
+127.0.0.1 - - [26/Dec/2026:13:48:57 +0000] "GET /api/v1/store/orders/guest/ORD-2026-9EF63B13/ HTTP/1.1" 200 1052 "-" "Grafana k6/2.4.0"
+127.0.0.1 - - [26/Dec/2026:13:48:57 +0000] "GET /api/v1/store/orders/guest/ORD-2026-AF023CAF/ HTTP/1.1" 200 1050 "-" "Grafana k6/2.4.0"
+127.0.0.1 - - [26/Dec/2026:13:48:57 +0000] "GET /api/v1/store/orders/guest/ORD-2026-7A828E61/ HTTP/1.1" 200 1046 "-" "Grafana k6/2.4.0"
+127.0.0.1 - - [26/Dec/2026:13:48:57 +0000] "GET /api/v1/store/orders/guest/ORD-2026-126FEA18/ HTTP/1.1" 200 1059 "-" "Grafana k6/2.4.0"
+127.0.0.1 - - [26/Dec/2026:13:48:57 +0000] "GET /api/v1/store/orders/guest/ORD-2026-8C31BF90/ HTTP/1.1" 200 1055 "-" "Grafana k6/2.4.0"
+127.0.0.1 - - [26/Dec/2026:13:48:57 +0000] "GET /api/v1/store/orders/guest/ORD-2026-CB6CE57A/ HTTP/1.1" 200 1053 "-" "Grafana k6/2.4.0"
+127.0.0.1 - - [26/Dec/2026:13:48:57 +0000] "GET /api/v1/store/orders/guest/ORD-2026-9B382B3E/ HTTP/1.1" 200 1049 "-" "Grafana k6/2.4.0"
+127.0.0.1 - - [26/Dec/2026:13:48:57 +0000] "GET /api/v1/store/orders/guest/ORD-2026-9AE0C750/ HTTP/1.1" 200 1098 "-" "Grafana k6/2.4.0"
+127.0.0.1 - - [26/Dec/2026:13:48:57 +0000] "GET /api/v1/store/orders/guest/ORD-2026-D81BB485/ HTTP/1.1" 200 1055 "-" "Grafana k6/2.4.0"
+127.0.0.1 - - [26/Dec/2026:13:48:57 +0000] "GET /api/v1/store/orders/guest/ORD-2026-9033944B/ HTTP/1.1" 200 1051 "-" "Grafana k6/2.4.0"
+127.0.0.1 - - [26/Dec/2026:13:48:57 +0000] "GET /api/v1/store/orders/guest/ORD-2026-0B64D097/ HTTP/1.1" 200 1104 "-" "Grafana k6/2.4.0"
+127.0.0.1 - - [26/Dec/2026:13:48:57 +0000] "GET /api/v1/store/orders/guest/ORD-2026-2B43F512/ HTTP/1.1" 200 1053 "-" "Grafana k6/2.4.0"
+127.0.0.1 - - [26/Dec/2026:13:48:57 +0000] "GET /api/v1/store/orders/guest/ORD-2026-E00F254D/ HTTP/1.1" 200 1050 "-" "Grafana k6/2.4.0"
+127.0.0.1 - - [26/Dec/2026:13:48:57 +0000] "GET /api/v1/store/orders/guest/ORD-2026-AA6E3779/ HTTP/1.1" 200 1051 "-" "Grafana k6/2.4.0"
+127.0.0.1 - - [26/Dec/2026:13:48:57 +0000] "GET /api/v1/store/orders/guest/ORD-2026-51155C86/ HTTP/1.1" 200 1050 "-" "Grafana k6/2.4.0"
+127.0.0.1 - - [26/Dec/2026:13:48:57 +0000] "GET /api/v1/store/orders/guest/ORD-2026-0639226A/ HTTP/1.1" 200 1093 "-" "Grafana k6/2.4.0"
+127.0.0.1 - - [26/Dec/2026:13:48:57 +0000] "GET /api/v1/store/orders/guest/ORD-2026-13C449E9/ HTTP/1.1" 200 1052 "-" "Grafana k6/2.4.0"
+127.0.0.1 - - [26/Dec/2026:13:48:57 +0000] "GET /api/v1/store/orders/guest/ORD-2026-0CFB45C0/ HTTP/1.1" 200 1044 "-" "Grafana k6/2.4.0"
+127.0.0.1 - - [26/Dec/2026:13:48:57 +0000] "GET /api/v1/store/orders/guest/ORD-2026-831BE2A2/ HTTP/1.1" 200 1052 "-" "Grafana k6/2.4.0"
+127.0.0.1 - - [26/Dec/2026:13:48:57 +0000] "GET /api/v1/store/orders/guest/ORD-2026-D0670867/ HTTP/1.1" 200 1050 "-" "Grafana k6/2.4.0"
+127.0.0.1 - - [26/Dec/2026:13:48:57 +0000] "GET /api/v1/store/orders/guest/ORD-2026-479C9DF2/ HTTP/1.1" 200 1049 "-" "Grafana k6/2.4.0"
+127.0.0.1 - - [26/Dec/2026:13:48:57 +0000] "GET /api/v1/store/orders/guest/ORD-2026-EB2B5712/ HTTP/1.1" 200 1054 "-" "Grafana k6/2.4.0"
+127.0.0.1 - - [26/Dec/2026:13:48:57 +0000] "GET /api/v1/store/orders/guest/ORD-2026-6FE47AD1/ HTTP/1.1" 200 1057 "-" "Grafana k6/2.4.0"
+127.0.0.1 - - [26/Dec/2026:13:48:57 +0000] "GET /api/v1/store/orders/guest/ORD-2026-69DDD620/ HTTP/1.1" 200 1049 "-" "Grafana k6/2.4.0"
+127.0.0.1 - - [26/Dec/2026:13:48:57 +0000] "GET /api/v1/store/orders/guest/ORD-2026-FE2CE4A9/ HTTP/1.1" 200 1052 "-" "Grafana k6/2.4.0"
+127.0.0.1 - - [26/Dec/2026:13:48:57 +0000] "GET /api/v1/store/orders/guest/ORD-2026-B5AB6AB0/ HTTP/1.1" 200 1049 "-" "Grafana k6/2.4.0"
+127.0.0.1 - - [26/Dec/2026:13:48:57 +0000] "GET /api/v1/store/orders/guest/ORD-2026-6DABDB3F/ HTTP/1.1" 200 1048 "-" "Grafana k6/2.4.0"
+127.0.0.1 - - [26/Dec/2026:13:48:57 +0000] "GET /api/v1/store/orders/guest/ORD-2026-EFB5ADAD/ HTTP/1.1" 200 1053 "-" "Grafana k6/2.4.0"
+127.0.0.1 - - [26/Dec/2026:13:48:57 +0000] "GET /api/v1/store/orders/guest/ORD-2026-644FCD7A/ HTTP/1.1" 200 1050 "-" "Grafana k6/2.4.0"
+127.0.0.1 - - [26/Dec/2026:13:48:57 +0000] "GET /api/v1/store/orders/guest/ORD-2026-EA49CD6C/ HTTP/1.1" 200 1097 "-" "Grafana k6/2.4.0"
+127.0.0.1 - - [26/Dec/2026:13:49:16 +0000] "GET /health/ HTTP/1.1" 200 150 "-" "Python-urllib/3.15"
+127.0.0.1 - - [26/Dec/2026:13:49:16 +0000] "GET /health/ HTTP/1.1" 200 150 "-" "Python-urllib/3.15"
+127.0.0.1 - - [26/Dec/2026:13:49:16 +0000] "GET /health/ HTTP/1.1" 200 150 "-" "Python-urllib/3.15"
+127.0.0.1 - - [26/Dec/2026:13:49:47 +0000] "GET /health/ HTTP/1.1" 200 150 "-" "Python-urllib/3.15"
+127.0.0.1 - - [26/Dec/2026:13:49:47 +0000] "GET /health/ HTTP/1.1" 200 150 "-" "Python-urllib/3.15"
+127.0.0.1 - - [26/Dec/2026:13:49:47 +0000] "GET /health/ HTTP/1.1" 200 150 "-" "Python-urllib/3.15"
+127.0.0.1 - - [26/Dec/2026:13:50:17 +0000] "GET /health/ HTTP/1.1" 200 150 "-" "Python-urllib/3.15"
+127.0.0.1 - - [26/Dec/2026:13:50:17 +0000] "GET /health/ HTTP/1.1" 200 150 "-" "Python-urllib/3.15"
+127.0.0.1 - - [26/Dec/2026:13:50:17 +0000] "GET /health/ HTTP/1.1" 200 150 "-" "Python-urllib/3.15"
+127.0.0.1 - - [26/Dec/2026:13:50:47 +0000] "GET /health/ HTTP/1.1" 200 150 "-" "Python-urllib/3.15"
+127.0.0.1 - - [26/Dec/2026:13:50:47 +0000] "GET /health/ HTTP/1.1" 200 150 "-" "Python-urllib/3.15"
+127.0.0.1 - - [26/Dec/2026:13:50:48 +0000] "GET /health/ HTTP/1.1" 200 150 "-" "Python-urllib/3.15"
+127.0.0.1 - - [26/Dec/2026:13:51:18 +0000] "GET /health/ HTTP/1.1" 200 150 "-" "Python-urllib/3.15"
+127.0.0.1 - - [26/Dec/2026:13:51:18 +0000] "GET /health/ HTTP/1.1" 200 150 "-" "Python-urllib/3.15"
+127.0.0.1 - - [26/Dec/2026:13:51:18 +0000] "GET /health/ HTTP/1.1" 200 150 "-" "Python-urllib/3.15"
+INFO 2026-12-26 13:51:25,082 common.audit request_id=cf2e3419e32a48b1bf1e56a3375ed907 audit auth.login id=481 actor=bench-admin order=None request_id=cf2e3419e32a48b1bf1e56a3375ed907 detail={'username': 'bench-admin'}
+127.0.0.1 - - [26/Dec/2026:13:51:25 +0000] "POST /api/v1/account/login/ HTTP/1.1" 200 246 "-" "Grafana k6/2.4.0"
+127.0.0.1 - - [26/Dec/2026:13:51:25 +0000] "GET /api/v1/store/products/race-product-02/ HTTP/1.1" 200 384 "-" "Grafana k6/2.4.0"
+[2026-12-26 13:51:25 +0000] [16] [INFO] Autorestarting worker after current request.
+INFO 2026-12-26 13:51:25,257 common.audit request_id=3a91683565a5485f912a39f1ea96595d audit order.created id=482 actor=None order=2832 request_id=3a91683565a5485f912a39f1ea96595d detail={'order_id': 2832, 'total_amount': '637.82', 'coupon': None, 'item_count': 1, 'shipping_method': 'standard', 'shipping_amount': '49.00'}
+127.0.0.1 - - [26/Dec/2026:13:51:25 +0000] "POST /api/v1/store/orders/checkout/ HTTP/1.1" 201 1069 "-" "Grafana k6/2.4.0"
+INFO 2026-12-26 13:51:25,294 common.audit request_id=2282a1c78f5f4e9c824366160f50b88a audit order.created id=483 actor=None order=2833 request_id=2282a1c78f5f4e9c824366160f50b88a detail={'order_id': 2833, 'total_amount': '637.82', 'coupon': None, 'item_count': 1, 'shipping_method': 'standard', 'shipping_amount': '49.00'}
+127.0.0.1 - - [26/Dec/2026:13:51:25 +0000] "POST /api/v1/store/orders/checkout/ HTTP/1.1" 201 1065 "-" "Grafana k6/2.4.0"
+INFO 2026-12-26 13:51:25,329 common.audit request_id=88e061194f42479c95d778a484ec9c18 audit order.created id=484 actor=None order=2834 request_id=88e061194f42479c95d778a484ec9c18 detail={'order_id': 2834, 'total_amount': '637.82', 'coupon': None, 'item_count': 1, 'shipping_method': 'standard', 'shipping_amount': '49.00'}
+127.0.0.1 - - [26/Dec/2026:13:51:25 +0000] "POST /api/v1/store/orders/checkout/ HTTP/1.1" 201 1065 "-" "Grafana k6/2.4.0"
+INFO 2026-12-26 13:51:25,371 common.audit request_id=55c72981be8a459c81262d59722345ee audit order.created id=485 actor=None order=2835 request_id=55c72981be8a459c81262d59722345ee detail={'order_id': 2835, 'total_amount': '637.82', 'coupon': None, 'item_count': 1, 'shipping_method': 'standard', 'shipping_amount': '49.00'}
+127.0.0.1 - - [26/Dec/2026:13:51:25 +0000] "POST /api/v1/store/orders/checkout/ HTTP/1.1" 201 1067 "-" "Grafana k6/2.4.0"
+INFO 2026-12-26 13:51:25,410 common.audit request_id=961aa1efdb604012a5e33542e8d5e6ba audit order.created id=486 actor=None order=2836 request_id=961aa1efdb604012a5e33542e8d5e6ba detail={'order_id': 2836, 'total_amount': '637.82', 'coupon': None, 'item_count': 1, 'shipping_method': 'standard', 'shipping_amount': '49.00'}
+127.0.0.1 - - [26/Dec/2026:13:51:25 +0000] "POST /api/v1/store/orders/checkout/ HTTP/1.1" 201 1067 "-" "Grafana k6/2.4.0"
+INFO 2026-12-26 13:51:25,450 orders.views.checkout request_id=8ec1ae6cf35b423a843e9e55ad490b62 Checkout refused: product 102 requested 1, available 0
+127.0.0.1 - - [26/Dec/2026:13:51:25 +0000] "POST /api/v1/store/orders/checkout/ HTTP/1.1" 409 99 "-" "Grafana k6/2.4.0"
+INFO 2026-12-26 13:51:25,476 orders.views.checkout request_id=e3e6029ca7784f9b991e59c2fcfd3a7b Checkout refused: product 102 requested 1, available 0
+127.0.0.1 - - [26/Dec/2026:13:51:25 +0000] "POST /api/v1/store/orders/checkout/ HTTP/1.1" 409 99 "-" "Grafana k6/2.4.0"
+INFO 2026-12-26 13:51:25,500 orders.views.checkout request_id=8a8f703f1d8e4c7388f7dc7266a673b7 Checkout refused: product 102 requested 1, available 0
+127.0.0.1 - - [26/Dec/2026:13:51:25 +0000] "POST /api/v1/store/orders/checkout/ HTTP/1.1" 409 99 "-" "Grafana k6/2.4.0"
+INFO 2026-12-26 13:51:25,539 orders.views.checkout request_id=6a4a5051de0c418c916c71039606b9a1 Checkout refused: product 102 requested 1, available 0
+127.0.0.1 - - [26/Dec/2026:13:51:25 +0000] "POST /api/v1/store/orders/checkout/ HTTP/1.1" 409 99 "-" "Grafana k6/2.4.0"
+INFO 2026-12-26 13:51:25,577 orders.views.checkout request_id=8b79b51997334f41bf8588c56f236d4b Checkout refused: product 102 requested 1, available 0
+127.0.0.1 - - [26/Dec/2026:13:51:25 +0000] "POST /api/v1/store/orders/checkout/ HTTP/1.1" 409 99 "-" "Grafana k6/2.4.0"
+INFO 2026-12-26 13:51:25,616 orders.views.checkout request_id=487af8a6111d4e269f4ce8e08d051ac5 Checkout refused: product 102 requested 1, available 0
+127.0.0.1 - - [26/Dec/2026:13:51:25 +0000] "POST /api/v1/store/orders/checkout/ HTTP/1.1" 409 99 "-" "Grafana k6/2.4.0"
+INFO 2026-12-26 13:51:25,657 orders.views.checkout request_id=789822c5ca73470694b0811bbd070129 Checkout refused: product 102 requested 1, available 0
+127.0.0.1 - - [26/Dec/2026:13:51:25 +0000] "POST /api/v1/store/orders/checkout/ HTTP/1.1" 409 99 "-" "Grafana k6/2.4.0"
+127.0.0.1 - - [26/Dec/2026:13:51:25 +0000] "POST /api/v1/admin/products/bulk-stock/ HTTP/1.1" 201 148 "-" "Grafana k6/2.4.0"
+[2026-12-26 13:51:25 +0000] [16] [INFO] Worker exiting (pid: 16)
+INFO 2026-12-26 13:51:25,698 common.audit request_id=1b70bf17b55441f591f7116adbd36e09 audit order.created id=487 actor=None order=2844 request_id=1b70bf17b55441f591f7116adbd36e09 detail={'order_id': 2844, 'total_amount': '637.82', 'coupon': None, 'item_count': 1, 'shipping_method': 'standard', 'shipping_amount': '49.00'}
+127.0.0.1 - - [26/Dec/2026:13:51:25 +0000] "POST /api/v1/store/orders/checkout/ HTTP/1.1" 201 1065 "-" "Grafana k6/2.4.0"
+INFO 2026-12-26 13:51:25,742 common.audit request_id=6a7328c9b5e6468fb46e5c81b61eaad2 audit order.created id=488 actor=None order=2845 request_id=6a7328c9b5e6468fb46e5c81b61eaad2 detail={'order_id': 2845, 'total_amount': '637.82', 'coupon': None, 'item_count': 1, 'shipping_method': 'standard', 'shipping_amount': '49.00'}
+127.0.0.1 - - [26/Dec/2026:13:51:25 +0000] "POST /api/v1/store/orders/checkout/ HTTP/1.1" 201 1070 "-" "Grafana k6/2.4.0"
+INFO 2026-12-26 13:51:25,791 common.audit request_id=19a0bad0405d4b38820a853daa2974f7 audit order.created id=489 actor=None order=2846 request_id=19a0bad0405d4b38820a853daa2974f7 detail={'order_id': 2846, 'total_amount': '637.82', 'coupon': None, 'item_count': 1, 'shipping_method': 'standard', 'shipping_amount': '49.00'}
+127.0.0.1 - - [26/Dec/2026:13:51:25 +0000] "POST /api/v1/store/orders/checkout/ HTTP/1.1" 201 1107 "-" "Grafana k6/2.4.0"
+INFO 2026-12-26 13:51:25,832 common.audit request_id=04dc3347d40a492b84b246f8748d23e7 audit order.created id=490 actor=None order=2847 request_id=04dc3347d40a492b84b246f8748d23e7 detail={'order_id': 2847, 'total_amount': '637.82', 'coupon': None, 'item_count': 1, 'shipping_method': 'standard', 'shipping_amount': '49.00'}
+127.0.0.1 - - [26/Dec/2026:13:51:25 +0000] "POST /api/v1/store/orders/checkout/ HTTP/1.1" 201 1072 "-" "Grafana k6/2.4.0"
+INFO 2026-12-26 13:51:25,885 common.audit request_id=9e933b90071b4fb2a88b0742b422ae28 audit order.created id=491 actor=None order=2848 request_id=9e933b90071b4fb2a88b0742b422ae28 detail={'order_id': 2848, 'total_amount': '637.82', 'coupon': None, 'item_count': 1, 'shipping_method': 'standard', 'shipping_amount': '49.00'}
+127.0.0.1 - - [26/Dec/2026:13:51:25 +0000] "POST /api/v1/store/orders/checkout/ HTTP/1.1" 201 1114 "-" "Grafana k6/2.4.0"
+INFO 2026-12-26 13:51:25,919 orders.views.checkout request_id=ff100938bdbd476c95619f4f981af46a Checkout refused: product 102 requested 1, available 0
+127.0.0.1 - - [26/Dec/2026:13:51:25 +0000] "POST /api/v1/store/orders/checkout/ HTTP/1.1" 409 99 "-" "Grafana k6/2.4.0"
+INFO 2026-12-26 13:51:25,963 orders.views.checkout request_id=dc4227c0087d4035b32fa757501d368a Checkout refused: product 102 requested 1, available 0
+127.0.0.1 - - [26/Dec/2026:13:51:25 +0000] "POST /api/v1/store/orders/checkout/ HTTP/1.1" 409 99 "-" "Grafana k6/2.4.0"
+INFO 2026-12-26 13:51:25,988 orders.views.checkout request_id=1ce0868f5dd14e9fab34276bbb403315 Checkout refused: product 102 requested 1, available 0
+127.0.0.1 - - [26/Dec/2026:13:51:25 +0000] "POST /api/v1/store/orders/checkout/ HTTP/1.1" 409 99 "-" "Grafana k6/2.4.0"
+[2026-12-26 13:51:26 +0000] [1] [INFO] Control socket listening at /home/appuser/.gunicorn/gunicorn.ctl
+[2026-12-26 13:51:26 +0000] [290] [INFO] Booting worker with pid: 290
+INFO 2026-12-26 13:51:26,031 orders.views.checkout request_id=14a2dcf06c134a289ee76514386c19d2 Checkout refused: product 102 requested 1, available 0
+127.0.0.1 - - [26/Dec/2026:13:51:26 +0000] "POST /api/v1/store/orders/checkout/ HTTP/1.1" 409 99 "-" "Grafana k6/2.4.0"
+INFO 2026-12-26 13:51:26,062 orders.views.checkout request_id=12acd58d71224675abad58b9753692a8 Checkout refused: product 102 requested 1, available 0
+127.0.0.1 - - [26/Dec/2026:13:51:26 +0000] "POST /api/v1/store/orders/checkout/ HTTP/1.1" 409 99 "-" "Grafana k6/2.4.0"
+INFO 2026-12-26 13:51:26,102 orders.views.checkout request_id=964b979806a640c0b4ae1fc95008c4c0 Checkout refused: product 102 requested 1, available 0
+127.0.0.1 - - [26/Dec/2026:13:51:26 +0000] "POST /api/v1/store/orders/checkout/ HTTP/1.1" 409 99 "-" "Grafana k6/2.4.0"
+INFO 2026-12-26 13:51:26,128 orders.views.checkout request_id=c2ebf892769540f8b15f5addd090c9e3 Checkout refused: product 102 requested 1, available 0
+127.0.0.1 - - [26/Dec/2026:13:51:26 +0000] "POST /api/v1/store/orders/checkout/ HTTP/1.1" 409 99 "-" "Grafana k6/2.4.0"
+INFO 2026-12-26 13:51:26,165 orders.views.checkout request_id=137567f3971548328d56a38794783674 Checkout refused: product 102 requested 1, available 0
+127.0.0.1 - - [26/Dec/2026:13:51:26 +0000] "POST /api/v1/store/orders/checkout/ HTTP/1.1" 409 99 "-" "Grafana k6/2.4.0"
+INFO 2026-12-26 13:51:26,191 orders.views.checkout request_id=d32b1814b5904ac69945f8f902816c5c Checkout refused: product 102 requested 1, available 0
+127.0.0.1 - - [26/Dec/2026:13:51:26 +0000] "POST /api/v1/store/orders/checkout/ HTTP/1.1" 409 99 "-" "Grafana k6/2.4.0"
+INFO 2026-12-26 13:51:26,229 orders.views.checkout request_id=e1fb86e234394df6b297cc88008f66e4 Checkout refused: product 102 requested 1, available 0
+127.0.0.1 - - [26/Dec/2026:13:51:26 +0000] "POST /api/v1/store/orders/checkout/ HTTP/1.1" 409 99 "-" "Grafana k6/2.4.0"
+INFO 2026-12-26 13:51:26,261 orders.views.checkout request_id=46412d6ab35a49fd8b046ea61fd7ca1f Checkout refused: product 102 requested 1, available 0
+127.0.0.1 - - [26/Dec/2026:13:51:26 +0000] "POST /api/v1/store/orders/checkout/ HTTP/1.1" 409 99 "-" "Grafana k6/2.4.0"
+INFO 2026-12-26 13:51:26,293 orders.views.checkout request_id=d3bc40cdfdc44ddd818bd9ea8bb5f8e0 Checkout refused: product 102 requested 1, available 0
+127.0.0.1 - - [26/Dec/2026:13:51:26 +0000] "POST /api/v1/store/orders/checkout/ HTTP/1.1" 409 99 "-" "Grafana k6/2.4.0"
+INFO 2026-12-26 13:51:26,344 orders.views.checkout request_id=608f67d1830b43309c6182631ed7b8ad Checkout refused: product 102 requested 1, available 0
+127.0.0.1 - - [26/Dec/2026:13:51:26 +0000] "POST /api/v1/store/orders/checkout/ HTTP/1.1" 409 99 "-" "Grafana k6/2.4.0"
+INFO 2026-12-26 13:51:26,411 orders.views.checkout request_id=6d42a83425ee4db89a21f1d541c3c70f Checkout refused: product 102 requested 1, available 0
+127.0.0.1 - - [26/Dec/2026:13:51:26 +0000] "POST /api/v1/store/orders/checkout/ HTTP/1.1" 409 99 "-" "Grafana k6/2.4.0"
+INFO 2026-12-26 13:51:26,442 orders.views.checkout request_id=ccd7cd4aefe7474fb146cedf86ca0946 Checkout refused: product 102 requested 1, available 0
+127.0.0.1 - - [26/Dec/2026:13:51:26 +0000] "POST /api/v1/store/orders/checkout/ HTTP/1.1" 409 99 "-" "Grafana k6/2.4.0"
+INFO 2026-12-26 13:51:26,504 orders.views.checkout request_id=8338a765e85b4421aed18f7ab585171b Checkout refused: product 102 requested 1, available 0
+127.0.0.1 - - [26/Dec/2026:13:51:26 +0000] "POST /api/v1/store/orders/checkout/ HTTP/1.1" 409 99 "-" "Grafana k6/2.4.0"
+INFO 2026-12-26 13:51:26,547 orders.views.checkout request_id=af3a13a3f1bb4b29bed1195af4a28111 Checkout refused: product 102 requested 1, available 0
+127.0.0.1 - - [26/Dec/2026:13:51:26 +0000] "POST /api/v1/store/orders/checkout/ HTTP/1.1" 409 99 "-" "Grafana k6/2.4.0"
+INFO 2026-12-26 13:51:26,578 orders.views.checkout request_id=2d72244772f844bc96aa44631ba77b95 Checkout refused: product 102 requested 1, available 0
+127.0.0.1 - - [26/Dec/2026:13:51:26 +0000] "POST /api/v1/store/orders/checkout/ HTTP/1.1" 409 99 "-" "Grafana k6/2.4.0"
+INFO 2026-12-26 13:51:26,617 orders.views.checkout request_id=853f26505ae344e8a417f6cdeac083f4 Checkout refused: product 102 requested 1, available 0
+127.0.0.1 - - [26/Dec/2026:13:51:26 +0000] "POST /api/v1/store/orders/checkout/ HTTP/1.1" 409 99 "-" "Grafana k6/2.4.0"
+INFO 2026-12-26 13:51:26,648 orders.views.checkout request_id=4c1440c38a8e40a5b4364c4d060bd66d Checkout refused: product 102 requested 1, available 0
+127.0.0.1 - - [26/Dec/2026:13:51:26 +0000] "POST /api/v1/store/orders/checkout/ HTTP/1.1" 409 99 "-" "Grafana k6/2.4.0"
+INFO 2026-12-26 13:51:26,691 orders.views.checkout request_id=6fc7b990419b4f8f863d65c54275e087 Checkout refused: product 102 requested 1, available 0
+127.0.0.1 - - [26/Dec/2026:13:51:26 +0000] "POST /api/v1/store/orders/checkout/ HTTP/1.1" 409 99 "-" "Grafana k6/2.4.0"
+INFO 2026-12-26 13:51:26,716 orders.views.checkout request_id=b7a5a06e6d7d436187aa8d28136cbe64 Checkout refused: product 102 requested 1, available 0
+127.0.0.1 - - [26/Dec/2026:13:51:26 +0000] "POST /api/v1/store/orders/checkout/ HTTP/1.1" 409 99 "-" "Grafana k6/2.4.0"
+INFO 2026-12-26 13:51:26,759 orders.views.checkout request_id=150e79aa71ad41f2b8be74e461645a59 Checkout refused: product 102 requested 1, available 0
+127.0.0.1 - - [26/Dec/2026:13:51:26 +0000] "POST /api/v1/store/orders/checkout/ HTTP/1.1" 409 99 "-" "Grafana k6/2.4.0"
+INFO 2026-12-26 13:51:26,796 orders.views.checkout request_id=47f4039c674f420d8ff5722c582e7168 Checkout refused: product 102 requested 1, available 0
+127.0.0.1 - - [26/Dec/2026:13:51:26 +0000] "POST /api/v1/store/orders/checkout/ HTTP/1.1" 409 99 "-" "Grafana k6/2.4.0"
+INFO 2026-12-26 13:51:26,830 orders.views.checkout request_id=7aecbfaa1b7e41368565f1306c53f664 Checkout refused: product 102 requested 1, available 0
+127.0.0.1 - - [26/Dec/2026:13:51:26 +0000] "POST /api/v1/store/orders/checkout/ HTTP/1.1" 409 99 "-" "Grafana k6/2.4.0"
+INFO 2026-12-26 13:51:26,871 orders.views.checkout request_id=2b4906585c3f4415aa76197b10ab7218 Checkout refused: product 102 requested 1, available 0
+127.0.0.1 - - [26/Dec/2026:13:51:26 +0000] "POST /api/v1/store/orders/checkout/ HTTP/1.1" 409 99 "-" "Grafana k6/2.4.0"
+INFO 2026-12-26 13:51:26,909 orders.views.checkout request_id=d2a8c31e4fd146d986c98d75ca54be28 Checkout refused: product 102 requested 1, available 0
+127.0.0.1 - - [26/Dec/2026:13:51:26 +0000] "POST /api/v1/store/orders/checkout/ HTTP/1.1" 409 99 "-" "Grafana k6/2.4.0"
+INFO 2026-12-26 13:51:26,943 orders.views.checkout request_id=bad4665e3e7b4231bae0a5049588c561 Checkout refused: product 102 requested 1, available 0
+127.0.0.1 - - [26/Dec/2026:13:51:26 +0000] "POST /api/v1/store/orders/checkout/ HTTP/1.1" 409 99 "-" "Grafana k6/2.4.0"
+INFO 2026-12-26 13:51:26,977 orders.views.checkout request_id=21fb8d4f8bc3472aa46e6163ff16dc9f Checkout refused: product 102 requested 1, available 0
+127.0.0.1 - - [26/Dec/2026:13:51:26 +0000] "POST /api/v1/store/orders/checkout/ HTTP/1.1" 409 99 "-" "Grafana k6/2.4.0"
+INFO 2026-12-26 13:51:27,011 orders.views.checkout request_id=7a9b8db575da4fc79591c702ca40c42f Checkout refused: product 102 requested 1, available 0
+127.0.0.1 - - [26/Dec/2026:13:51:27 +0000] "POST /api/v1/store/orders/checkout/ HTTP/1.1" 409 99 "-" "Grafana k6/2.4.0"
+INFO 2026-12-26 13:51:27,049 orders.views.checkout request_id=af542e3c25e14c369f1290c09317f682 Checkout refused: product 102 requested 1, available 0
+127.0.0.1 - - [26/Dec/2026:13:51:27 +0000] "POST /api/v1/store/orders/checkout/ HTTP/1.1" 409 99 "-" "Grafana k6/2.4.0"
+INFO 2026-12-26 13:51:27,081 orders.views.checkout request_id=19cff20f3e304d2dbd784ea17c4d7302 Checkout refused: product 102 requested 1, available 0
+127.0.0.1 - - [26/Dec/2026:13:51:27 +0000] "POST /api/v1/store/orders/checkout/ HTTP/1.1" 409 99 "-" "Grafana k6/2.4.0"
+INFO 2026-12-26 13:51:27,118 orders.views.checkout request_id=6c6bb5bc420a4083b0af4bbc0ad45f2e Checkout refused: product 102 requested 1, available 0
+127.0.0.1 - - [26/Dec/2026:13:51:27 +0000] "POST /api/v1/store/orders/checkout/ HTTP/1.1" 409 99 "-" "Grafana k6/2.4.0"
+INFO 2026-12-26 13:51:27,153 orders.views.checkout request_id=65f6ee0000944623b64e2394a250ac72 Checkout refused: product 102 requested 1, available 0
+127.0.0.1 - - [26/Dec/2026:13:51:27 +0000] "POST /api/v1/store/orders/checkout/ HTTP/1.1" 409 99 "-" "Grafana k6/2.4.0"
+INFO 2026-12-26 13:51:27,184 orders.views.checkout request_id=c89f0eb4948a41fb970aae0983fa597f Checkout refused: product 102 requested 1, available 0
+127.0.0.1 - - [26/Dec/2026:13:51:27 +0000] "POST /api/v1/store/orders/checkout/ HTTP/1.1" 409 99 "-" "Grafana k6/2.4.0"
+INFO 2026-12-26 13:51:27,221 orders.views.checkout request_id=e8274da9ee544689b84b65bb1bf3f31f Checkout refused: product 102 requested 1, available 0
+127.0.0.1 - - [26/Dec/2026:13:51:27 +0000] "POST /api/v1/store/orders/checkout/ HTTP/1.1" 409 99 "-" "Grafana k6/2.4.0"
+INFO 2026-12-26 13:51:27,256 orders.views.checkout request_id=3e1c69a760254bdf8f605656dbb93174 Checkout refused: product 102 requested 1, available 0
+127.0.0.1 - - [26/Dec/2026:13:51:27 +0000] "POST /api/v1/store/orders/checkout/ HTTP/1.1" 409 99 "-" "Grafana k6/2.4.0"
+INFO 2026-12-26 13:51:27,291 orders.views.checkout request_id=5c720e4f472e434a85d60a14f33a52a9 Checkout refused: product 102 requested 1, available 0
+127.0.0.1 - - [26/Dec/2026:13:51:27 +0000] "POST /api/v1/store/orders/checkout/ HTTP/1.1" 409 99 "-" "Grafana k6/2.4.0"
+INFO 2026-12-26 13:51:27,318 orders.views.checkout request_id=b22a3728866946b89406c397325ddc3f Checkout refused: product 102 requested 1, available 0
+127.0.0.1 - - [26/Dec/2026:13:51:27 +0000] "POST /api/v1/store/orders/checkout/ HTTP/1.1" 409 99 "-" "Grafana k6/2.4.0"
+INFO 2026-12-26 13:51:27,344 orders.views.checkout request_id=197cfa0ac2e54978a3b07bc62984b957 Checkout refused: product 102 requested 1, available 0
+127.0.0.1 - - [26/Dec/2026:13:51:27 +0000] "POST /api/v1/store/orders/checkout/ HTTP/1.1" 409 99 "-" "Grafana k6/2.4.0"
+INFO 2026-12-26 13:51:27,370 orders.views.checkout request_id=4a3e05ec753f42d59af36ea5eaa96f35 Checkout refused: product 102 requested 1, available 0
+127.0.0.1 - - [26/Dec/2026:13:51:27 +0000] "POST /api/v1/store/orders/checkout/ HTTP/1.1" 409 99 "-" "Grafana k6/2.4.0"
+INFO 2026-12-26 13:51:27,394 orders.views.checkout request_id=18945c926fea47e0b7bd62cfa4c84746 Checkout refused: product 102 requested 1, available 0
+127.0.0.1 - - [26/Dec/2026:13:51:27 +0000] "POST /api/v1/store/orders/checkout/ HTTP/1.1" 409 99 "-" "Grafana k6/2.4.0"
+INFO 2026-12-26 13:51:27,421 orders.views.checkout request_id=0cfe0098ac3843909c1ca16ae18cda25 Checkout refused: product 102 requested 1, available 0
+127.0.0.1 - - [26/Dec/2026:13:51:27 +0000] "POST /api/v1/store/orders/checkout/ HTTP/1.1" 409 99 "-" "Grafana k6/2.4.0"
+INFO 2026-12-26 13:51:27,460 common.audit request_id=a34135e95a29440fa8934ac25d106afd audit payment.initiated id=492 actor=None order=2834 request_id=a34135e95a29440fa8934ac25d106afd detail={'razorpay_order_id': 'pi_00000108', 'amount_paise': 63782}
+127.0.0.1 - - [26/Dec/2026:13:51:27 +0000] "POST /api/v1/store/orders/payment/ HTTP/1.1" 200 126 "-" "Grafana k6/2.4.0"
+INFO 2026-12-26 13:51:27,484 common.audit request_id=00ea1c6750e64fd39a30a90ff25ea4a6 audit payment.initiated id=493 actor=None order=2836 request_id=00ea1c6750e64fd39a30a90ff25ea4a6 detail={'razorpay_order_id': 'pi_00000110', 'amount_paise': 63782}
+127.0.0.1 - - [26/Dec/2026:13:51:27 +0000] "POST /api/v1/store/orders/payment/ HTTP/1.1" 200 126 "-" "Grafana k6/2.4.0"
+INFO 2026-12-26 13:51:27,526 common.audit request_id=aca2140d192f415ab1768480f156e693 audit payment.initiated id=494 actor=None order=2845 request_id=aca2140d192f415ab1768480f156e693 detail={'razorpay_order_id': 'pi_00000112', 'amount_paise': 63782}
+127.0.0.1 - - [26/Dec/2026:13:51:27 +0000] "POST /api/v1/store/orders/payment/ HTTP/1.1" 200 126 "-" "Grafana k6/2.4.0"
+INFO 2026-12-26 13:51:27,546 common.audit request_id=ae68318edecd4d8582b8b6c00fd3aca3 audit payment.initiated id=495 actor=None order=2835 request_id=ae68318edecd4d8582b8b6c00fd3aca3 detail={'razorpay_order_id': 'pi_00000109', 'amount_paise': 63782}
+127.0.0.1 - - [26/Dec/2026:13:51:27 +0000] "POST /api/v1/store/orders/payment/ HTTP/1.1" 200 126 "-" "Grafana k6/2.4.0"
+INFO 2026-12-26 13:51:27,576 common.audit request_id=b94e6216cc5949c2bb9c96303416668b audit payment.initiated id=496 actor=None order=2844 request_id=b94e6216cc5949c2bb9c96303416668b detail={'razorpay_order_id': 'pi_00000111', 'amount_paise': 63782}
+127.0.0.1 - - [26/Dec/2026:13:51:27 +0000] "POST /api/v1/store/orders/payment/ HTTP/1.1" 200 126 "-" "Grafana k6/2.4.0"
+INFO 2026-12-26 13:51:27,581 common.audit request_id=2e68715dc5834dffb02b11c28475a88b audit payment.verified id=497 actor=None order=2834 request_id=2e68715dc5834dffb02b11c28475a88b detail={'razorpay_order_id': 'pi_00000108', 'razorpay_payment_id': 'pi_00000108'}
+INFO 2026-12-26 13:51:27,582 common.audit request_id=2e68715dc5834dffb02b11c28475a88b audit order.paid id=498 actor=None order=2834 request_id=2e68715dc5834dffb02b11c28475a88b detail={'order_id': 2834, 'total_amount': '637.82'}
+127.0.0.1 - - [26/Dec/2026:13:51:27 +0000] "POST /api/v1/store/orders/payment/verify/ HTTP/1.1" 200 116 "-" "Grafana k6/2.4.0"
+INFO 2026-12-26 13:51:27,636 common.audit request_id=04ce544e951a41b6afdcacc9d465d6f4 audit payment.initiated id=499 actor=None order=2846 request_id=04ce544e951a41b6afdcacc9d465d6f4 detail={'razorpay_order_id': 'pi_00000113', 'amount_paise': 63782}
+127.0.0.1 - - [26/Dec/2026:13:51:27 +0000] "POST /api/v1/store/orders/payment/ HTTP/1.1" 200 126 "-" "Grafana k6/2.4.0"
+INFO 2026-12-26 13:51:27,690 common.audit request_id=50cebfdd3d104c4493668e97ec2f4f14 audit payment.verified id=500 actor=None order=2835 request_id=50cebfdd3d104c4493668e97ec2f4f14 detail={'event_id': 'evt_00000113', 'razorpay_order_id': 'pi_00000109', 'razorpay_payment_id': 'pi_00000109'}
+INFO 2026-12-26 13:51:27,691 common.audit request_id=50cebfdd3d104c4493668e97ec2f4f14 audit order.paid id=501 actor=None order=2835 request_id=50cebfdd3d104c4493668e97ec2f4f14 detail={'event_id': 'evt_00000113', 'total_amount': '637.82'}
+INFO 2026-12-26 13:51:27,692 common.audit request_id=13a38b3e46b14f1bb1aa7710d5e148b3 audit payment.initiated id=502 actor=None order=2833 request_id=13a38b3e46b14f1bb1aa7710d5e148b3 detail={'razorpay_order_id': 'pi_00000107', 'amount_paise': 63782}
+127.0.0.1 - - [26/Dec/2026:13:51:27 +0000] "POST /api/v1/store/orders/payment/ HTTP/1.1" 200 126 "-" "Grafana k6/2.4.0"
+INFO 2026-12-26 13:51:27,700 common.audit request_id=0170f52f804649c9a6b40c44b3f45dfc audit payment.initiated id=503 actor=None order=2848 request_id=0170f52f804649c9a6b40c44b3f45dfc detail={'razorpay_order_id': 'pi_00000115', 'amount_paise': 63782}
+127.0.0.1 - - [26/Dec/2026:13:51:27 +0000] "POST /api/v1/store/orders/payment/ HTTP/1.1" 200 126 "-" "Grafana k6/2.4.0"
+INFO 2026-12-26 13:51:27,711 orders.webhooks request_id=d2b2414434034b0699038bf0026d8df0 Payment webhook evt_00000112: order 2834 is already captured; nothing applied
+INFO 2026-12-26 13:51:27,713 common.audit request_id=d2b2414434034b0699038bf0026d8df0 audit payment.already_processed id=504 actor=None order=2834 request_id=d2b2414434034b0699038bf0026d8df0 detail={'event_id': 'evt_00000112', 'razorpay_payment_id': 'pi_00000108', 'payment_status': 'captured'}
+INFO 2026-12-26 13:51:27,716 common.audit request_id=fbd41af3880949f0bbb0748918528fc0 audit payment.already_processed id=505 actor=None order=2835 request_id=fbd41af3880949f0bbb0748918528fc0 detail={'razorpay_order_id': 'pi_00000109', 'razorpay_payment_id': 'pi_00000109', 'order_status': 'confirmed'}
+INFO 2026-12-26 13:51:27,716 orders.views.payment request_id=fbd41af3880949f0bbb0748918528fc0 Payment verify skipped: order 2835 already processed (confirmed)
+127.0.0.1 - - [26/Dec/2026:13:51:27 +0000] "POST /api/v1/store/orders/payment/verify/ HTTP/1.1" 400 88 "-" "Grafana k6/2.4.0"
+127.0.0.1 - - [26/Dec/2026:13:51:27 +0000] "POST /api/v1/webhooks/bench/ HTTP/1.1" 200 93 "-" "-"
+INFO 2026-12-26 13:51:27,742 common.audit request_id=b5eb7bdb184b4539b349a045404c7093 audit payment.verified id=506 actor=None order=2845 request_id=b5eb7bdb184b4539b349a045404c7093 detail={'event_id': 'evt_00000114', 'razorpay_order_id': 'pi_00000112', 'razorpay_payment_id': 'pi_00000112'}
+INFO 2026-12-26 13:51:27,744 common.audit request_id=b5eb7bdb184b4539b349a045404c7093 audit order.paid id=507 actor=None order=2845 request_id=b5eb7bdb184b4539b349a045404c7093 detail={'event_id': 'evt_00000114', 'total_amount': '637.82'}
+127.0.0.1 - - [26/Dec/2026:13:51:27 +0000] "POST /api/v1/webhooks/bench/ HTTP/1.1" 200 93 "-" "-"
+127.0.0.1 - - [26/Dec/2026:13:51:27 +0000] "GET /api/v1/store/orders/guest/ORD-2026-1DD86306/ HTTP/1.1" 200 1035 "-" "Grafana k6/2.4.0"
+INFO 2026-12-26 13:51:27,774 common.audit request_id=a75fc761d8a147fb9dc444c5119a369d audit payment.already_processed id=508 actor=None order=2845 request_id=a75fc761d8a147fb9dc444c5119a369d detail={'razorpay_order_id': 'pi_00000112', 'razorpay_payment_id': 'pi_00000112', 'order_status': 'confirmed'}
+INFO 2026-12-26 13:51:27,774 orders.views.payment request_id=a75fc761d8a147fb9dc444c5119a369d Payment verify skipped: order 2845 already processed (confirmed)
+INFO 2026-12-26 13:51:27,780 common.audit request_id=4886c5d169844bffb952506f36b79b6d audit payment.verified id=509 actor=None order=2836 request_id=4886c5d169844bffb952506f36b79b6d detail={'event_id': 'evt_00000115', 'razorpay_order_id': 'pi_00000110', 'razorpay_payment_id': 'pi_00000110'}
+INFO 2026-12-26 13:51:27,781 common.audit request_id=4886c5d169844bffb952506f36b79b6d audit order.paid id=510 actor=None order=2836 request_id=4886c5d169844bffb952506f36b79b6d detail={'event_id': 'evt_00000115', 'total_amount': '637.82'}
+127.0.0.1 - - [26/Dec/2026:13:51:27 +0000] "POST /api/v1/store/orders/payment/verify/ HTTP/1.1" 400 88 "-" "Grafana k6/2.4.0"
+INFO 2026-12-26 13:51:27,801 common.audit request_id=2120f1ae97e54bd1ab1e19156a21ac32 audit payment.already_processed id=511 actor=None order=2836 request_id=2120f1ae97e54bd1ab1e19156a21ac32 detail={'razorpay_order_id': 'pi_00000110', 'razorpay_payment_id': 'pi_00000110', 'order_status': 'confirmed'}
+INFO 2026-12-26 13:51:27,801 orders.views.payment request_id=2120f1ae97e54bd1ab1e19156a21ac32 Payment verify skipped: order 2836 already processed (confirmed)
+127.0.0.1 - - [26/Dec/2026:13:51:27 +0000] "POST /api/v1/store/orders/payment/verify/ HTTP/1.1" 400 88 "-" "Grafana k6/2.4.0"
+127.0.0.1 - - [26/Dec/2026:13:51:27 +0000] "POST /api/v1/webhooks/bench/ HTTP/1.1" 200 93 "-" "-"
+INFO 2026-12-26 13:51:27,835 common.audit request_id=98c9d762c88d4f7bb1d875cb04ccefd4 audit payment.verified id=512 actor=None order=2833 request_id=98c9d762c88d4f7bb1d875cb04ccefd4 detail={'event_id': 'evt_00000116', 'razorpay_order_id': 'pi_00000107', 'razorpay_payment_id': 'pi_00000107'}
+INFO 2026-12-26 13:51:27,836 common.audit request_id=98c9d762c88d4f7bb1d875cb04ccefd4 audit order.paid id=513 actor=None order=2833 request_id=98c9d762c88d4f7bb1d875cb04ccefd4 detail={'event_id': 'evt_00000116', 'total_amount': '637.82'}
+127.0.0.1 - - [26/Dec/2026:13:51:27 +0000] "POST /api/v1/webhooks/bench/ HTTP/1.1" 200 93 "-" "-"
+127.0.0.1 - - [26/Dec/2026:13:51:27 +0000] "GET /api/v1/store/orders/guest/ORD-2026-49B99AB1/ HTTP/1.1" 200 1038 "-" "Grafana k6/2.4.0"
+127.0.0.1 - - [26/Dec/2026:13:51:27 +0000] "GET /api/v1/store/orders/guest/ORD-2026-E4BFDF96/ HTTP/1.1" 200 1035 "-" "Grafana k6/2.4.0"
+INFO 2026-12-26 13:51:27,865 common.audit request_id=d4e0ed89615248f7a45ac762d996cf66 audit payment.already_processed id=514 actor=None order=2833 request_id=d4e0ed89615248f7a45ac762d996cf66 detail={'razorpay_order_id': 'pi_00000107', 'razorpay_payment_id': 'pi_00000107', 'order_status': 'confirmed'}
+INFO 2026-12-26 13:51:27,866 orders.views.payment request_id=d4e0ed89615248f7a45ac762d996cf66 Payment verify skipped: order 2833 already processed (confirmed)
+127.0.0.1 - - [26/Dec/2026:13:51:27 +0000] "POST /api/v1/store/orders/payment/verify/ HTTP/1.1" 400 88 "-" "Grafana k6/2.4.0"
+INFO 2026-12-26 13:51:27,879 common.audit request_id=916168eabda24b6cbba2f00dbb654e55 audit payment.verified id=515 actor=None order=2848 request_id=916168eabda24b6cbba2f00dbb654e55 detail={'event_id': 'evt_00000117', 'razorpay_order_id': 'pi_00000115', 'razorpay_payment_id': 'pi_00000115'}
+INFO 2026-12-26 13:51:27,880 common.audit request_id=916168eabda24b6cbba2f00dbb654e55 audit order.paid id=516 actor=None order=2848 request_id=916168eabda24b6cbba2f00dbb654e55 detail={'event_id': 'evt_00000117', 'total_amount': '637.82'}
+127.0.0.1 - - [26/Dec/2026:13:51:27 +0000] "GET /api/v1/store/orders/guest/ORD-2026-164A6E24/ HTTP/1.1" 200 1033 "-" "Grafana k6/2.4.0"
+127.0.0.1 - - [26/Dec/2026:13:51:27 +0000] "POST /api/v1/webhooks/bench/ HTTP/1.1" 200 93 "-" "-"
+INFO 2026-12-26 13:51:27,892 common.audit request_id=7ffd74c549844332b81816fd6db0de92 audit payment.already_processed id=517 actor=None order=2848 request_id=7ffd74c549844332b81816fd6db0de92 detail={'razorpay_order_id': 'pi_00000115', 'razorpay_payment_id': 'pi_00000115', 'order_status': 'confirmed'}
+INFO 2026-12-26 13:51:27,892 orders.views.payment request_id=7ffd74c549844332b81816fd6db0de92 Payment verify skipped: order 2848 already processed (confirmed)
+127.0.0.1 - - [26/Dec/2026:13:51:27 +0000] "POST /api/v1/store/orders/payment/verify/ HTTP/1.1" 400 88 "-" "Grafana k6/2.4.0"
+127.0.0.1 - - [26/Dec/2026:13:51:27 +0000] "GET /api/v1/store/orders/guest/ORD-2026-38450087/ HTTP/1.1" 200 1082 "-" "Grafana k6/2.4.0"
+127.0.0.1 - - [26/Dec/2026:13:51:27 +0000] "POST /api/v1/webhooks/bench/ HTTP/1.1" 200 93 "-" "-"
+INFO 2026-12-26 13:51:27,993 common.audit request_id=f1fccdae90e142eb9d3286e85170fef2 audit payment.verified id=518 actor=None order=2846 request_id=f1fccdae90e142eb9d3286e85170fef2 detail={'event_id': 'evt_00000118', 'razorpay_order_id': 'pi_00000113', 'razorpay_payment_id': 'pi_00000113'}
+INFO 2026-12-26 13:51:27,994 common.audit request_id=f1fccdae90e142eb9d3286e85170fef2 audit order.paid id=519 actor=None order=2846 request_id=f1fccdae90e142eb9d3286e85170fef2 detail={'event_id': 'evt_00000118', 'total_amount': '637.82'}
+INFO 2026-12-26 13:51:28,006 common.audit request_id=4c3f70d40b3140e583ffd170389c76b1 audit payment.already_processed id=520 actor=None order=2846 request_id=4c3f70d40b3140e583ffd170389c76b1 detail={'razorpay_order_id': 'pi_00000113', 'razorpay_payment_id': 'pi_00000113', 'order_status': 'confirmed'}
+INFO 2026-12-26 13:51:28,006 orders.views.payment request_id=4c3f70d40b3140e583ffd170389c76b1 Payment verify skipped: order 2846 already processed (confirmed)
+127.0.0.1 - - [26/Dec/2026:13:51:28 +0000] "POST /api/v1/store/orders/payment/verify/ HTTP/1.1" 400 88 "-" "Grafana k6/2.4.0"
+127.0.0.1 - - [26/Dec/2026:13:51:28 +0000] "POST /api/v1/webhooks/bench/ HTTP/1.1" 200 93 "-" "-"
+INFO 2026-12-26 13:51:28,035 common.audit request_id=f258b05f93324bc29420e1202d798af6 audit payment.verified id=521 actor=None order=2844 request_id=f258b05f93324bc29420e1202d798af6 detail={'event_id': 'evt_00000119', 'razorpay_order_id': 'pi_00000111', 'razorpay_payment_id': 'pi_00000111'}
+127.0.0.1 - - [26/Dec/2026:13:51:28 +0000] "GET /api/v1/store/orders/guest/ORD-2026-3C1948A4/ HTTP/1.1" 200 1075 "-" "Grafana k6/2.4.0"
+INFO 2026-12-26 13:51:28,037 common.audit request_id=f258b05f93324bc29420e1202d798af6 audit order.paid id=522 actor=None order=2844 request_id=f258b05f93324bc29420e1202d798af6 detail={'event_id': 'evt_00000119', 'total_amount': '637.82'}
+INFO 2026-12-26 13:51:28,048 common.audit request_id=0cde327206924a8eb3f4dd65ea9421df audit payment.already_processed id=523 actor=None order=2844 request_id=0cde327206924a8eb3f4dd65ea9421df detail={'razorpay_order_id': 'pi_00000111', 'razorpay_payment_id': 'pi_00000111', 'order_status': 'confirmed'}
+INFO 2026-12-26 13:51:28,048 orders.views.payment request_id=0cde327206924a8eb3f4dd65ea9421df Payment verify skipped: order 2844 already processed (confirmed)
+127.0.0.1 - - [26/Dec/2026:13:51:28 +0000] "POST /api/v1/store/orders/payment/verify/ HTTP/1.1" 400 88 "-" "Grafana k6/2.4.0"
+127.0.0.1 - - [26/Dec/2026:13:51:28 +0000] "GET /api/v1/store/orders/guest/ORD-2026-8D5ED0FE/ HTTP/1.1" 200 1033 "-" "Grafana k6/2.4.0"
+127.0.0.1 - - [26/Dec/2026:13:51:28 +0000] "POST /api/v1/webhooks/bench/ HTTP/1.1" 200 93 "-" "-"
+INFO 2026-12-26 13:51:28,074 common.audit request_id=3d9942125f9047fabcd16557d1ccfd06 audit payment.initiated id=524 actor=None order=2847 request_id=3d9942125f9047fabcd16557d1ccfd06 detail={'razorpay_order_id': 'pi_00000114', 'amount_paise': 63782}
+127.0.0.1 - - [26/Dec/2026:13:51:28 +0000] "POST /api/v1/store/orders/payment/ HTTP/1.1" 200 126 "-" "Grafana k6/2.4.0"
+INFO 2026-12-26 13:51:28,169 common.audit request_id=940d605c1b4b4aa281ad53adbfba0e83 audit payment.verified id=525 actor=None order=2847 request_id=940d605c1b4b4aa281ad53adbfba0e83 detail={'event_id': 'evt_00000120', 'razorpay_order_id': 'pi_00000114', 'razorpay_payment_id': 'pi_00000114'}
+INFO 2026-12-26 13:51:28,170 common.audit request_id=940d605c1b4b4aa281ad53adbfba0e83 audit order.paid id=526 actor=None order=2847 request_id=940d605c1b4b4aa281ad53adbfba0e83 detail={'event_id': 'evt_00000120', 'total_amount': '637.82'}
+INFO 2026-12-26 13:51:28,178 common.audit request_id=ff0f9ed314824e6da1852faffd2cea5d audit payment.already_processed id=527 actor=None order=2847 request_id=ff0f9ed314824e6da1852faffd2cea5d detail={'razorpay_order_id': 'pi_00000114', 'razorpay_payment_id': 'pi_00000114', 'order_status': 'confirmed'}
+INFO 2026-12-26 13:51:28,178 orders.views.payment request_id=ff0f9ed314824e6da1852faffd2cea5d Payment verify skipped: order 2847 already processed (confirmed)
+127.0.0.1 - - [26/Dec/2026:13:51:28 +0000] "POST /api/v1/store/orders/payment/verify/ HTTP/1.1" 400 88 "-" "Grafana k6/2.4.0"
+127.0.0.1 - - [26/Dec/2026:13:51:28 +0000] "GET /api/v1/store/orders/guest/ORD-2026-B30FB4FD/ HTTP/1.1" 200 1040 "-" "Grafana k6/2.4.0"
+127.0.0.1 - - [26/Dec/2026:13:51:28 +0000] "POST /api/v1/webhooks/bench/ HTTP/1.1" 200 93 "-" "-"
+INFO 2026-12-26 13:51:28,895 orders.webhooks request_id=3d83e780bf73448a8a64136197db01f7 Payment webhook evt_00000120: replay of an already-recorded event (applied)
+127.0.0.1 - - [26/Dec/2026:13:51:28 +0000] "POST /api/v1/webhooks/bench/ HTTP/1.1" 200 48 "-" "-"
+127.0.0.1 - - [26/Dec/2026:13:51:48 +0000] "GET /health/ HTTP/1.1" 200 150 "-" "Python-urllib/3.15"
+127.0.0.1 - - [26/Dec/2026:13:51:48 +0000] "GET /health/ HTTP/1.1" 200 150 "-" "Python-urllib/3.15"
+127.0.0.1 - - [26/Dec/2026:13:51:48 +0000] "GET /health/ HTTP/1.1" 200 150 "-" "Python-urllib/3.15"
+127.0.0.1 - - [26/Dec/2026:13:52:19 +0000] "GET /health/ HTTP/1.1" 200 150 "-" "Python-urllib/3.15"
+127.0.0.1 - - [26/Dec/2026:13:52:19 +0000] "GET /health/ HTTP/1.1" 200 150 "-" "Python-urllib/3.15"
+127.0.0.1 - - [26/Dec/2026:13:52:19 +0000] "GET /health/ HTTP/1.1" 200 150 "-" "Python-urllib/3.15"

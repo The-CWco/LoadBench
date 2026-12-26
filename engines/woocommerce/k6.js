@@ -85,15 +85,19 @@ const A = {
   checkout: (c, cart, s) => {
     const r = store('checkout_internal', 'POST', '/checkout', { billing_address: addr(cart.cu, cart.email), shipping_address: addr(cart.cu),
       payment_method: 'bench_gateway', payment_data: [] }, cart, s, { expect: ['body'], refusal: REFUSED });
-    const o = r.json; if (!r.ok || !o || !o.order_id || !o.payment_result) return null;
-    const d = (o.payment_result.payment_details || []).find((x) => x.key === 'intent_id');
+    const o = r.json; if (!r.ok || !o || !o.order_id) return null;
+    // the second of two identical submits can get the session's order back already paid by the first: the same order
+    const d = ((o.payment_result && o.payment_result.payment_details) || []).find((x) => x.key === 'intent_id');
+    if (!d && ['processing', 'completed'].includes(o.status)) return { orderRef: String(o.order_id), replay: true };
     return d ? { intentId: d.value, orderId: o.order_id, orderKey: o.order_key } : null;
   },
   // the shopper's return from the gateway: the plugin reads the intent and pays the order (the webhook may have already)
   afterConfirm: (c, cart, pay, confirm, s) => {
     const r = call('POST', '/wp-json/bench/v1/payment-confirm', { order_id: pay.orderId, order_key: pay.orderKey, intent_id: pay.intentId },
       { cls: 'checkout_internal', expect: ['body'] });
-    return r.ok && r.json && ['processing', 'completed'].includes(r.json.status) ? { orderRef: String(r.json.order_id) } : null;
+    // already: the plugin found this order's capture recorded (the webhook paid it first); its status may still read
+    // pending for an instant, until the payment's status change commits, but the order is paid
+    return r.ok && r.json && (['processing', 'completed'].includes(r.json.status) || r.json.already === true) ? { orderRef: String(r.json.order_id) } : null;
   },
   adminLogin: () => ({ at: Date.now() }),   // an Application Password is sent with each request: there is no admin session to open
   // WooCommerce's batch endpoint updates a product's variations together, so 100 SKUs of 20 products take 20 requests

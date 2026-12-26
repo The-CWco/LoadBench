@@ -1,0 +1,14 @@
+[14:56:20] run vendure-a-knee-races-t1-20261226T145620Z topology=cgroup ladder= plateau=300 warmup=120
+cgroup bench-sut cpus=0-1 quota=200000us mem=2147483648
+cgroup bench-gw cpus=2 quota=100000us mem=1073741824
+cgroup bench-gen cpus=3-3 quota=100000us mem=8589934592
+[14:56:20] restore snapshot
+[14:56:25] up
+[14:56:30] gateway + edge
+{"rtt_ms": {"n": 300, "p50": 0.109, "p95": 0.137, "max": 2.244}, "clock_skew_ms": {}}
+[14:56:34] idle 15s
+[14:56:49] k6 races
+[15:08:29] k6 exit 0
+[15:08:29] cooldown 60s
+{"run": "vendure-a-knee-races-t1-20261226T145620Z", "valid": true, "invalid_reasons": []}
+[15:09:31] done /home/claude/cartwright-benchmarks/results/vendure-a-knee-races-t1-20261226T145620Z
