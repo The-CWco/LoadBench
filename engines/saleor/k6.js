@@ -1,4 +1,5 @@
 // Saleor 3.23 adapter (GraphQL). One request per method, so calibration stays near 1.
+import exec from 'k6/execution';
 import { call, H, uid } from '../../k6/lib/core.js';
 const STATES = { MH: 'Maharashtra', KA: 'Karnataka', TN: 'Tamil Nadu', TG: 'Telangana', DL: 'Delhi', WB: 'West Bengal', GJ: 'Gujarat' };
 const ch = () => H().extra.channel;
@@ -17,7 +18,12 @@ function gql(cls, query, variables, opts = {}) {
 const REFUSED = (res, j, be) => {
   const b = String(res.body);
   if (/Internal Server Error|OperationalError|CHECKOUT_NOT_FULLY_PAID/.test(b)) return 'engine';
-  return /INSUFFICIENT_STOCK|VOUCHER_NOT_APPLICABLE|PROMO_CODE|INVALID_VOUCHER|"NOT_FOUND"/.test(b);
+  if (/INSUFFICIENT_STOCK|VOUCHER_NOT_APPLICABLE|PROMO_CODE|INVALID_VOUCHER/.test(b)) return true;
+  // NOT_FOUND on the checkout id is the checkout already turned into an order by the other tab of a double submit;
+  // in any other scenario it is a wrong or lost checkout id, which must stay an error
+  let sc = ''; try { sc = exec.scenario.name; } catch (e) { /* setup */ }
+  const errs = Object.values((j && j.data) || {}).flatMap((v) => (v && v.errors) || []);
+  return sc === 'double_submit' && errs.some((e) => e.code === 'NOT_FOUND' && (!e.field || /^(id|checkoutId|token)$/.test(e.field)));
 };
 function bodyError(j) {
   if (!j) return null;

@@ -1,0 +1,804 @@
+time="2026-12-26T18:41:22Z" level=warning msg="[fail] payment_gateway POST http://127.0.0.1:9099/v1/intents/pi_00000120/confirm -> 500 {\"error\":{\"code\":\"gateway_error\"}}" source=console
+time="2026-12-26T18:41:26Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/store/carts/cart_01MAST6TS21GARAAAAF47666D6/complete\": request timeout"
+time="2026-12-26T18:41:26Z" level=warning msg="[fail] checkout_internal POST /store/carts/cart_01MAST6TS21GARAAAAF47666D6/complete -> 0 null" source=console
+time="2026-12-26T18:41:28Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/store/carts/cart_01MAST7Q48Z87QQWQF0D7WK060/complete\": request timeout"
+time="2026-12-26T18:41:28Z" level=warning msg="[fail] checkout_internal POST /store/carts/cart_01MAST7Q48Z87QQWQF0D7WK060/complete -> 0 null" source=console
+time="2026-12-26T18:41:28Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/store/carts/cart_01MAST9EAE9S3938QGC68XH833/complete\": request timeout"
+time="2026-12-26T18:41:28Z" level=warning msg="[fail] checkout_internal POST /store/carts/cart_01MAST9EAE9S3938QGC68XH833/complete -> 0 null" source=console
+time="2026-12-26T18:41:28Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/store/carts/cart_01MAST9CANKYQWW2A4K5TFQ8XK/complete\": request timeout"
+time="2026-12-26T18:41:28Z" level=warning msg="[fail] checkout_internal POST /store/carts/cart_01MAST9CANKYQWW2A4K5TFQ8XK/complete -> 0 null" source=console
+time="2026-12-26T18:41:28Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/store/carts/cart_01MAST72AA25289XX3SA8QGKX4/complete\": request timeout"
+time="2026-12-26T18:41:28Z" level=warning msg="[fail] checkout_internal POST /store/carts/cart_01MAST72AA25289XX3SA8QGKX4/complete -> 0 null" source=console
+time="2026-12-26T18:41:29Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/store/carts/cart_01MAST9F055YTZT4K3ZDRTYQSF/complete\": request timeout"
+time="2026-12-26T18:41:29Z" level=warning msg="[fail] checkout_internal POST /store/carts/cart_01MAST9F055YTZT4K3ZDRTYQSF/complete -> 0 null" source=console
+time="2026-12-26T18:41:29Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/store/carts/cart_01MAST7PEX48281AWMSPBK58CQ/complete\": request timeout"
+time="2026-12-26T18:41:29Z" level=warning msg="[fail] checkout_internal POST /store/carts/cart_01MAST7PEX48281AWMSPBK58CQ/complete -> 0 null" source=console
+time="2026-12-26T18:41:29Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/store/carts/cart_01MAST9CYPTD6C80QBC6TPE0YX/complete\": request timeout"
+time="2026-12-26T18:41:29Z" level=warning msg="[fail] checkout_internal POST /store/carts/cart_01MAST9CYPTD6C80QBC6TPE0YX/complete -> 0 null" source=console
+time="2026-12-26T18:41:29Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/store/carts/cart_01MAST9DMQQY2V9QMPFHMBRZFZ/complete\": request timeout"
+time="2026-12-26T18:41:29Z" level=warning msg="[fail] checkout_internal POST /store/carts/cart_01MAST9DMQQY2V9QMPFHMBRZFZ/complete -> 0 null" source=console
+time="2026-12-26T18:41:29Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/store/carts/cart_01MAST6WJWZYQC28MHCN9Q1XZZ/complete\": request timeout"
+time="2026-12-26T18:41:29Z" level=warning msg="[fail] checkout_internal POST /store/carts/cart_01MAST6WJWZYQC28MHCN9Q1XZZ/complete -> 0 null" source=console
+time="2026-12-26T18:41:29Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/store/carts/cart_01MAST9BPG93Z6B2KT0TR11FG7/complete\": request timeout"
+time="2026-12-26T18:41:29Z" level=warning msg="[fail] checkout_internal POST /store/carts/cart_01MAST9BPG93Z6B2KT0TR11FG7/complete -> 0 null" source=console
+time="2026-12-26T18:41:29Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/store/carts/cart_01MAST75HENVGXTXPNF1WGF4ER/complete\": request timeout"
+time="2026-12-26T18:41:29Z" level=warning msg="[fail] checkout_internal POST /store/carts/cart_01MAST75HENVGXTXPNF1WGF4ER/complete -> 0 null" source=console
+time="2026-12-26T18:41:30Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/store/carts/cart_01MAST6Z2NPFWJ6JFK3FEEYD4K/complete\": request timeout"
+time="2026-12-26T18:41:30Z" level=warning msg="[fail] checkout_internal POST /store/carts/cart_01MAST6Z2NPFWJ6JFK3FEEYD4K/complete -> 0 null" source=console
+time="2026-12-26T18:41:30Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/store/carts/cart_01MAST7A9SS5FW4H86D7VJ2R01/complete\": request timeout"
+time="2026-12-26T18:41:30Z" level=warning msg="[fail] checkout_internal POST /store/carts/cart_01MAST7A9SS5FW4H86D7VJ2R01/complete -> 0 null" source=console
+time="2026-12-26T18:41:30Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/store/carts/cart_01MAST74QHD016J6QFGCRXTNVY/complete\": request timeout"
+time="2026-12-26T18:41:30Z" level=warning msg="[fail] checkout_internal POST /store/carts/cart_01MAST74QHD016J6QFGCRXTNVY/complete -> 0 null" source=console
+time="2026-12-26T18:41:30Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/store/carts/cart_01MAST71H0HCCSYCZTV1GT7F3Z/complete\": request timeout"
+time="2026-12-26T18:41:30Z" level=warning msg="[fail] checkout_internal POST /store/carts/cart_01MAST71H0HCCSYCZTV1GT7F3Z/complete -> 0 null" source=console
+time="2026-12-26T18:41:30Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/store/carts/cart_01MAST78XEX967P82AKYE9A2M1/complete\": request timeout"
+time="2026-12-26T18:41:30Z" level=warning msg="[fail] checkout_internal POST /store/carts/cart_01MAST78XEX967P82AKYE9A2M1/complete -> 0 null" source=console
+time="2026-12-26T18:41:30Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/store/carts/cart_01MAST6ZWQKCCETXHJNMRA25Y6/complete\": request timeout"
+time="2026-12-26T18:41:30Z" level=warning msg="[fail] checkout_internal POST /store/carts/cart_01MAST6ZWQKCCETXHJNMRA25Y6/complete -> 0 null" source=console
+time="2026-12-26T18:41:30Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/store/carts/cart_01MAST73WW91AQSX3NNZCSJXDG/complete\": request timeout"
+time="2026-12-26T18:41:30Z" level=warning msg="[fail] checkout_internal POST /store/carts/cart_01MAST73WW91AQSX3NNZCSJXDG/complete -> 0 null" source=console
+time="2026-12-26T18:41:30Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/store/carts/cart_01MAST77HG45BWQE06ZEJ94SMZ/complete\": request timeout"
+time="2026-12-26T18:41:30Z" level=warning msg="[fail] checkout_internal POST /store/carts/cart_01MAST77HG45BWQE06ZEJ94SMZ/complete -> 0 null" source=console
+time="2026-12-26T18:41:30Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/store/carts/cart_01MAST7CYHBXBGKVF5XQRGM4BB/complete\": request timeout"
+time="2026-12-26T18:41:30Z" level=warning msg="[fail] checkout_internal POST /store/carts/cart_01MAST7CYHBXBGKVF5XQRGM4BB/complete -> 0 null" source=console
+time="2026-12-26T18:41:30Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/store/carts/cart_01MAST7671J423QQJRX9KMAE26/complete\": request timeout"
+time="2026-12-26T18:41:30Z" level=warning msg="[fail] checkout_internal POST /store/carts/cart_01MAST7671J423QQJRX9KMAE26/complete -> 0 null" source=console
+time="2026-12-26T18:41:30Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/store/carts/cart_01MAST7C5XZY3DNXPS6C5BWA3X/complete\": request timeout"
+time="2026-12-26T18:41:30Z" level=warning msg="[fail] checkout_internal POST /store/carts/cart_01MAST7C5XZY3DNXPS6C5BWA3X/complete -> 0 null" source=console
+time="2026-12-26T18:41:30Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/store/carts/cart_01MAST9VRKBF3EVVBDVRQBKBZM/complete\": request timeout"
+time="2026-12-26T18:41:30Z" level=warning msg="[fail] checkout_internal POST /store/carts/cart_01MAST9VRKBF3EVVBDVRQBKBZM/complete -> 0 null" source=console
+time="2026-12-26T18:41:30Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/store/carts/cart_01MAST7HFB7NK7017TTYFRMJH7/complete\": request timeout"
+time="2026-12-26T18:41:30Z" level=warning msg="[fail] checkout_internal POST /store/carts/cart_01MAST7HFB7NK7017TTYFRMJH7/complete -> 0 null" source=console
+time="2026-12-26T18:41:30Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/store/carts/cart_01MAST7BJWSKWHAQ00YH71PSV7/complete\": request timeout"
+time="2026-12-26T18:41:30Z" level=warning msg="[fail] checkout_internal POST /store/carts/cart_01MAST7BJWSKWHAQ00YH71PSV7/complete -> 0 null" source=console
+time="2026-12-26T18:41:30Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/store/carts/cart_01MAST7B08GE1HN6P4QAR85E8S/complete\": request timeout"
+time="2026-12-26T18:41:30Z" level=warning msg="[fail] checkout_internal POST /store/carts/cart_01MAST7B08GE1HN6P4QAR85E8S/complete -> 0 null" source=console
+time="2026-12-26T18:41:30Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/store/carts/cart_01MAST7DQKYMZSS0673YJRHK0C/complete\": request timeout"
+time="2026-12-26T18:41:30Z" level=warning msg="[fail] checkout_internal POST /store/carts/cart_01MAST7DQKYMZSS0673YJRHK0C/complete -> 0 null" source=console
+time="2026-12-26T18:41:30Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/store/carts/cart_01MAST7J20QVPR5X2R1BQS3FV1/complete\": request timeout"
+time="2026-12-26T18:41:30Z" level=warning msg="[fail] checkout_internal POST /store/carts/cart_01MAST7J20QVPR5X2R1BQS3FV1/complete -> 0 null" source=console
+time="2026-12-26T18:41:30Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/store/carts/cart_01MAST7F0P0G6PP9B12KX7X8AV/complete\": request timeout"
+time="2026-12-26T18:41:30Z" level=warning msg="[fail] checkout_internal POST /store/carts/cart_01MAST7F0P0G6PP9B12KX7X8AV/complete -> 0 null" source=console
+time="2026-12-26T18:41:30Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/store/carts/cart_01MAST6SP6A4250D75WB1JN7HA/complete\": request timeout"
+time="2026-12-26T18:41:30Z" level=warning msg="[fail] checkout_internal POST /store/carts/cart_01MAST6SP6A4250D75WB1JN7HA/complete -> 0 null" source=console
+time="2026-12-26T18:41:30Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/store/carts/cart_01MASTAGFQ88M4C4AN4KA7R0AM/complete\": request timeout"
+time="2026-12-26T18:41:30Z" level=warning msg="[fail] checkout_internal POST /store/carts/cart_01MASTAGFQ88M4C4AN4KA7R0AM/complete -> 0 null" source=console
+time="2026-12-26T18:41:31Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/store/carts/cart_01MAST76VFCH8Z7KK04Z3TY1KM/complete\": request timeout"
+time="2026-12-26T18:41:31Z" level=warning msg="[fail] checkout_internal POST /store/carts/cart_01MAST76VFCH8Z7KK04Z3TY1KM/complete -> 0 null" source=console
+time="2026-12-26T18:41:31Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/store/carts/cart_01MASTA2TECSHHSSYRQD51A4WQ/complete\": request timeout"
+time="2026-12-26T18:41:31Z" level=warning msg="[fail] checkout_internal POST /store/carts/cart_01MASTA2TECSHHSSYRQD51A4WQ/complete -> 0 null" source=console
+time="2026-12-26T18:41:31Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/store/carts/cart_01MASTA26WB00T7S6G2DGW9VPZ/complete\": request timeout"
+time="2026-12-26T18:41:31Z" level=warning msg="[fail] checkout_internal POST /store/carts/cart_01MASTA26WB00T7S6G2DGW9VPZ/complete -> 0 null" source=console
+time="2026-12-26T18:41:31Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/store/carts/cart_01MASTA9TM94D6BBG92K038E8S/complete\": request timeout"
+time="2026-12-26T18:41:31Z" level=warning msg="[fail] checkout_internal POST /store/carts/cart_01MASTA9TM94D6BBG92K038E8S/complete -> 0 null" source=console
+time="2026-12-26T18:41:31Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/store/carts/cart_01MAST79MCC1DBTEYGYY6XHXHE/complete\": request timeout"
+time="2026-12-26T18:41:31Z" level=warning msg="[fail] checkout_internal POST /store/carts/cart_01MAST79MCC1DBTEYGYY6XHXHE/complete -> 0 null" source=console
+time="2026-12-26T18:41:31Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/store/carts/cart_01MASTAFC8DJJEGQAYVPRS51AG/complete\": request timeout"
+time="2026-12-26T18:41:31Z" level=warning msg="[fail] checkout_internal POST /store/carts/cart_01MASTAFC8DJJEGQAYVPRS51AG/complete -> 0 null" source=console
+time="2026-12-26T18:41:31Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/store/carts/cart_01MASTAK6JA2GQGJPBTHWAZPP1/complete\": request timeout"
+time="2026-12-26T18:41:31Z" level=warning msg="[fail] checkout_internal POST /store/carts/cart_01MASTAK6JA2GQGJPBTHWAZPP1/complete -> 0 null" source=console
+time="2026-12-26T18:41:31Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/store/carts/cart_01MAST7NRAW38CHQEM2S3FRB4S/complete\": request timeout"
+time="2026-12-26T18:41:31Z" level=warning msg="[fail] checkout_internal POST /store/carts/cart_01MAST7NRAW38CHQEM2S3FRB4S/complete -> 0 null" source=console
+time="2026-12-26T18:41:31Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/store/carts/cart_01MASTA56WJ1QJABKVR81FMSZ2/complete\": request timeout"
+time="2026-12-26T18:41:31Z" level=warning msg="[fail] checkout_internal POST /store/carts/cart_01MASTA56WJ1QJABKVR81FMSZ2/complete -> 0 null" source=console
+time="2026-12-26T18:41:31Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/store/carts/cart_01MAST9WAEBA89VTW2D522VR8D/complete\": request timeout"
+time="2026-12-26T18:41:31Z" level=warning msg="[fail] checkout_internal POST /store/carts/cart_01MAST9WAEBA89VTW2D522VR8D/complete -> 0 null" source=console
+time="2026-12-26T18:41:31Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/store/carts/cart_01MASTA6Y815B3HBPN1KSP1RPH/complete\": request timeout"
+time="2026-12-26T18:41:31Z" level=warning msg="[fail] checkout_internal POST /store/carts/cart_01MASTA6Y815B3HBPN1KSP1RPH/complete -> 0 null" source=console
+time="2026-12-26T18:41:31Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/store/carts/cart_01MAST9KDAY218G1CXDAVFHTJ4/complete\": request timeout"
+time="2026-12-26T18:41:31Z" level=warning msg="[fail] checkout_internal POST /store/carts/cart_01MAST9KDAY218G1CXDAVFHTJ4/complete -> 0 null" source=console
+time="2026-12-26T18:41:31Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/store/carts/cart_01MASTACN2ZRG4VGRPYX4YDBJV/complete\": request timeout"
+time="2026-12-26T18:41:31Z" level=warning msg="[fail] checkout_internal POST /store/carts/cart_01MASTACN2ZRG4VGRPYX4YDBJV/complete -> 0 null" source=console
+time="2026-12-26T18:41:31Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/store/carts/cart_01MASTAC2E30E2Z7A8JD3YMFFA/complete\": request timeout"
+time="2026-12-26T18:41:31Z" level=warning msg="[fail] checkout_internal POST /store/carts/cart_01MASTAC2E30E2Z7A8JD3YMFFA/complete -> 0 null" source=console
+time="2026-12-26T18:41:31Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/store/carts/cart_01MAST6VPWPBZ45TAGJ0413TTS/complete\": request timeout"
+time="2026-12-26T18:41:31Z" level=warning msg="[fail] checkout_internal POST /store/carts/cart_01MAST6VPWPBZ45TAGJ0413TTS/complete -> 0 null" source=console
+time="2026-12-26T18:41:31Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/store/carts/cart_01MAST9PGVC6R2GDMW0QHW474N/complete\": request timeout"
+time="2026-12-26T18:41:31Z" level=warning msg="[fail] checkout_internal POST /store/carts/cart_01MAST9PGVC6R2GDMW0QHW474N/complete -> 0 null" source=console
+time="2026-12-26T18:41:31Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/store/carts/cart_01MAST9S9ST7SYBR2XGDHMGJ3B/complete\": request timeout"
+time="2026-12-26T18:41:31Z" level=warning msg="[fail] checkout_internal POST /store/carts/cart_01MAST9S9ST7SYBR2XGDHMGJ3B/complete -> 0 null" source=console
+time="2026-12-26T18:41:31Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/store/carts/cart_01MAST9XG5Z1NETNS5CZTEEQG2/complete\": request timeout"
+time="2026-12-26T18:41:31Z" level=warning msg="[fail] checkout_internal POST /store/carts/cart_01MAST9XG5Z1NETNS5CZTEEQG2/complete -> 0 null" source=console
+time="2026-12-26T18:41:31Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/store/carts/cart_01MAST7GWR0PTG8Z5VD8TEM2BH/complete\": request timeout"
+time="2026-12-26T18:41:31Z" level=warning msg="[fail] checkout_internal POST /store/carts/cart_01MAST7GWR0PTG8Z5VD8TEM2BH/complete -> 0 null" source=console
+time="2026-12-26T18:41:31Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/store/carts/cart_01MAST6Y96BRBTW7KJD1QDVP7N/complete\": request timeout"
+time="2026-12-26T18:41:31Z" level=warning msg="[fail] checkout_internal POST /store/carts/cart_01MAST6Y96BRBTW7KJD1QDVP7N/complete -> 0 null" source=console
+time="2026-12-26T18:41:31Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/store/carts/cart_01MASTAH0GFSXVFYE25YRJHHG0/complete\": request timeout"
+time="2026-12-26T18:41:31Z" level=warning msg="[fail] checkout_internal POST /store/carts/cart_01MASTAH0GFSXVFYE25YRJHHG0/complete -> 0 null" source=console
+time="2026-12-26T18:41:31Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/store/carts/cart_01MAST7G7SP7FS5YXWEDPBM243/complete\": request timeout"
+time="2026-12-26T18:41:31Z" level=warning msg="[fail] checkout_internal POST /store/carts/cart_01MAST7G7SP7FS5YXWEDPBM243/complete -> 0 null" source=console
+time="2026-12-26T18:41:31Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/store/carts/cart_01MAST8GQ41TVKDT15PBXC27CR/complete\": request timeout"
+time="2026-12-26T18:41:31Z" level=warning msg="[fail] checkout_internal POST /store/carts/cart_01MAST8GQ41TVKDT15PBXC27CR/complete -> 0 null" source=console
+time="2026-12-26T18:41:31Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/store/carts/cart_01MAST6XD7ECV40FC1ZDGYZTXB/complete\": request timeout"
+time="2026-12-26T18:41:31Z" level=warning msg="[fail] checkout_internal POST /store/carts/cart_01MAST6XD7ECV40FC1ZDGYZTXB/complete -> 0 null" source=console
+time="2026-12-26T18:41:32Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/store/carts/cart_01MASTAFXPBBEMCHB3TPPVXMZC/complete\": request timeout"
+time="2026-12-26T18:41:32Z" level=warning msg="[fail] checkout_internal POST /store/carts/cart_01MASTAFXPBBEMCHB3TPPVXMZC/complete -> 0 null" source=console
+time="2026-12-26T18:41:32Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/store/carts/cart_01MAST70PNC15WD792X4A2HE9W/complete\": request timeout"
+time="2026-12-26T18:41:32Z" level=warning msg="[fail] checkout_internal POST /store/carts/cart_01MAST70PNC15WD792X4A2HE9W/complete -> 0 null" source=console
+time="2026-12-26T18:41:32Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/store/carts/cart_01MASTA4N2KDNVGVQDG7VD4NHK/complete\": request timeout"
+time="2026-12-26T18:41:32Z" level=warning msg="[fail] checkout_internal POST /store/carts/cart_01MASTA4N2KDNVGVQDG7VD4NHK/complete -> 0 null" source=console
+time="2026-12-26T18:41:32Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/store/carts/cart_01MAST7QRTPFPPNHXXPDJFRC5P/complete\": request timeout"
+time="2026-12-26T18:41:32Z" level=warning msg="[fail] checkout_internal POST /store/carts/cart_01MAST7QRTPFPPNHXXPDJFRC5P/complete -> 0 null" source=console
+time="2026-12-26T18:41:32Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/store/carts/cart_01MASTAAZJZMW9R84192XWJ4SH/complete\": request timeout"
+time="2026-12-26T18:41:32Z" level=warning msg="[fail] checkout_internal POST /store/carts/cart_01MASTAAZJZMW9R84192XWJ4SH/complete -> 0 null" source=console
+time="2026-12-26T18:41:32Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/store/carts/cart_01MAST787FBA6B2XKKS4KKVX89/complete\": request timeout"
+time="2026-12-26T18:41:32Z" level=warning msg="[fail] checkout_internal POST /store/carts/cart_01MAST787FBA6B2XKKS4KKVX89/complete -> 0 null" source=console
+time="2026-12-26T18:41:32Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/store/carts/cart_01MAST7K8V4TY5RBQTSN4YGKVG/complete\": request timeout"
+time="2026-12-26T18:41:32Z" level=warning msg="[fail] checkout_internal POST /store/carts/cart_01MAST7K8V4TY5RBQTSN4YGKVG/complete -> 0 null" source=console
+time="2026-12-26T18:41:32Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/store/carts/cart_01MASTA5SE4PD8CXRZAKEWA6FK/complete\": request timeout"
+time="2026-12-26T18:41:32Z" level=warning msg="[fail] checkout_internal POST /store/carts/cart_01MASTA5SE4PD8CXRZAKEWA6FK/complete -> 0 null" source=console
+time="2026-12-26T18:41:32Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/store/carts/cart_01MASTA1K6M2BV5Q84H24MT92B/complete\": request timeout"
+time="2026-12-26T18:41:32Z" level=warning msg="[fail] checkout_internal POST /store/carts/cart_01MASTA1K6M2BV5Q84H24MT92B/complete -> 0 null" source=console
+time="2026-12-26T18:41:32Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/store/carts/cart_01MASTA0D09ZKB6BF369G6T9CX/complete\": request timeout"
+time="2026-12-26T18:41:32Z" level=warning msg="[fail] checkout_internal POST /store/carts/cart_01MASTA0D09ZKB6BF369G6T9CX/complete -> 0 null" source=console
+time="2026-12-26T18:41:32Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/store/carts/cart_01MAST8RYZCW3FVQGWGPMKP1N5/complete\": request timeout"
+time="2026-12-26T18:41:32Z" level=warning msg="[fail] checkout_internal POST /store/carts/cart_01MAST8RYZCW3FVQGWGPMKP1N5/complete -> 0 null" source=console
+time="2026-12-26T18:41:32Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/store/carts/cart_01MASTAACTMSX9NDJ9C0EF5Z2C/complete\": request timeout"
+time="2026-12-26T18:41:32Z" level=warning msg="[fail] checkout_internal POST /store/carts/cart_01MASTAACTMSX9NDJ9C0EF5Z2C/complete -> 0 null" source=console
+time="2026-12-26T18:41:32Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/store/carts/cart_01MASTAD7E492EVZFMEYZS6GJ0/complete\": request timeout"
+time="2026-12-26T18:41:32Z" level=warning msg="[fail] checkout_internal POST /store/carts/cart_01MASTAD7E492EVZFMEYZS6GJ0/complete -> 0 null" source=console
+time="2026-12-26T18:41:32Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/store/carts/cart_01MAST7EBSJKSQJQ2C6BFAF4GS/complete\": request timeout"
+time="2026-12-26T18:41:32Z" level=warning msg="[fail] checkout_internal POST /store/carts/cart_01MAST7EBSJKSQJQ2C6BFAF4GS/complete -> 0 null" source=console
+time="2026-12-26T18:41:32Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/store/carts/cart_01MASTA0ZSEMT0V9TWA3N3S1C9/complete\": request timeout"
+time="2026-12-26T18:41:32Z" level=warning msg="[fail] checkout_internal POST /store/carts/cart_01MASTA0ZSEMT0V9TWA3N3S1C9/complete -> 0 null" source=console
+time="2026-12-26T18:41:32Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/store/carts/cart_01MAST9RQNJRQMXCGJJGCK0SRS/complete\": request timeout"
+time="2026-12-26T18:41:32Z" level=warning msg="[fail] checkout_internal POST /store/carts/cart_01MAST9RQNJRQMXCGJJGCK0SRS/complete -> 0 null" source=console
+time="2026-12-26T18:41:32Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/store/carts/cart_01MAST8YV77GDJ291W97RRAQRT/complete\": request timeout"
+time="2026-12-26T18:41:32Z" level=warning msg="[fail] checkout_internal POST /store/carts/cart_01MAST8YV77GDJ291W97RRAQRT/complete -> 0 null" source=console
+time="2026-12-26T18:41:32Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/store/carts/cart_01MASTA846V237RB6JSG6NVXGZ/complete\": request timeout"
+time="2026-12-26T18:41:32Z" level=warning msg="[fail] checkout_internal POST /store/carts/cart_01MASTA846V237RB6JSG6NVXGZ/complete -> 0 null" source=console
+time="2026-12-26T18:41:32Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/store/carts/cart_01MAST9723NME93B9XAKSP29H9/complete\": request timeout"
+time="2026-12-26T18:41:32Z" level=warning msg="[fail] checkout_internal POST /store/carts/cart_01MAST9723NME93B9XAKSP29H9/complete -> 0 null" source=console
+time="2026-12-26T18:41:32Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/store/carts/cart_01MAST98EB3FRRV4D9APSFS6KK/complete\": request timeout"
+time="2026-12-26T18:41:32Z" level=warning msg="[fail] checkout_internal POST /store/carts/cart_01MAST98EB3FRRV4D9APSFS6KK/complete -> 0 null" source=console
+time="2026-12-26T18:41:32Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/store/carts/cart_01MAST9NSQYEEWWEDFE41CKDP4/complete\": request timeout"
+time="2026-12-26T18:41:32Z" level=warning msg="[fail] checkout_internal POST /store/carts/cart_01MAST9NSQYEEWWEDFE41CKDP4/complete -> 0 null" source=console
+time="2026-12-26T18:41:32Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/store/carts/cart_01MAST9V5NQ16CBVCDAKGCGTRY/complete\": request timeout"
+time="2026-12-26T18:41:32Z" level=warning msg="[fail] checkout_internal POST /store/carts/cart_01MAST9V5NQ16CBVCDAKGCGTRY/complete -> 0 null" source=console
+time="2026-12-26T18:41:32Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/store/carts/cart_01MAST8Y4BYKD4D83V5JR96REQ/complete\": request timeout"
+time="2026-12-26T18:41:32Z" level=warning msg="[fail] checkout_internal POST /store/carts/cart_01MAST8Y4BYKD4D83V5JR96REQ/complete -> 0 null" source=console
+time="2026-12-26T18:41:32Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/store/carts/cart_01MASTA42F1SQTZ0SP64E1GXGR/complete\": request timeout"
+time="2026-12-26T18:41:32Z" level=warning msg="[fail] checkout_internal POST /store/carts/cart_01MASTA42F1SQTZ0SP64E1GXGR/complete -> 0 null" source=console
+time="2026-12-26T18:41:32Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/store/carts/cart_01MAST9ZT3F42S04B8B1VG1JHA/complete\": request timeout"
+time="2026-12-26T18:41:32Z" level=warning msg="[fail] checkout_internal POST /store/carts/cart_01MAST9ZT3F42S04B8B1VG1JHA/complete -> 0 null" source=console
+time="2026-12-26T18:41:32Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/store/carts/cart_01MAST9B1467K9XYKDZF9QPC2B/complete\": request timeout"
+time="2026-12-26T18:41:32Z" level=warning msg="[fail] checkout_internal POST /store/carts/cart_01MAST9B1467K9XYKDZF9QPC2B/complete -> 0 null" source=console
+time="2026-12-26T18:41:33Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/store/carts/cart_01MAST9M7NH0R7QYNCFCJ0K5NM/complete\": request timeout"
+time="2026-12-26T18:41:33Z" level=warning msg="[fail] checkout_internal POST /store/carts/cart_01MAST9M7NH0R7QYNCFCJ0K5NM/complete -> 0 null" source=console
+time="2026-12-26T18:41:33Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/store/carts/cart_01MASTA6BR4ZD45WHVZ78P6MMA/complete\": request timeout"
+time="2026-12-26T18:41:33Z" level=warning msg="[fail] checkout_internal POST /store/carts/cart_01MASTA6BR4ZD45WHVZ78P6MMA/complete -> 0 null" source=console
+time="2026-12-26T18:41:33Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/store/carts/cart_01MAST7FKVM81K0V7P43SC33HR/complete\": request timeout"
+time="2026-12-26T18:41:33Z" level=warning msg="[fail] checkout_internal POST /store/carts/cart_01MAST7FKVM81K0V7P43SC33HR/complete -> 0 null" source=console
+time="2026-12-26T18:41:33Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/store/carts/cart_01MASTABGZX1MZND67VSC0CY6P/complete\": request timeout"
+time="2026-12-26T18:41:33Z" level=warning msg="[fail] checkout_internal POST /store/carts/cart_01MASTABGZX1MZND67VSC0CY6P/complete -> 0 null" source=console
+time="2026-12-26T18:41:33Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/store/carts/cart_01MAST9ABZNGJFA16SK92M5A8Y/complete\": request timeout"
+time="2026-12-26T18:41:33Z" level=warning msg="[fail] checkout_internal POST /store/carts/cart_01MAST9ABZNGJFA16SK92M5A8Y/complete -> 0 null" source=console
+time="2026-12-26T18:41:33Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/store/carts/cart_01MAST9YN7NSWE6D7MZBYPE02B/complete\": request timeout"
+time="2026-12-26T18:41:33Z" level=warning msg="[fail] checkout_internal POST /store/carts/cart_01MAST9YN7NSWE6D7MZBYPE02B/complete -> 0 null" source=console
+time="2026-12-26T18:41:33Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/store/carts/cart_01MAST92SPGECMTQSBWB18WZCQ/complete\": request timeout"
+time="2026-12-26T18:41:33Z" level=warning msg="[fail] checkout_internal POST /store/carts/cart_01MAST92SPGECMTQSBWB18WZCQ/complete -> 0 null" source=console
+time="2026-12-26T18:41:33Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/store/carts/cart_01MAST9WXJE0BJ6GNA6NDD7NQ7/complete\": request timeout"
+time="2026-12-26T18:41:33Z" level=warning msg="[fail] checkout_internal POST /store/carts/cart_01MAST9WXJE0BJ6GNA6NDD7NQ7/complete -> 0 null" source=console
+time="2026-12-26T18:41:33Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/store/carts/cart_01MAST95HB38B1MQ6DQN4WYQFJ/complete\": request timeout"
+time="2026-12-26T18:41:33Z" level=warning msg="[fail] checkout_internal POST /store/carts/cart_01MAST95HB38B1MQ6DQN4WYQFJ/complete -> 0 null" source=console
+time="2026-12-26T18:41:33Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/store/carts/cart_01MAST9HVXM4J74KC5EGT7XH8Z/complete\": request timeout"
+time="2026-12-26T18:41:33Z" level=warning msg="[fail] checkout_internal POST /store/carts/cart_01MAST9HVXM4J74KC5EGT7XH8Z/complete -> 0 null" source=console
+time="2026-12-26T18:41:33Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/store/carts/cart_01MAST9682XQWWVQSHN3E2AXJE/complete\": request timeout"
+time="2026-12-26T18:41:33Z" level=warning msg="[fail] checkout_internal POST /store/carts/cart_01MAST9682XQWWVQSHN3E2AXJE/complete -> 0 null" source=console
+time="2026-12-26T18:41:33Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/store/carts/cart_01MAST8G68MT56NSXWB15BAR7N/complete\": request timeout"
+time="2026-12-26T18:41:33Z" level=warning msg="[fail] checkout_internal POST /store/carts/cart_01MAST8G68MT56NSXWB15BAR7N/complete -> 0 null" source=console
+time="2026-12-26T18:41:33Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/store/carts/cart_01MAST8HRY8GMJDV2DMHXR14R4/complete\": request timeout"
+time="2026-12-26T18:41:33Z" level=warning msg="[fail] checkout_internal POST /store/carts/cart_01MAST8HRY8GMJDV2DMHXR14R4/complete -> 0 null" source=console
+time="2026-12-26T18:41:33Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/store/carts/cart_01MAST97RDYS94HEXPYZXGH4C5/complete\": request timeout"
+time="2026-12-26T18:41:33Z" level=warning msg="[fail] checkout_internal POST /store/carts/cart_01MAST97RDYS94HEXPYZXGH4C5/complete -> 0 null" source=console
+time="2026-12-26T18:41:33Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/store/carts/cart_01MAST9R0HJKN7DSSHXTM97H0B/complete\": request timeout"
+time="2026-12-26T18:41:33Z" level=warning msg="[fail] checkout_internal POST /store/carts/cart_01MAST9R0HJKN7DSSHXTM97H0B/complete -> 0 null" source=console
+time="2026-12-26T18:41:33Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/store/carts/cart_01MAST8RD07GAWQ2W1ARAHHCSW/complete\": request timeout"
+time="2026-12-26T18:41:33Z" level=warning msg="[fail] checkout_internal POST /store/carts/cart_01MAST8RD07GAWQ2W1ARAHHCSW/complete -> 0 null" source=console
+time="2026-12-26T18:41:33Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/store/carts/cart_01MAST86P1GZ0H182RVM0X9P0W/complete\": request timeout"
+time="2026-12-26T18:41:33Z" level=warning msg="[fail] checkout_internal POST /store/carts/cart_01MAST86P1GZ0H182RVM0X9P0W/complete -> 0 null" source=console
+time="2026-12-26T18:41:33Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/store/carts/cart_01MAST8ZG3TAE8CQTXG1QMCM8R/complete\": request timeout"
+time="2026-12-26T18:41:33Z" level=warning msg="[fail] checkout_internal POST /store/carts/cart_01MAST8ZG3TAE8CQTXG1QMCM8R/complete -> 0 null" source=console
+time="2026-12-26T18:41:33Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/store/carts/cart_01MAST7YCP71YP459YTK9PXC1B/complete\": request timeout"
+time="2026-12-26T18:41:33Z" level=warning msg="[fail] checkout_internal POST /store/carts/cart_01MAST7YCP71YP459YTK9PXC1B/complete -> 0 null" source=console
+time="2026-12-26T18:41:33Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/store/carts/cart_01MAST8W2DD9S2JEQ5C2ETM9B6/complete\": request timeout"
+time="2026-12-26T18:41:33Z" level=warning msg="[fail] checkout_internal POST /store/carts/cart_01MAST8W2DD9S2JEQ5C2ETM9B6/complete -> 0 null" source=console
+time="2026-12-26T18:41:33Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/store/carts/cart_01MAST904GWJAD8NP6PCBF0VCK/complete\": request timeout"
+time="2026-12-26T18:41:33Z" level=warning msg="[fail] checkout_internal POST /store/carts/cart_01MAST904GWJAD8NP6PCBF0VCK/complete -> 0 null" source=console
+time="2026-12-26T18:41:33Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/store/carts/cart_01MAST9937812AJ0DZTD0T93ZA/complete\": request timeout"
+time="2026-12-26T18:41:33Z" level=warning msg="[fail] checkout_internal POST /store/carts/cart_01MAST9937812AJ0DZTD0T93ZA/complete -> 0 null" source=console
+time="2026-12-26T18:41:33Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/store/carts/cart_01MAST93F80NRBFYFPHCJ0TFNZ/complete\": request timeout"
+time="2026-12-26T18:41:33Z" level=warning msg="[fail] checkout_internal POST /store/carts/cart_01MAST93F80NRBFYFPHCJ0TFNZ/complete -> 0 null" source=console
+time="2026-12-26T18:41:33Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/store/carts/cart_01MAST7N4GYJ0CZ0748BMVX6J8/complete\": request timeout"
+time="2026-12-26T18:41:33Z" level=warning msg="[fail] checkout_internal POST /store/carts/cart_01MAST7N4GYJ0CZ0748BMVX6J8/complete -> 0 null" source=console
+time="2026-12-26T18:41:33Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/store/carts/cart_01MAST8Q57Q8TAX42N95EPD255/complete\": request timeout"
+time="2026-12-26T18:41:33Z" level=warning msg="[fail] checkout_internal POST /store/carts/cart_01MAST8Q57Q8TAX42N95EPD255/complete -> 0 null" source=console
+time="2026-12-26T18:41:33Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/store/carts/cart_01MAST833QB1B6VSN8SH9BWT7W/complete\": request timeout"
+time="2026-12-26T18:41:33Z" level=warning msg="[fail] checkout_internal POST /store/carts/cart_01MAST833QB1B6VSN8SH9BWT7W/complete -> 0 null" source=console
+time="2026-12-26T18:41:33Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/store/carts/cart_01MAST9SWW12M6FAV898TP1PZW/complete\": request timeout"
+time="2026-12-26T18:41:33Z" level=warning msg="[fail] checkout_internal POST /store/carts/cart_01MAST9SWW12M6FAV898TP1PZW/complete -> 0 null" source=console
+time="2026-12-26T18:41:33Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/store/carts/cart_01MASTAJMTRPA23S7SW7V3PJ76/complete\": request timeout"
+time="2026-12-26T18:41:33Z" level=warning msg="[fail] checkout_internal POST /store/carts/cart_01MASTAJMTRPA23S7SW7V3PJ76/complete -> 0 null" source=console
+time="2026-12-26T18:41:33Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/store/carts/cart_01MAST7RCJ50C877JHWFNS4G4T/complete\": request timeout"
+time="2026-12-26T18:41:33Z" level=warning msg="[fail] checkout_internal POST /store/carts/cart_01MAST7RCJ50C877JHWFNS4G4T/complete -> 0 null" source=console
+time="2026-12-26T18:41:34Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/store/carts/cart_01MAST8M15AZRVAQSZ6GNPMR6G/complete\": request timeout"
+time="2026-12-26T18:41:34Z" level=warning msg="[fail] checkout_internal POST /store/carts/cart_01MAST8M15AZRVAQSZ6GNPMR6G/complete -> 0 null" source=console
+time="2026-12-26T18:41:34Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/store/carts/cart_01MAST91E4R0XDP88X90A037JX/complete\": request timeout"
+time="2026-12-26T18:41:34Z" level=warning msg="[fail] checkout_internal POST /store/carts/cart_01MAST91E4R0XDP88X90A037JX/complete -> 0 null" source=console
+time="2026-12-26T18:41:34Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/store/carts/cart_01MAST9H4DT2ZNHHSSFFJ9MP83/complete\": request timeout"
+time="2026-12-26T18:41:34Z" level=warning msg="[fail] checkout_internal POST /store/carts/cart_01MAST9H4DT2ZNHHSSFFJ9MP83/complete -> 0 null" source=console
+time="2026-12-26T18:41:34Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/store/carts/cart_01MAST99PEAMT1MRB27FWF9312/complete\": request timeout"
+time="2026-12-26T18:41:34Z" level=warning msg="[fail] checkout_internal POST /store/carts/cart_01MAST99PEAMT1MRB27FWF9312/complete -> 0 null" source=console
+time="2026-12-26T18:41:34Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/store/carts/cart_01MAST8NV4NDR5P5A64QH8CAM2/complete\": request timeout"
+time="2026-12-26T18:41:34Z" level=warning msg="[fail] checkout_internal POST /store/carts/cart_01MAST8NV4NDR5P5A64QH8CAM2/complete -> 0 null" source=console
+time="2026-12-26T18:41:34Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/store/carts/cart_01MASTAR0BM5TP92Q43ECBBJVB/complete\": request timeout"
+time="2026-12-26T18:41:34Z" level=warning msg="[fail] checkout_internal POST /store/carts/cart_01MASTAR0BM5TP92Q43ECBBJVB/complete -> 0 null" source=console
+time="2026-12-26T18:41:34Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/store/carts/cart_01MAST7ZKWHWN57DPE770B2FPS/complete\": request timeout"
+time="2026-12-26T18:41:34Z" level=warning msg="[fail] checkout_internal POST /store/carts/cart_01MAST7ZKWHWN57DPE770B2FPS/complete -> 0 null" source=console
+time="2026-12-26T18:41:34Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/store/carts/cart_01MAST9Y1WFAXRHTM1KWJHVME8/complete\": request timeout"
+time="2026-12-26T18:41:34Z" level=warning msg="[fail] checkout_internal POST /store/carts/cart_01MAST9Y1WFAXRHTM1KWJHVME8/complete -> 0 null" source=console
+time="2026-12-26T18:41:34Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/store/carts/cart_01MAST8927GRXZEGJHZRV3BXMM/complete\": request timeout"
+time="2026-12-26T18:41:34Z" level=warning msg="[fail] checkout_internal POST /store/carts/cart_01MAST8927GRXZEGJHZRV3BXMM/complete -> 0 null" source=console
+time="2026-12-26T18:41:34Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/store/carts/cart_01MAST8T5DVM0NYYJYC882NV1R/complete\": request timeout"
+time="2026-12-26T18:41:34Z" level=warning msg="[fail] checkout_internal POST /store/carts/cart_01MAST8T5DVM0NYYJYC882NV1R/complete -> 0 null" source=console
+time="2026-12-26T18:41:34Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/store/carts/cart_01MAST89NR40W3R705RXCM6ZT4/complete\": request timeout"
+time="2026-12-26T18:41:34Z" level=warning msg="[fail] checkout_internal POST /store/carts/cart_01MAST89NR40W3R705RXCM6ZT4/complete -> 0 null" source=console
+time="2026-12-26T18:41:34Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/store/carts/cart_01MASTAHJQR5QDN373B94J3A0Q/complete\": request timeout"
+time="2026-12-26T18:41:34Z" level=warning msg="[fail] checkout_internal POST /store/carts/cart_01MASTAHJQR5QDN373B94J3A0Q/complete -> 0 null" source=console
+time="2026-12-26T18:41:34Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/store/carts/cart_01MAST7Z0BYT7KFXKWJRWDTRZD/complete\": request timeout"
+time="2026-12-26T18:41:34Z" level=warning msg="[fail] checkout_internal POST /store/carts/cart_01MAST7Z0BYT7KFXKWJRWDTRZD/complete -> 0 null" source=console
+time="2026-12-26T18:41:34Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/store/carts/cart_01MAST8BFJ2T78V9J8071CK061/complete\": request timeout"
+time="2026-12-26T18:41:34Z" level=warning msg="[fail] checkout_internal POST /store/carts/cart_01MAST8BFJ2T78V9J8071CK061/complete -> 0 null" source=console
+time="2026-12-26T18:41:34Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/store/carts/cart_01MAST9N1NYC7ATG9GA6R8KYCX/complete\": request timeout"
+time="2026-12-26T18:41:34Z" level=warning msg="[fail] checkout_internal POST /store/carts/cart_01MAST9N1NYC7ATG9GA6R8KYCX/complete -> 0 null" source=console
+time="2026-12-26T18:41:34Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/store/carts/cart_01MAST8H7VENHCXK5B8K60WQD9/complete\": request timeout"
+time="2026-12-26T18:41:34Z" level=warning msg="[fail] checkout_internal POST /store/carts/cart_01MAST8H7VENHCXK5B8K60WQD9/complete -> 0 null" source=console
+time="2026-12-26T18:41:34Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/store/carts/cart_01MAST81E573BHK2T4VZ9AFAS1/complete\": request timeout"
+time="2026-12-26T18:41:34Z" level=warning msg="[fail] checkout_internal POST /store/carts/cart_01MAST81E573BHK2T4VZ9AFAS1/complete -> 0 null" source=console
+time="2026-12-26T18:41:34Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/store/carts/cart_01MAST8JW84AJ204JCQZRPB1KX/complete\": request timeout"
+time="2026-12-26T18:41:34Z" level=warning msg="[fail] checkout_internal POST /store/carts/cart_01MAST8JW84AJ204JCQZRPB1KX/complete -> 0 null" source=console
+time="2026-12-26T18:41:34Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/store/carts/cart_01MAST8EFB76DZ7AXMVHX5W8M9/complete\": request timeout"
+time="2026-12-26T18:41:34Z" level=warning msg="[fail] checkout_internal POST /store/carts/cart_01MAST8EFB76DZ7AXMVHX5W8M9/complete -> 0 null" source=console
+time="2026-12-26T18:41:34Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/store/carts/cart_01MAST8MK8X419B2K56SA7EF8H/complete\": request timeout"
+time="2026-12-26T18:41:34Z" level=warning msg="[fail] checkout_internal POST /store/carts/cart_01MAST8MK8X419B2K56SA7EF8H/complete -> 0 null" source=console
+time="2026-12-26T18:41:34Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/store/carts/cart_01MAST8XDVSDT3BGBHSTYV99T0/complete\": request timeout"
+time="2026-12-26T18:41:34Z" level=warning msg="[fail] checkout_internal POST /store/carts/cart_01MAST8XDVSDT3BGBHSTYV99T0/complete -> 0 null" source=console
+time="2026-12-26T18:41:34Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/store/carts/cart_01MASTA97Q5GJK2SP90HKK7VRS/complete\": request timeout"
+time="2026-12-26T18:41:34Z" level=warning msg="[fail] checkout_internal POST /store/carts/cart_01MASTA97Q5GJK2SP90HKK7VRS/complete -> 0 null" source=console
+time="2026-12-26T18:41:34Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/store/carts/cart_01MAST9TGVP7C41X516DBHB3AK/complete\": request timeout"
+time="2026-12-26T18:41:34Z" level=warning msg="[fail] checkout_internal POST /store/carts/cart_01MAST9TGVP7C41X516DBHB3AK/complete -> 0 null" source=console
+time="2026-12-26T18:41:34Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/store/carts/cart_01MASTANKQQ1VVV0B7H4N34VRQ/complete\": request timeout"
+time="2026-12-26T18:41:34Z" level=warning msg="[fail] checkout_internal POST /store/carts/cart_01MASTANKQQ1VVV0B7H4N34VRQ/complete -> 0 null" source=console
+time="2026-12-26T18:41:34Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/store/carts/cart_01MAST7SK91P99HK4FSS4TCW2S/complete\": request timeout"
+time="2026-12-26T18:41:34Z" level=warning msg="[fail] checkout_internal POST /store/carts/cart_01MAST7SK91P99HK4FSS4TCW2S/complete -> 0 null" source=console
+time="2026-12-26T18:41:34Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/store/carts/cart_01MAST7XSXPNA5TJCB18HJDGVX/complete\": request timeout"
+time="2026-12-26T18:41:34Z" level=warning msg="[fail] checkout_internal POST /store/carts/cart_01MAST7XSXPNA5TJCB18HJDGVX/complete -> 0 null" source=console
+time="2026-12-26T18:41:34Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/store/carts/cart_01MASTA8P94TNYE8JG6SF8DQWZ/complete\": request timeout"
+time="2026-12-26T18:41:34Z" level=warning msg="[fail] checkout_internal POST /store/carts/cart_01MASTA8P94TNYE8JG6SF8DQWZ/complete -> 0 null" source=console
+time="2026-12-26T18:41:34Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/store/carts/cart_01MAST8D97RK9ZER806HTWN6JJ/complete\": request timeout"
+time="2026-12-26T18:41:34Z" level=warning msg="[fail] checkout_internal POST /store/carts/cart_01MAST8D97RK9ZER806HTWN6JJ/complete -> 0 null" source=console
+time="2026-12-26T18:41:34Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/store/carts/cart_01MAST809RC672CJ662MGG0R4G/complete\": request timeout"
+time="2026-12-26T18:41:34Z" level=warning msg="[fail] checkout_internal POST /store/carts/cart_01MAST809RC672CJ662MGG0R4G/complete -> 0 null" source=console
+time="2026-12-26T18:41:34Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/store/carts/cart_01MAST8VE6FG1WBXVZDBFJRG2B/complete\": request timeout"
+time="2026-12-26T18:41:34Z" level=warning msg="[fail] checkout_internal POST /store/carts/cart_01MAST8VE6FG1WBXVZDBFJRG2B/complete -> 0 null" source=console
+time="2026-12-26T18:41:34Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/store/carts/cart_01MASTA7H814NW0JZ9ACQP221D/complete\": request timeout"
+time="2026-12-26T18:41:34Z" level=warning msg="[fail] checkout_internal POST /store/carts/cart_01MASTA7H814NW0JZ9ACQP221D/complete -> 0 null" source=console
+time="2026-12-26T18:41:34Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/store/carts/cart_01MAST85CZJHW4MNMPH19J5ZCZ/complete\": request timeout"
+time="2026-12-26T18:41:34Z" level=warning msg="[fail] checkout_internal POST /store/carts/cart_01MAST85CZJHW4MNMPH19J5ZCZ/complete -> 0 null" source=console
+time="2026-12-26T18:41:34Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/store/carts/cart_01MAST88FMBVA22V6SFYKEERXF/complete\": request timeout"
+time="2026-12-26T18:41:34Z" level=warning msg="[fail] checkout_internal POST /store/carts/cart_01MAST88FMBVA22V6SFYKEERXF/complete -> 0 null" source=console
+time="2026-12-26T18:41:34Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/store/carts/cart_01MAST87X6DWHA6NVP5CHY55J2/complete\": request timeout"
+time="2026-12-26T18:41:34Z" level=warning msg="[fail] checkout_internal POST /store/carts/cart_01MAST87X6DWHA6NVP5CHY55J2/complete -> 0 null" source=console
+time="2026-12-26T18:41:34Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/store/carts/cart_01MAST7VE30VSR1MBAHRBGXA0T/complete\": request timeout"
+time="2026-12-26T18:41:34Z" level=warning msg="[fail] checkout_internal POST /store/carts/cart_01MAST7VE30VSR1MBAHRBGXA0T/complete -> 0 null" source=console
+time="2026-12-26T18:41:34Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/store/carts/cart_01MAST8ATR5ZWYS77126V545F6/complete\": request timeout"
+time="2026-12-26T18:41:34Z" level=warning msg="[fail] checkout_internal POST /store/carts/cart_01MAST8ATR5ZWYS77126V545F6/complete -> 0 null" source=console
+time="2026-12-26T18:41:34Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/store/carts/cart_01MAST7WMZC1C43XC4NK74451M/complete\": request timeout"
+time="2026-12-26T18:41:34Z" level=warning msg="[fail] checkout_internal POST /store/carts/cart_01MAST7WMZC1C43XC4NK74451M/complete -> 0 null" source=console
+time="2026-12-26T18:41:34Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/store/carts/cart_01MAST9Q8BVAN6WSCRZPNN0G63/complete\": request timeout"
+time="2026-12-26T18:41:34Z" level=warning msg="[fail] checkout_internal POST /store/carts/cart_01MAST9Q8BVAN6WSCRZPNN0G63/complete -> 0 null" source=console
+time="2026-12-26T18:41:34Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/store/carts/cart_01MAST9Z7ZKXVT891ANCSW66NH/complete\": request timeout"
+time="2026-12-26T18:41:34Z" level=warning msg="[fail] checkout_internal POST /store/carts/cart_01MAST9Z7ZKXVT891ANCSW66NH/complete -> 0 null" source=console
+time="2026-12-26T18:41:34Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/store/carts/cart_01MASTAP6QFT5P5RB4PXGB47RA/complete\": request timeout"
+time="2026-12-26T18:41:34Z" level=warning msg="[fail] checkout_internal POST /store/carts/cart_01MASTAP6QFT5P5RB4PXGB47RA/complete -> 0 null" source=console
+time="2026-12-26T18:41:34Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/store/carts/cart_01MAST84SA67WAPZZRE9FEW29Z/complete\": request timeout"
+time="2026-12-26T18:41:34Z" level=warning msg="[fail] checkout_internal POST /store/carts/cart_01MAST84SA67WAPZZRE9FEW29Z/complete -> 0 null" source=console
+time="2026-12-26T18:41:34Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/store/carts/cart_01MAST861GCS5N3TXDJ4NKVP0P/complete\": request timeout"
+time="2026-12-26T18:41:34Z" level=warning msg="[fail] checkout_internal POST /store/carts/cart_01MAST861GCS5N3TXDJ4NKVP0P/complete -> 0 null" source=console
+time="2026-12-26T18:41:34Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/store/carts/cart_01MAST7TT1EXNZKBYM03RCYV51/complete\": request timeout"
+time="2026-12-26T18:41:34Z" level=warning msg="[fail] checkout_internal POST /store/carts/cart_01MAST7TT1EXNZKBYM03RCYV51/complete -> 0 null" source=console
+time="2026-12-26T18:41:34Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/store/carts/cart_01MAST7MH0GTDCRZEMC70CM1GK/complete\": request timeout"
+time="2026-12-26T18:41:34Z" level=warning msg="[fail] checkout_internal POST /store/carts/cart_01MAST7MH0GTDCRZEMC70CM1GK/complete -> 0 null" source=console
+time="2026-12-26T18:41:34Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/store/carts/cart_01MAST8PF45Z5TY6T07SZTVWE1/complete\": request timeout"
+time="2026-12-26T18:41:34Z" level=warning msg="[fail] checkout_internal POST /store/carts/cart_01MAST8PF45Z5TY6T07SZTVWE1/complete -> 0 null" source=console
+time="2026-12-26T18:41:35Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/store/carts/cart_01MAST80WK1J4THW24TQFHJY5K/complete\": request timeout"
+time="2026-12-26T18:41:35Z" level=warning msg="[fail] checkout_internal POST /store/carts/cart_01MAST80WK1J4THW24TQFHJY5K/complete -> 0 null" source=console
+time="2026-12-26T18:41:35Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/store/carts/cart_01MASTA3F4WHQ3PB3QWD7DCBHR/complete\": request timeout"
+time="2026-12-26T18:41:35Z" level=warning msg="[fail] checkout_internal POST /store/carts/cart_01MASTA3F4WHQ3PB3QWD7DCBHR/complete -> 0 null" source=console
+time="2026-12-26T18:41:35Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/store/carts/cart_01MASTAMYZKWPB4GF5TKGJ45R0/complete\": request timeout"
+time="2026-12-26T18:41:35Z" level=warning msg="[fail] checkout_internal POST /store/carts/cart_01MASTAMYZKWPB4GF5TKGJ45R0/complete -> 0 null" source=console
+time="2026-12-26T18:41:35Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/store/carts/cart_01MASTAEVVKGT9Q1ZJWMRZKBY0/complete\": request timeout"
+time="2026-12-26T18:41:35Z" level=warning msg="[fail] checkout_internal POST /store/carts/cart_01MASTAEVVKGT9Q1ZJWMRZKBY0/complete -> 0 null" source=console
+time="2026-12-26T18:41:35Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/store/carts/cart_01MAST87A2R9VKHBYF9YPR5QCN/complete\": request timeout"
+time="2026-12-26T18:41:35Z" level=warning msg="[fail] checkout_internal POST /store/carts/cart_01MAST87A2R9VKHBYF9YPR5QCN/complete -> 0 null" source=console
+time="2026-12-26T18:41:35Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/store/carts/cart_01MAST7KVEQXB5SSBRBJZJGEPE/complete\": request timeout"
+time="2026-12-26T18:41:35Z" level=warning msg="[fail] checkout_internal POST /store/carts/cart_01MAST7KVEQXB5SSBRBJZJGEPE/complete -> 0 null" source=console
+time="2026-12-26T18:41:35Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/store/carts/cart_01MASTADRTP5T2S7MES5P0KPE9/complete\": request timeout"
+time="2026-12-26T18:41:35Z" level=warning msg="[fail] checkout_internal POST /store/carts/cart_01MASTADRTP5T2S7MES5P0KPE9/complete -> 0 null" source=console
+time="2026-12-26T18:41:35Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/store/carts/cart_01MAST7W0MW3SY01AZY0EKMWF1/complete\": request timeout"
+time="2026-12-26T18:41:35Z" level=warning msg="[fail] checkout_internal POST /store/carts/cart_01MAST7W0MW3SY01AZY0EKMWF1/complete -> 0 null" source=console
+time="2026-12-26T18:41:35Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/store/carts/cart_01MAST83NMXDVET2QQVCFKRFTF/complete\": request timeout"
+time="2026-12-26T18:41:35Z" level=warning msg="[fail] checkout_internal POST /store/carts/cart_01MAST83NMXDVET2QQVCFKRFTF/complete -> 0 null" source=console
+time="2026-12-26T18:41:35Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/store/carts/cart_01MAST8KF3D0BXNCFF9VP8NERJ/complete\": request timeout"
+time="2026-12-26T18:41:35Z" level=warning msg="[fail] checkout_internal POST /store/carts/cart_01MAST8KF3D0BXNCFF9VP8NERJ/complete -> 0 null" source=console
+time="2026-12-26T18:41:35Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/store/carts/cart_01MAST9JMHHJAFQ588RWBHJXXC/complete\": request timeout"
+time="2026-12-26T18:41:35Z" level=warning msg="[fail] checkout_internal POST /store/carts/cart_01MAST9JMHHJAFQ588RWBHJXXC/complete -> 0 null" source=console
+time="2026-12-26T18:41:35Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/store/carts/cart_01MAST9243E9GQCDTWE9JSKR5X/complete\": request timeout"
+time="2026-12-26T18:41:35Z" level=warning msg="[fail] checkout_internal POST /store/carts/cart_01MAST9243E9GQCDTWE9JSKR5X/complete -> 0 null" source=console
+time="2026-12-26T18:41:35Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/store/carts/cart_01MASTAQE1P3PDJABSQ71WD2HF/complete\": request timeout"
+time="2026-12-26T18:41:35Z" level=warning msg="[fail] checkout_internal POST /store/carts/cart_01MASTAQE1P3PDJABSQ71WD2HF/complete -> 0 null" source=console
+time="2026-12-26T18:41:35Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/store/carts/cart_01MAST8FMGR5EGE6SWD186QTS7/complete\": request timeout"
+time="2026-12-26T18:41:35Z" level=warning msg="[fail] checkout_internal POST /store/carts/cart_01MAST8FMGR5EGE6SWD186QTS7/complete -> 0 null" source=console
+time="2026-12-26T18:41:35Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/store/carts/cart_01MAST9FNMPJRT7EFNJVPD1WTV/complete\": request timeout"
+time="2026-12-26T18:41:35Z" level=warning msg="[fail] checkout_internal POST /store/carts/cart_01MAST9FNMPJRT7EFNJVPD1WTV/complete -> 0 null" source=console
+time="2026-12-26T18:41:35Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/store/carts/cart_01MASTAKRFXYHB3MQ4FE7M6WWK/complete\": request timeout"
+time="2026-12-26T18:41:35Z" level=warning msg="[fail] checkout_internal POST /store/carts/cart_01MASTAKRFXYHB3MQ4FE7M6WWK/complete -> 0 null" source=console
+time="2026-12-26T18:41:35Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/store/carts/cart_01MAST8QS43MZ20DDDWWMNG5SS/complete\": request timeout"
+time="2026-12-26T18:41:35Z" level=warning msg="[fail] checkout_internal POST /store/carts/cart_01MAST8QS43MZ20DDDWWMNG5SS/complete -> 0 null" source=console
+time="2026-12-26T18:41:35Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/store/carts/cart_01MASTAMBFVTN0SF5HXFRXTHZH/complete\": request timeout"
+time="2026-12-26T18:41:35Z" level=warning msg="[fail] checkout_internal POST /store/carts/cart_01MASTAMBFVTN0SF5HXFRXTHZH/complete -> 0 null" source=console
+time="2026-12-26T18:41:35Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/store/carts/cart_01MAST7S054M2ZBBWJ0N397A8H/complete\": request timeout"
+time="2026-12-26T18:41:35Z" level=warning msg="[fail] checkout_internal POST /store/carts/cart_01MAST7S054M2ZBBWJ0N397A8H/complete -> 0 null" source=console
+time="2026-12-26T18:41:35Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/store/carts/cart_01MAST7JP0RX4G48K3XPT04Q93/complete\": request timeout"
+time="2026-12-26T18:41:35Z" level=warning msg="[fail] checkout_internal POST /store/carts/cart_01MAST7JP0RX4G48K3XPT04Q93/complete -> 0 null" source=console
+time="2026-12-26T18:41:35Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/store/carts/cart_01MAST8JB06GXT231HCSSXDMRD/complete\": request timeout"
+time="2026-12-26T18:41:35Z" level=warning msg="[fail] checkout_internal POST /store/carts/cart_01MAST8JB06GXT231HCSSXDMRD/complete -> 0 null" source=console
+time="2026-12-26T18:41:35Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/store/carts/cart_01MAST94TX86N0722EPZZQR8MX/complete\": request timeout"
+time="2026-12-26T18:41:35Z" level=warning msg="[fail] checkout_internal POST /store/carts/cart_01MAST94TX86N0722EPZZQR8MX/complete -> 0 null" source=console
+time="2026-12-26T18:41:35Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/store/carts/cart_01MAST8N5R1N6GT79V5J0DYK5Y/complete\": request timeout"
+time="2026-12-26T18:41:35Z" level=warning msg="[fail] checkout_internal POST /store/carts/cart_01MAST8N5R1N6GT79V5J0DYK5Y/complete -> 0 null" source=console
+time="2026-12-26T18:41:35Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/store/carts/cart_01MAST8A7T2Y48EDG83MK1MTGM/complete\": request timeout"
+time="2026-12-26T18:41:35Z" level=warning msg="[fail] checkout_internal POST /store/carts/cart_01MAST8A7T2Y48EDG83MK1MTGM/complete -> 0 null" source=console
+time="2026-12-26T18:41:36Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/store/carts/cart_01MAST944YB0YEGZSNF7RMCBDC/complete\": request timeout"
+time="2026-12-26T18:41:36Z" level=warning msg="[fail] checkout_internal POST /store/carts/cart_01MAST944YB0YEGZSNF7RMCBDC/complete -> 0 null" source=console
+time="2026-12-26T18:41:36Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/store/carts/cart_01MAST820F2FXJG927D8A96KD7/complete\": request timeout"
+time="2026-12-26T18:41:36Z" level=warning msg="[fail] checkout_internal POST /store/carts/cart_01MAST820F2FXJG927D8A96KD7/complete -> 0 null" source=console
+time="2026-12-26T18:41:36Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/store/carts/cart_01MAST846XEZZY5Q17QKT6M1PR/complete\": request timeout"
+time="2026-12-26T18:41:36Z" level=warning msg="[fail] checkout_internal POST /store/carts/cart_01MAST846XEZZY5Q17QKT6M1PR/complete -> 0 null" source=console
+time="2026-12-26T18:41:36Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/store/carts/cart_01MAST8C1Q0WTPNGWK1WWCJNFC/complete\": request timeout"
+time="2026-12-26T18:41:36Z" level=warning msg="[fail] checkout_internal POST /store/carts/cart_01MAST8C1Q0WTPNGWK1WWCJNFC/complete -> 0 null" source=console
+time="2026-12-26T18:41:36Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/store/carts/cart_01MAST7X862XJ42HKGS5GJZAE8/complete\": request timeout"
+time="2026-12-26T18:41:36Z" level=warning msg="[fail] checkout_internal POST /store/carts/cart_01MAST7X862XJ42HKGS5GJZAE8/complete -> 0 null" source=console
+time="2026-12-26T18:41:36Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/store/carts/cart_01MASTAJ4EFQK37DVMWR1XMFT4/complete\": request timeout"
+time="2026-12-26T18:41:36Z" level=warning msg="[fail] checkout_internal POST /store/carts/cart_01MASTAJ4EFQK37DVMWR1XMFT4/complete -> 0 null" source=console
+time="2026-12-26T18:41:36Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/store/carts/cart_01MAST8WQSDFYQ1ZVTN832JWZW/complete\": request timeout"
+time="2026-12-26T18:41:36Z" level=warning msg="[fail] checkout_internal POST /store/carts/cart_01MAST8WQSDFYQ1ZVTN832JWZW/complete -> 0 null" source=console
+time="2026-12-26T18:41:36Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/store/carts/cart_01MAST733RBVWM60X0S3BQXF64/complete\": request timeout"
+time="2026-12-26T18:41:36Z" level=warning msg="[fail] checkout_internal POST /store/carts/cart_01MAST733RBVWM60X0S3BQXF64/complete -> 0 null" source=console
+time="2026-12-26T18:41:37Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/store/carts/cart_01MAST8SJCW5CX3ZPT8BG0J54D/complete\": request timeout"
+time="2026-12-26T18:41:37Z" level=warning msg="[fail] checkout_internal POST /store/carts/cart_01MAST8SJCW5CX3ZPT8BG0J54D/complete -> 0 null" source=console
+time="2026-12-26T18:41:37Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/store/carts/cart_01MAST90RGNM0TVQ6ZQ24NAMND/complete\": request timeout"
+time="2026-12-26T18:41:37Z" level=warning msg="[fail] checkout_internal POST /store/carts/cart_01MAST90RGNM0TVQ6ZQ24NAMND/complete -> 0 null" source=console
+time="2026-12-26T18:41:37Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/store/carts/cart_01MAST8F2GPHY7HTW579VQS8VX/complete\": request timeout"
+time="2026-12-26T18:41:37Z" level=warning msg="[fail] checkout_internal POST /store/carts/cart_01MAST8F2GPHY7HTW579VQS8VX/complete -> 0 null" source=console
+time="2026-12-26T18:41:37Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/store/carts/cart_01MAST8TS48NVBXSW2S0WGM4C1/complete\": request timeout"
+time="2026-12-26T18:41:37Z" level=warning msg="[fail] checkout_internal POST /store/carts/cart_01MAST8TS48NVBXSW2S0WGM4C1/complete -> 0 null" source=console
+time="2026-12-26T18:41:37Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/store/carts/cart_01MAST8DWS01PEXQFY0X90PKR8/complete\": request timeout"
+time="2026-12-26T18:41:37Z" level=warning msg="[fail] checkout_internal POST /store/carts/cart_01MAST8DWS01PEXQFY0X90PKR8/complete -> 0 null" source=console
+time="2026-12-26T18:41:37Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/store/carts/cart_01MAST8CN07TPP0P4VJ6R0PQH4/complete\": request timeout"
+time="2026-12-26T18:41:37Z" level=warning msg="[fail] checkout_internal POST /store/carts/cart_01MAST8CN07TPP0P4VJ6R0PQH4/complete -> 0 null" source=console
+time="2026-12-26T18:41:37Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/store/carts/cart_01MASTAPT7R1QW7HZRG8TE0QRJ/complete\": request timeout"
+time="2026-12-26T18:41:37Z" level=warning msg="[fail] checkout_internal POST /store/carts/cart_01MASTAPT7R1QW7HZRG8TE0QRJ/complete -> 0 null" source=console
+time="2026-12-26T18:41:37Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/store/carts/cart_01MAST9GBG4DAYNDEG3AAJTRMA/complete\": request timeout"
+time="2026-12-26T18:41:37Z" level=warning msg="[fail] checkout_internal POST /store/carts/cart_01MAST9GBG4DAYNDEG3AAJTRMA/complete -> 0 null" source=console
+time="2026-12-26T18:41:37Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/store/carts/cart_01MAST82HSBTBXB627Y2EDVKKQ/complete\": request timeout"
+time="2026-12-26T18:41:37Z" level=warning msg="[fail] checkout_internal POST /store/carts/cart_01MAST82HSBTBXB627Y2EDVKKQ/complete -> 0 null" source=console
+time="2026-12-26T18:41:37Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/store/carts/cart_01MAST7T5ZPP35TDF3KK6TYEQP/complete\": request timeout"
+time="2026-12-26T18:41:37Z" level=warning msg="[fail] checkout_internal POST /store/carts/cart_01MAST7T5ZPP35TDF3KK6TYEQP/complete -> 0 null" source=console
+time="2026-12-26T18:41:37Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/store/carts/cart_01MASTARHV25GT699EFY1JP2FS/complete\": request timeout"
+time="2026-12-26T18:41:37Z" level=warning msg="[fail] checkout_internal POST /store/carts/cart_01MASTARHV25GT699EFY1JP2FS/complete -> 0 null" source=console
+time="2026-12-26T18:41:38Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/store/carts/cart_01MASTAEAPKG9R9ZZ0YYQ9DM7B/complete\": request timeout"
+time="2026-12-26T18:41:38Z" level=warning msg="[fail] checkout_internal POST /store/carts/cart_01MASTAEAPKG9R9ZZ0YYQ9DM7B/complete -> 0 null" source=console
+time="2026-12-26T18:43:48Z" level=warning msg="[fail] payment_gateway POST http://127.0.0.1:9099/v1/intents/pi_00000486/confirm -> 500 {\"error\":{\"code\":\"gateway_error\"}}" source=console
+time="2026-12-26T18:43:49Z" level=warning msg="[fail] payment_gateway POST http://127.0.0.1:9099/v1/intents/pi_00000519/confirm -> 500 {\"error\":{\"code\":\"gateway_error\"}}" source=console
+time="2026-12-26T18:43:56Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/store/carts/cart_01MASTCEYYM6B345T5A3YD7MB8/complete\": request timeout"
+time="2026-12-26T18:43:56Z" level=warning msg="[fail] checkout_internal POST /store/carts/cart_01MASTCEYYM6B345T5A3YD7MB8/complete -> 0 null" source=console
+time="2026-12-26T18:43:56Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/store/carts/cart_01MASTCX8X4VYK2NSDK3PT5ND6/complete\": request timeout"
+time="2026-12-26T18:43:56Z" level=warning msg="[fail] checkout_internal POST /store/carts/cart_01MASTCX8X4VYK2NSDK3PT5ND6/complete -> 0 null" source=console
+time="2026-12-26T18:43:56Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/store/carts/cart_01MASTB7D4KXW79C27XKZ1NE5H/complete\": request timeout"
+time="2026-12-26T18:43:56Z" level=warning msg="[fail] checkout_internal POST /store/carts/cart_01MASTB7D4KXW79C27XKZ1NE5H/complete -> 0 null" source=console
+time="2026-12-26T18:43:56Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/store/carts/cart_01MASTAVHK8B1R6ETMBS4AK5D1/complete\": request timeout"
+time="2026-12-26T18:43:56Z" level=warning msg="[fail] checkout_internal POST /store/carts/cart_01MASTAVHK8B1R6ETMBS4AK5D1/complete -> 0 null" source=console
+time="2026-12-26T18:43:56Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/store/carts/cart_01MASTCRNSKEDWKGSNWDT91DRB/complete\": request timeout"
+time="2026-12-26T18:43:56Z" level=warning msg="[fail] checkout_internal POST /store/carts/cart_01MASTCRNSKEDWKGSNWDT91DRB/complete -> 0 null" source=console
+time="2026-12-26T18:43:56Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/store/carts/cart_01MASTBK11AFZR7JWMH8R1YJFY/complete\": request timeout"
+time="2026-12-26T18:43:56Z" level=warning msg="[fail] checkout_internal POST /store/carts/cart_01MASTBK11AFZR7JWMH8R1YJFY/complete -> 0 null" source=console
+time="2026-12-26T18:43:56Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/store/carts/cart_01MASTBQEKQV0KFSZ8PMRKQPMJ/complete\": request timeout"
+time="2026-12-26T18:43:56Z" level=warning msg="[fail] checkout_internal POST /store/carts/cart_01MASTBQEKQV0KFSZ8PMRKQPMJ/complete -> 0 null" source=console
+time="2026-12-26T18:43:56Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/store/carts/cart_01MASTBYT5GBA04YZHKPDWE6YY/complete\": request timeout"
+time="2026-12-26T18:43:56Z" level=warning msg="[fail] checkout_internal POST /store/carts/cart_01MASTBYT5GBA04YZHKPDWE6YY/complete -> 0 null" source=console
+time="2026-12-26T18:43:56Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/store/carts/cart_01MASTCT8579NPRHJ6K1PS4AQX/complete\": request timeout"
+time="2026-12-26T18:43:56Z" level=warning msg="[fail] checkout_internal POST /store/carts/cart_01MASTCT8579NPRHJ6K1PS4AQX/complete -> 0 null" source=console
+time="2026-12-26T18:43:56Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/store/carts/cart_01MASTB5X9EXQANE6AGT3Y5G6Q/complete\": request timeout"
+time="2026-12-26T18:43:56Z" level=warning msg="[fail] checkout_internal POST /store/carts/cart_01MASTB5X9EXQANE6AGT3Y5G6Q/complete -> 0 null" source=console
+time="2026-12-26T18:43:56Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/store/carts/cart_01MASTC7MH3QZYHAM1BK984EGT/complete\": request timeout"
+time="2026-12-26T18:43:56Z" level=warning msg="[fail] checkout_internal POST /store/carts/cart_01MASTC7MH3QZYHAM1BK984EGT/complete -> 0 null" source=console
+time="2026-12-26T18:43:56Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/store/carts/cart_01MASTC4S9RQ0BMFHH9MHXCVWZ/complete\": request timeout"
+time="2026-12-26T18:43:56Z" level=warning msg="[fail] checkout_internal POST /store/carts/cart_01MASTC4S9RQ0BMFHH9MHXCVWZ/complete -> 0 null" source=console
+time="2026-12-26T18:43:56Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/store/carts/cart_01MASTBR4QGF1Q1J71NKY06EFQ/complete\": request timeout"
+time="2026-12-26T18:43:56Z" level=warning msg="[fail] checkout_internal POST /store/carts/cart_01MASTBR4QGF1Q1J71NKY06EFQ/complete -> 0 null" source=console
+time="2026-12-26T18:43:57Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/store/carts/cart_01MASTB54C1J7Q6WWE4KRK499C/complete\": request timeout"
+time="2026-12-26T18:43:57Z" level=warning msg="[fail] checkout_internal POST /store/carts/cart_01MASTB54C1J7Q6WWE4KRK499C/complete -> 0 null" source=console
+time="2026-12-26T18:43:57Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/store/carts/cart_01MASTC9Q1T1QCSXX3GWB1RBSM/complete\": request timeout"
+time="2026-12-26T18:43:57Z" level=warning msg="[fail] checkout_internal POST /store/carts/cart_01MASTC9Q1T1QCSXX3GWB1RBSM/complete -> 0 null" source=console
+time="2026-12-26T18:43:57Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/store/carts/cart_01MASTBGZNVTT6T6TM276B5599/complete\": request timeout"
+time="2026-12-26T18:43:57Z" level=warning msg="[fail] checkout_internal POST /store/carts/cart_01MASTBGZNVTT6T6TM276B5599/complete -> 0 null" source=console
+time="2026-12-26T18:43:57Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/store/carts/cart_01MASTC918HT510FQF4QCRPX1R/complete\": request timeout"
+time="2026-12-26T18:43:57Z" level=warning msg="[fail] checkout_internal POST /store/carts/cart_01MASTC918HT510FQF4QCRPX1R/complete -> 0 null" source=console
+time="2026-12-26T18:43:57Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/store/carts/cart_01MASTB1XZRC31C044A6WZTCGE/complete\": request timeout"
+time="2026-12-26T18:43:57Z" level=warning msg="[fail] checkout_internal POST /store/carts/cart_01MASTB1XZRC31C044A6WZTCGE/complete -> 0 null" source=console
+time="2026-12-26T18:43:57Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/store/carts/cart_01MASTBCXANJW8FGGED09QMF4Q/complete\": request timeout"
+time="2026-12-26T18:43:57Z" level=warning msg="[fail] checkout_internal POST /store/carts/cart_01MASTBCXANJW8FGGED09QMF4Q/complete -> 0 null" source=console
+time="2026-12-26T18:43:57Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/store/carts/cart_01MASTB9HA7F18NT8H85HND1FY/complete\": request timeout"
+time="2026-12-26T18:43:57Z" level=warning msg="[fail] checkout_internal POST /store/carts/cart_01MASTB9HA7F18NT8H85HND1FY/complete -> 0 null" source=console
+time="2026-12-26T18:43:57Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/store/carts/cart_01MASTAY9X581XGQJV6AT383EH/complete\": request timeout"
+time="2026-12-26T18:43:57Z" level=warning msg="[fail] checkout_internal POST /store/carts/cart_01MASTAY9X581XGQJV6AT383EH/complete -> 0 null" source=console
+time="2026-12-26T18:43:58Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/store/carts/cart_01MASTBVNTB1PXJB5MVJ0MVSVY/complete\": request timeout"
+time="2026-12-26T18:43:58Z" level=warning msg="[fail] checkout_internal POST /store/carts/cart_01MASTBVNTB1PXJB5MVJ0MVSVY/complete -> 0 null" source=console
+time="2026-12-26T18:43:58Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/store/carts/cart_01MASTD1TYHE0S5WNQ19X5Y5ZB/complete\": request timeout"
+time="2026-12-26T18:43:58Z" level=warning msg="[fail] checkout_internal POST /store/carts/cart_01MASTD1TYHE0S5WNQ19X5Y5ZB/complete -> 0 null" source=console
+time="2026-12-26T18:43:58Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/store/carts/cart_01MASTCVS8T26THP6Q53K8D27Q/complete\": request timeout"
+time="2026-12-26T18:43:58Z" level=warning msg="[fail] checkout_internal POST /store/carts/cart_01MASTCVS8T26THP6Q53K8D27Q/complete -> 0 null" source=console
+time="2026-12-26T18:43:58Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/store/carts/cart_01MASTCYT8BE0T6SQRY2F60RA1/complete\": request timeout"
+time="2026-12-26T18:43:58Z" level=warning msg="[fail] checkout_internal POST /store/carts/cart_01MASTCYT8BE0T6SQRY2F60RA1/complete -> 0 null" source=console
+time="2026-12-26T18:43:58Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/store/carts/cart_01MASTD40MGJVCARP5T5TDMKJM/complete\": request timeout"
+time="2026-12-26T18:43:58Z" level=warning msg="[fail] checkout_internal POST /store/carts/cart_01MASTD40MGJVCARP5T5TDMKJM/complete -> 0 null" source=console
+time="2026-12-26T18:43:58Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/store/carts/cart_01MASTCH84W2D9HJM3PXFE544Y/complete\": request timeout"
+time="2026-12-26T18:43:58Z" level=warning msg="[fail] checkout_internal POST /store/carts/cart_01MASTCH84W2D9HJM3PXFE544Y/complete -> 0 null" source=console
+time="2026-12-26T18:43:58Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/store/carts/cart_01MASTATHFRS5K1QM2P1E64YVD/complete\": request timeout"
+time="2026-12-26T18:43:58Z" level=warning msg="[fail] checkout_internal POST /store/carts/cart_01MASTATHFRS5K1QM2P1E64YVD/complete -> 0 null" source=console
+time="2026-12-26T18:43:58Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/store/carts/cart_01MASTCBXW2VP1AM69J8AZWCWQ/complete\": request timeout"
+time="2026-12-26T18:43:58Z" level=warning msg="[fail] checkout_internal POST /store/carts/cart_01MASTCBXW2VP1AM69J8AZWCWQ/complete -> 0 null" source=console
+time="2026-12-26T18:43:58Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/store/carts/cart_01MASTCE6VSXCY6A9W4GAWZRC5/complete\": request timeout"
+time="2026-12-26T18:43:58Z" level=warning msg="[fail] checkout_internal POST /store/carts/cart_01MASTCE6VSXCY6A9W4GAWZRC5/complete -> 0 null" source=console
+time="2026-12-26T18:43:58Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/store/carts/cart_01MASTCQ3Y6S7EFW4XCY28C26F/complete\": request timeout"
+time="2026-12-26T18:43:58Z" level=warning msg="[fail] checkout_internal POST /store/carts/cart_01MASTCQ3Y6S7EFW4XCY28C26F/complete -> 0 null" source=console
+time="2026-12-26T18:43:58Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/store/carts/cart_01MASTC0ZFP708AHXXP09WZFPF/complete\": request timeout"
+time="2026-12-26T18:43:58Z" level=warning msg="[fail] checkout_internal POST /store/carts/cart_01MASTC0ZFP708AHXXP09WZFPF/complete -> 0 null" source=console
+time="2026-12-26T18:43:58Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/store/carts/cart_01MASTCB5G8SW2GNKJN1FDAZ1C/complete\": request timeout"
+time="2026-12-26T18:43:58Z" level=warning msg="[fail] checkout_internal POST /store/carts/cart_01MASTCB5G8SW2GNKJN1FDAZ1C/complete -> 0 null" source=console
+time="2026-12-26T18:43:58Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/store/carts/cart_01MASTCM49M13C1RKN5J48646B/complete\": request timeout"
+time="2026-12-26T18:43:58Z" level=warning msg="[fail] checkout_internal POST /store/carts/cart_01MASTCM49M13C1RKN5J48646B/complete -> 0 null" source=console
+time="2026-12-26T18:43:58Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/store/carts/cart_01MASTCHZ45KBN4KE135DRQNCC/complete\": request timeout"
+time="2026-12-26T18:43:58Z" level=warning msg="[fail] checkout_internal POST /store/carts/cart_01MASTCHZ45KBN4KE135DRQNCC/complete -> 0 null" source=console
+time="2026-12-26T18:43:58Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/store/carts/cart_01MASTD2JTAXW62K6GMFRVPPHM/complete\": request timeout"
+time="2026-12-26T18:43:58Z" level=warning msg="[fail] checkout_internal POST /store/carts/cart_01MASTD2JTAXW62K6GMFRVPPHM/complete -> 0 null" source=console
+time="2026-12-26T18:43:58Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/store/carts/cart_01MASTBNXXEEG4ZGCCGJ667BTS/complete\": request timeout"
+time="2026-12-26T18:43:58Z" level=warning msg="[fail] checkout_internal POST /store/carts/cart_01MASTBNXXEEG4ZGCCGJ667BTS/complete -> 0 null" source=console
+time="2026-12-26T18:43:58Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/store/carts/cart_01MASTCGGYP63H3NRSYX40WHTV/complete\": request timeout"
+time="2026-12-26T18:43:58Z" level=warning msg="[fail] checkout_internal POST /store/carts/cart_01MASTCGGYP63H3NRSYX40WHTV/complete -> 0 null" source=console
+time="2026-12-26T18:43:58Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/store/carts/cart_01MASTAWF52PN0Z6HDKNR15D73/complete\": request timeout"
+time="2026-12-26T18:43:58Z" level=warning msg="[fail] checkout_internal POST /store/carts/cart_01MASTAWF52PN0Z6HDKNR15D73/complete -> 0 null" source=console
+time="2026-12-26T18:43:58Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/store/carts/cart_01MASTCNKQ9WJHHA878E9N8FPX/complete\": request timeout"
+time="2026-12-26T18:43:58Z" level=warning msg="[fail] checkout_internal POST /store/carts/cart_01MASTCNKQ9WJHHA878E9N8FPX/complete -> 0 null" source=console
+time="2026-12-26T18:43:58Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/store/carts/cart_01MASTBY205C84JGW6SZ37PAW3/complete\": request timeout"
+time="2026-12-26T18:43:58Z" level=warning msg="[fail] checkout_internal POST /store/carts/cart_01MASTBY205C84JGW6SZ37PAW3/complete -> 0 null" source=console
+time="2026-12-26T18:43:58Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/store/carts/cart_01MASTD12HWE2WWRQ3N8B1B3CA/complete\": request timeout"
+time="2026-12-26T18:43:58Z" level=warning msg="[fail] checkout_internal POST /store/carts/cart_01MASTD12HWE2WWRQ3N8B1B3CA/complete -> 0 null" source=console
+time="2026-12-26T18:43:58Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/store/carts/cart_01MASTAS6NHFAT6THKY7MMEYQJ/complete\": request timeout"
+time="2026-12-26T18:43:58Z" level=warning msg="[fail] checkout_internal POST /store/carts/cart_01MASTAS6NHFAT6THKY7MMEYQJ/complete -> 0 null" source=console
+time="2026-12-26T18:43:58Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/store/carts/cart_01MASTBC7CXN5CRE1FMJ07SHPE/complete\": request timeout"
+time="2026-12-26T18:43:58Z" level=warning msg="[fail] checkout_internal POST /store/carts/cart_01MASTBC7CXN5CRE1FMJ07SHPE/complete -> 0 null" source=console
+time="2026-12-26T18:43:59Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/store/carts/cart_01MASTC2HYEA6SBY09J4JNBGKY/complete\": request timeout"
+time="2026-12-26T18:43:59Z" level=warning msg="[fail] checkout_internal POST /store/carts/cart_01MASTC2HYEA6SBY09J4JNBGKY/complete -> 0 null" source=console
+time="2026-12-26T18:43:59Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/store/carts/cart_01MASTCSFZFXNQQ81XPDVBXD4C/complete\": request timeout"
+time="2026-12-26T18:43:59Z" level=warning msg="[fail] checkout_internal POST /store/carts/cart_01MASTCSFZFXNQQ81XPDVBXD4C/complete -> 0 null" source=console
+time="2026-12-26T18:43:59Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/store/carts/cart_01MASTC5FADVKW02WKPMTZG5KY/complete\": request timeout"
+time="2026-12-26T18:43:59Z" level=warning msg="[fail] checkout_internal POST /store/carts/cart_01MASTC5FADVKW02WKPMTZG5KY/complete -> 0 null" source=console
+time="2026-12-26T18:43:59Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/store/carts/cart_01MASTBSGM5VTPPB0RDKYYRJBB/complete\": request timeout"
+time="2026-12-26T18:43:59Z" level=warning msg="[fail] checkout_internal POST /store/carts/cart_01MASTBSGM5VTPPB0RDKYYRJBB/complete -> 0 null" source=console
+time="2026-12-26T18:43:59Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/store/carts/cart_01MASTCWG5Q0G0ZC8N0XQ2VEEA/complete\": request timeout"
+time="2026-12-26T18:43:59Z" level=warning msg="[fail] checkout_internal POST /store/carts/cart_01MASTCWG5Q0G0ZC8N0XQ2VEEA/complete -> 0 null" source=console
+time="2026-12-26T18:43:59Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/store/carts/cart_01MASTC66VCF5E04RBP1RAC9ZF/complete\": request timeout"
+time="2026-12-26T18:43:59Z" level=warning msg="[fail] checkout_internal POST /store/carts/cart_01MASTC66VCF5E04RBP1RAC9ZF/complete -> 0 null" source=console
+time="2026-12-26T18:43:59Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/store/carts/cart_01MASTBBJ2GJC492FPH9WR6QAS/complete\": request timeout"
+time="2026-12-26T18:43:59Z" level=warning msg="[fail] checkout_internal POST /store/carts/cart_01MASTBBJ2GJC492FPH9WR6QAS/complete -> 0 null" source=console
+time="2026-12-26T18:43:59Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/store/carts/cart_01MASTCFPSR1VYG7VDK8QWSX5Q/complete\": request timeout"
+time="2026-12-26T18:43:59Z" level=warning msg="[fail] checkout_internal POST /store/carts/cart_01MASTCFPSR1VYG7VDK8QWSX5Q/complete -> 0 null" source=console
+time="2026-12-26T18:43:59Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/store/carts/cart_01MASTBME3H7ZNNKQF75AM2HP6/complete\": request timeout"
+time="2026-12-26T18:43:59Z" level=warning msg="[fail] checkout_internal POST /store/carts/cart_01MASTBME3H7ZNNKQF75AM2HP6/complete -> 0 null" source=console
+time="2026-12-26T18:43:59Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/store/carts/cart_01MASTBRVAJN38EB7WEKTPHQ0K/complete\": request timeout"
+time="2026-12-26T18:43:59Z" level=warning msg="[fail] checkout_internal POST /store/carts/cart_01MASTBRVAJN38EB7WEKTPHQ0K/complete -> 0 null" source=console
+time="2026-12-26T18:43:59Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/store/carts/cart_01MASTBDKNJEKYE6G39DMPTKAN/complete\": request timeout"
+time="2026-12-26T18:43:59Z" level=warning msg="[fail] checkout_internal POST /store/carts/cart_01MASTBDKNJEKYE6G39DMPTKAN/complete -> 0 null" source=console
+time="2026-12-26T18:43:59Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/store/carts/cart_01MASTB84Q70PG3NKM13YFP6YJ/complete\": request timeout"
+time="2026-12-26T18:43:59Z" level=warning msg="[fail] checkout_internal POST /store/carts/cart_01MASTB84Q70PG3NKM13YFP6YJ/complete -> 0 null" source=console
+time="2026-12-26T18:43:59Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/store/carts/cart_01MASTBHM9H879GZJ9MR4EN2WN/complete\": request timeout"
+time="2026-12-26T18:43:59Z" level=warning msg="[fail] checkout_internal POST /store/carts/cart_01MASTBHM9H879GZJ9MR4EN2WN/complete -> 0 null" source=console
+time="2026-12-26T18:43:59Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/store/carts/cart_01MASTC07W0W6ZHMJXT1S7FKFJ/complete\": request timeout"
+time="2026-12-26T18:43:59Z" level=warning msg="[fail] checkout_internal POST /store/carts/cart_01MASTC07W0W6ZHMJXT1S7FKFJ/complete -> 0 null" source=console
+time="2026-12-26T18:43:59Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/store/carts/cart_01MASTBTYKT50EG4DTX0SDTVZ2/complete\": request timeout"
+time="2026-12-26T18:43:59Z" level=warning msg="[fail] checkout_internal POST /store/carts/cart_01MASTBTYKT50EG4DTX0SDTVZ2/complete -> 0 null" source=console
+time="2026-12-26T18:43:59Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/store/carts/cart_01MASTCCP97HGBTZ0Z538W72DE/complete\": request timeout"
+time="2026-12-26T18:43:59Z" level=warning msg="[fail] checkout_internal POST /store/carts/cart_01MASTCCP97HGBTZ0Z538W72DE/complete -> 0 null" source=console
+time="2026-12-26T18:43:59Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/store/carts/cart_01MASTBEZD7T2XXWSZGTT6KXZH/complete\": request timeout"
+time="2026-12-26T18:43:59Z" level=warning msg="[fail] checkout_internal POST /store/carts/cart_01MASTBEZD7T2XXWSZGTT6KXZH/complete -> 0 null" source=console
+time="2026-12-26T18:43:59Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/store/carts/cart_01MASTBJAVXG9C0RNY9ZKXYY1P/complete\": request timeout"
+time="2026-12-26T18:43:59Z" level=warning msg="[fail] checkout_internal POST /store/carts/cart_01MASTBJAVXG9C0RNY9ZKXYY1P/complete -> 0 null" source=console
+time="2026-12-26T18:43:59Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/store/carts/cart_01MASTAXE0VV0V4A77V173MT13/complete\": request timeout"
+time="2026-12-26T18:43:59Z" level=warning msg="[fail] checkout_internal POST /store/carts/cart_01MASTAXE0VV0V4A77V173MT13/complete -> 0 null" source=console
+time="2026-12-26T18:43:59Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/store/carts/cart_01MASTBE8ZY7VZE16G1FHJ5Z5B/complete\": request timeout"
+time="2026-12-26T18:43:59Z" level=warning msg="[fail] checkout_internal POST /store/carts/cart_01MASTBE8ZY7VZE16G1FHJ5Z5B/complete -> 0 null" source=console
+time="2026-12-26T18:43:59Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/store/carts/cart_01MASTBG9EV3NA4HVTVDKFRZDF/complete\": request timeout"
+time="2026-12-26T18:43:59Z" level=warning msg="[fail] checkout_internal POST /store/carts/cart_01MASTBG9EV3NA4HVTVDKFRZDF/complete -> 0 null" source=console
+time="2026-12-26T18:43:59Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/store/carts/cart_01MASTB2QHXVSNVZYREMM9F65D/complete\": request timeout"
+time="2026-12-26T18:43:59Z" level=warning msg="[fail] checkout_internal POST /store/carts/cart_01MASTB2QHXVSNVZYREMM9F65D/complete -> 0 null" source=console
+time="2026-12-26T18:43:59Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/store/carts/cart_01MASTCQXF69P11KQX0DS1S1HR/complete\": request timeout"
+time="2026-12-26T18:43:59Z" level=warning msg="[fail] checkout_internal POST /store/carts/cart_01MASTCQXF69P11KQX0DS1S1HR/complete -> 0 null" source=console
+time="2026-12-26T18:43:59Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/store/carts/cart_01MASTB12X2A2NEXDQT7679F55/complete\": request timeout"
+time="2026-12-26T18:43:59Z" level=warning msg="[fail] checkout_internal POST /store/carts/cart_01MASTB12X2A2NEXDQT7679F55/complete -> 0 null" source=console
+time="2026-12-26T18:43:59Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/store/carts/cart_01MASTD39G6PF4RNWQG9MSVG6B/complete\": request timeout"
+time="2026-12-26T18:43:59Z" level=warning msg="[fail] checkout_internal POST /store/carts/cart_01MASTD39G6PF4RNWQG9MSVG6B/complete -> 0 null" source=console
+time="2026-12-26T18:43:59Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/store/carts/cart_01MASTCKE1DST515DCR72NSP14/complete\": request timeout"
+time="2026-12-26T18:43:59Z" level=warning msg="[fail] checkout_internal POST /store/carts/cart_01MASTCKE1DST515DCR72NSP14/complete -> 0 null" source=console
+time="2026-12-26T18:43:59Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/store/carts/cart_01MASTB08KSC79QAWYBGFP7K94/complete\": request timeout"
+time="2026-12-26T18:43:59Z" level=warning msg="[fail] checkout_internal POST /store/carts/cart_01MASTB08KSC79QAWYBGFP7K94/complete -> 0 null" source=console
+time="2026-12-26T18:43:59Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/store/carts/cart_01MASTC6YGZQ78XN6PA2RT1WM3/complete\": request timeout"
+time="2026-12-26T18:43:59Z" level=warning msg="[fail] checkout_internal POST /store/carts/cart_01MASTC6YGZQ78XN6PA2RT1WM3/complete -> 0 null" source=console
+time="2026-12-26T18:44:00Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/store/carts/cart_01MASTCY34XCS7V6KEA5MMAPWP/complete\": request timeout"
+time="2026-12-26T18:44:00Z" level=warning msg="[fail] checkout_internal POST /store/carts/cart_01MASTCY34XCS7V6KEA5MMAPWP/complete -> 0 null" source=console
+time="2026-12-26T18:44:00Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/store/carts/cart_01MASTCJQGD7GQ9CX4N78ES1W0/complete\": request timeout"
+time="2026-12-26T18:44:00Z" level=warning msg="[fail] checkout_internal POST /store/carts/cart_01MASTCJQGD7GQ9CX4N78ES1W0/complete -> 0 null" source=console
+time="2026-12-26T18:44:00Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/store/carts/cart_01MASTCDFM4FDJSNH00YJKXDR9/complete\": request timeout"
+time="2026-12-26T18:44:00Z" level=warning msg="[fail] checkout_internal POST /store/carts/cart_01MASTCDFM4FDJSNH00YJKXDR9/complete -> 0 null" source=console
+time="2026-12-26T18:44:00Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/store/carts/cart_01MASTCPB7DN2DS3MX7C8S8JZF/complete\": request timeout"
+time="2026-12-26T18:44:00Z" level=warning msg="[fail] checkout_internal POST /store/carts/cart_01MASTCPB7DN2DS3MX7C8S8JZF/complete -> 0 null" source=console
+time="2026-12-26T18:44:00Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/store/carts/cart_01MASTCMX9P3BE1TMN05QBDQYT/complete\": request timeout"
+time="2026-12-26T18:44:00Z" level=warning msg="[fail] checkout_internal POST /store/carts/cart_01MASTCMX9P3BE1TMN05QBDQYT/complete -> 0 null" source=console
+time="2026-12-26T18:44:00Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/store/carts/cart_01MASTCV05K38YYHR2K9HWCMF6/complete\": request timeout"
+time="2026-12-26T18:44:00Z" level=warning msg="[fail] checkout_internal POST /store/carts/cart_01MASTCV05K38YYHR2K9HWCMF6/complete -> 0 null" source=console
+time="2026-12-26T18:44:00Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/store/carts/cart_01MASTD0B91ZBGJC51G119D9DH/complete\": request timeout"
+time="2026-12-26T18:44:00Z" level=warning msg="[fail] checkout_internal POST /store/carts/cart_01MASTD0B91ZBGJC51G119D9DH/complete -> 0 null" source=console
+time="2026-12-26T18:44:00Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/store/carts/cart_01MASTC3AP4V3525HTVCK7YEB5/complete\": request timeout"
+time="2026-12-26T18:44:00Z" level=warning msg="[fail] checkout_internal POST /store/carts/cart_01MASTC3AP4V3525HTVCK7YEB5/complete -> 0 null" source=console
+time="2026-12-26T18:44:00Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/store/carts/cart_01MASTCZK5SMEAZE8S0BRC9W7W/complete\": request timeout"
+time="2026-12-26T18:44:00Z" level=warning msg="[fail] checkout_internal POST /store/carts/cart_01MASTCZK5SMEAZE8S0BRC9W7W/complete -> 0 null" source=console
+time="2026-12-26T18:44:01Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/store/carts/cart_01MASTCAD6H9ADJW3KYEPRWB8K/complete\": request timeout"
+time="2026-12-26T18:44:01Z" level=warning msg="[fail] checkout_internal POST /store/carts/cart_01MASTCAD6H9ADJW3KYEPRWB8K/complete -> 0 null" source=console
+time="2026-12-26T18:44:01Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/store/carts/cart_01MASTBPNGD546PER2SAXZYRZ9/complete\": request timeout"
+time="2026-12-26T18:44:01Z" level=warning msg="[fail] checkout_internal POST /store/carts/cart_01MASTBPNGD546PER2SAXZYRZ9/complete -> 0 null" source=console
+time="2026-12-26T18:44:01Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/store/carts/cart_01MASTBWF7TR67DK1N183Q1FCR/complete\": request timeout"
+time="2026-12-26T18:44:01Z" level=warning msg="[fail] checkout_internal POST /store/carts/cart_01MASTBWF7TR67DK1N183Q1FCR/complete -> 0 null" source=console
+time="2026-12-26T18:44:01Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/store/carts/cart_01MASTC8AX6JFN46XBXM4ZEZQD/complete\": request timeout"
+time="2026-12-26T18:44:01Z" level=warning msg="[fail] checkout_internal POST /store/carts/cart_01MASTC8AX6JFN46XBXM4ZEZQD/complete -> 0 null" source=console
+time="2026-12-26T18:44:01Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/store/carts/cart_01MASTBZHWDWH1KQTCZZRCBHPC/complete\": request timeout"
+time="2026-12-26T18:44:01Z" level=warning msg="[fail] checkout_internal POST /store/carts/cart_01MASTBZHWDWH1KQTCZZRCBHPC/complete -> 0 null" source=console
+time="2026-12-26T18:44:01Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/store/carts/cart_01MASTB6MV822SZZA4JMCADFFT/complete\": request timeout"
+time="2026-12-26T18:44:01Z" level=warning msg="[fail] checkout_internal POST /store/carts/cart_01MASTB6MV822SZZA4JMCADFFT/complete -> 0 null" source=console
+time="2026-12-26T18:44:01Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/store/carts/cart_01MASTBX9FW5D1B705X0DCRCJD/complete\": request timeout"
+time="2026-12-26T18:44:01Z" level=warning msg="[fail] checkout_internal POST /store/carts/cart_01MASTBX9FW5D1B705X0DCRCJD/complete -> 0 null" source=console
+time="2026-12-26T18:44:01Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/store/carts/cart_01MASTBKQXAWKRFRXTGT8VJR9W/complete\": request timeout"
+time="2026-12-26T18:44:01Z" level=warning msg="[fail] checkout_internal POST /store/carts/cart_01MASTBKQXAWKRFRXTGT8VJR9W/complete -> 0 null" source=console
+time="2026-12-26T18:44:01Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/store/carts/cart_01MASTB8VP0HFVN0F8BH187WX0/complete\": request timeout"
+time="2026-12-26T18:44:01Z" level=warning msg="[fail] checkout_internal POST /store/carts/cart_01MASTB8VP0HFVN0F8BH187WX0/complete -> 0 null" source=console
+time="2026-12-26T18:44:02Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/store/carts/cart_01MASTB3J9JCWE46X13TPMTW2V/complete\": request timeout"
+time="2026-12-26T18:44:02Z" level=warning msg="[fail] checkout_internal POST /store/carts/cart_01MASTB3J9JCWE46X13TPMTW2V/complete -> 0 null" source=console
+time="2026-12-26T18:44:02Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/store/carts/cart_01MASTBFM7F89GAFVB60CV2BB9/complete\": request timeout"
+time="2026-12-26T18:44:02Z" level=warning msg="[fail] checkout_internal POST /store/carts/cart_01MASTBFM7F89GAFVB60CV2BB9/complete -> 0 null" source=console
+time="2026-12-26T18:44:02Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/store/carts/cart_01MASTBT7DB41SY0ZNM5R2CRVE/complete\": request timeout"
+time="2026-12-26T18:44:02Z" level=warning msg="[fail] checkout_internal POST /store/carts/cart_01MASTBT7DB41SY0ZNM5R2CRVE/complete -> 0 null" source=console
+time="2026-12-26T18:44:02Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/store/carts/cart_01MASTC41VKPVPZ6ZV2XZRC2QC/complete\": request timeout"
+time="2026-12-26T18:44:02Z" level=warning msg="[fail] checkout_internal POST /store/carts/cart_01MASTC41VKPVPZ6ZV2XZRC2QC/complete -> 0 null" source=console
+time="2026-12-26T18:44:02Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/store/carts/cart_01MASTBA6PS07570BZV8RTE1BT/complete\": request timeout"
+time="2026-12-26T18:44:02Z" level=warning msg="[fail] checkout_internal POST /store/carts/cart_01MASTBA6PS07570BZV8RTE1BT/complete -> 0 null" source=console
+time="2026-12-26T18:44:02Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/store/carts/cart_01MASTBAWXJZCHR89F4MQ4FJP8/complete\": request timeout"
+time="2026-12-26T18:44:02Z" level=warning msg="[fail] checkout_internal POST /store/carts/cart_01MASTBAWXJZCHR89F4MQ4FJP8/complete -> 0 null" source=console
+time="2026-12-26T18:44:02Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/store/carts/cart_01MASTB4B2CDG9Y61TF57V9BEK/complete\": request timeout"
+time="2026-12-26T18:44:02Z" level=warning msg="[fail] checkout_internal POST /store/carts/cart_01MASTB4B2CDG9Y61TF57V9BEK/complete -> 0 null" source=console
+time="2026-12-26T18:44:02Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/store/carts/cart_01MASTBN5T0RE3Z7QRR52FP3RQ/complete\": request timeout"
+time="2026-12-26T18:44:02Z" level=warning msg="[fail] checkout_internal POST /store/carts/cart_01MASTBN5T0RE3Z7QRR52FP3RQ/complete -> 0 null" source=console
+time="2026-12-26T18:44:02Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/store/carts/cart_01MASTC1RNQ1F1E9647J118AY1/complete\": request timeout"
+time="2026-12-26T18:44:02Z" level=warning msg="[fail] checkout_internal POST /store/carts/cart_01MASTC1RNQ1F1E9647J118AY1/complete -> 0 null" source=console
+time="2026-12-26T18:44:02Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/store/carts/cart_01MASTAZ93HYV19X5B9NNB987F/complete\": request timeout"
+time="2026-12-26T18:44:02Z" level=warning msg="[fail] checkout_internal POST /store/carts/cart_01MASTAZ93HYV19X5B9NNB987F/complete -> 0 null" source=console
+time="2026-12-26T18:46:13Z" level=warning msg="[fail] checkout_internal POST /store/payment-collections -> 500 {\"code\":\"unknown_error\",\"type\":\"unknown_error\",\"message\":\"An unknown error occurred.\"}" source=console
+time="2026-12-26T18:46:14Z" level=warning msg="[fail] checkout_internal POST /store/payment-collections -> 500 {\"code\":\"unknown_error\",\"type\":\"unknown_error\",\"message\":\"An unknown error occurred.\"}" source=console
+time="2026-12-26T18:46:14Z" level=warning msg="[fail] checkout_internal POST /store/payment-collections -> 500 {\"code\":\"unknown_error\",\"type\":\"unknown_error\",\"message\":\"An unknown error occurred.\"}" source=console
+time="2026-12-26T18:46:14Z" level=warning msg="[fail] checkout_internal POST /store/payment-collections -> 500 {\"code\":\"unknown_error\",\"type\":\"unknown_error\",\"message\":\"An unknown error occurred.\"}" source=console
+time="2026-12-26T18:46:14Z" level=warning msg="[fail] checkout_internal POST /store/payment-collections -> 500 {\"code\":\"unknown_error\",\"type\":\"unknown_error\",\"message\":\"An unknown error occurred.\"}" source=console
+time="2026-12-26T18:46:14Z" level=warning msg="[fail] checkout_internal POST /store/payment-collections -> 500 {\"code\":\"unknown_error\",\"type\":\"unknown_error\",\"message\":\"An unknown error occurred.\"}" source=console
+time="2026-12-26T18:46:14Z" level=warning msg="[fail] checkout_internal POST /store/payment-collections -> 500 {\"code\":\"unknown_error\",\"type\":\"unknown_error\",\"message\":\"An unknown error occurred.\"}" source=console
+time="2026-12-26T18:46:14Z" level=warning msg="[fail] checkout_internal POST /store/payment-collections -> 500 {\"code\":\"unknown_error\",\"type\":\"unknown_error\",\"message\":\"An unknown error occurred.\"}" source=console
+time="2026-12-26T18:46:14Z" level=warning msg="[fail] checkout_internal POST /store/payment-collections -> 500 {\"code\":\"unknown_error\",\"type\":\"unknown_error\",\"message\":\"An unknown error occurred.\"}" source=console
+time="2026-12-26T18:46:14Z" level=warning msg="[fail] checkout_internal POST /store/payment-collections -> 500 {\"code\":\"unknown_error\",\"type\":\"unknown_error\",\"message\":\"An unknown error occurred.\"}" source=console
+time="2026-12-26T18:46:14Z" level=warning msg="[fail] checkout_internal POST /store/payment-collections -> 500 {\"code\":\"unknown_error\",\"type\":\"unknown_error\",\"message\":\"An unknown error occurred.\"}" source=console
+time="2026-12-26T18:46:14Z" level=warning msg="[fail] checkout_internal POST /store/payment-collections -> 500 {\"code\":\"unknown_error\",\"type\":\"unknown_error\",\"message\":\"An unknown error occurred.\"}" source=console
+time="2026-12-26T18:46:14Z" level=warning msg="[fail] checkout_internal POST /store/payment-collections -> 500 {\"code\":\"unknown_error\",\"type\":\"unknown_error\",\"message\":\"An unknown error occurred.\"}" source=console
+time="2026-12-26T18:46:14Z" level=warning msg="[fail] checkout_internal POST /store/payment-collections -> 500 {\"code\":\"unknown_error\",\"type\":\"unknown_error\",\"message\":\"An unknown error occurred.\"}" source=console
+time="2026-12-26T18:46:14Z" level=warning msg="[fail] checkout_internal POST /store/payment-collections -> 500 {\"code\":\"unknown_error\",\"type\":\"unknown_error\",\"message\":\"An unknown error occurred.\"}" source=console
+time="2026-12-26T18:46:14Z" level=warning msg="[fail] checkout_internal POST /store/payment-collections -> 500 {\"code\":\"unknown_error\",\"type\":\"unknown_error\",\"message\":\"An unknown error occurred.\"}" source=console
+time="2026-12-26T18:46:15Z" level=warning msg="[fail] checkout_internal POST /store/payment-collections -> 500 {\"code\":\"unknown_error\",\"type\":\"unknown_error\",\"message\":\"An unknown error occurred.\"}" source=console
+time="2026-12-26T18:46:15Z" level=warning msg="[fail] checkout_internal POST /store/payment-collections -> 500 {\"code\":\"unknown_error\",\"type\":\"unknown_error\",\"message\":\"An unknown error occurred.\"}" source=console
+time="2026-12-26T18:46:15Z" level=warning msg="[fail] checkout_internal POST /store/payment-collections -> 500 {\"code\":\"unknown_error\",\"type\":\"unknown_error\",\"message\":\"An unknown error occurred.\"}" source=console
+time="2026-12-26T18:46:15Z" level=warning msg="[fail] checkout_internal POST /store/payment-collections -> 500 {\"code\":\"unknown_error\",\"type\":\"unknown_error\",\"message\":\"An unknown error occurred.\"}" source=console
+time="2026-12-26T18:46:15Z" level=warning msg="[fail] checkout_internal POST /store/payment-collections -> 500 {\"code\":\"unknown_error\",\"type\":\"unknown_error\",\"message\":\"An unknown error occurred.\"}" source=console
+time="2026-12-26T18:46:15Z" level=warning msg="[fail] checkout_internal POST /store/payment-collections -> 500 {\"code\":\"unknown_error\",\"type\":\"unknown_error\",\"message\":\"An unknown error occurred.\"}" source=console
+time="2026-12-26T18:46:15Z" level=warning msg="[fail] checkout_internal POST /store/payment-collections -> 500 {\"code\":\"unknown_error\",\"type\":\"unknown_error\",\"message\":\"An unknown error occurred.\"}" source=console
+time="2026-12-26T18:46:15Z" level=warning msg="[fail] checkout_internal POST /store/payment-collections -> 500 {\"code\":\"unknown_error\",\"type\":\"unknown_error\",\"message\":\"An unknown error occurred.\"}" source=console
+time="2026-12-26T18:46:15Z" level=warning msg="[fail] checkout_internal POST /store/payment-collections -> 500 {\"code\":\"unknown_error\",\"type\":\"unknown_error\",\"message\":\"An unknown error occurred.\"}" source=console
+time="2026-12-26T18:46:15Z" level=warning msg="[fail] checkout_internal POST /store/payment-collections -> 500 {\"code\":\"unknown_error\",\"type\":\"unknown_error\",\"message\":\"An unknown error occurred.\"}" source=console
+time="2026-12-26T18:46:15Z" level=warning msg="[fail] checkout_internal POST /store/payment-collections -> 500 {\"code\":\"unknown_error\",\"type\":\"unknown_error\",\"message\":\"An unknown error occurred.\"}" source=console
+time="2026-12-26T18:46:15Z" level=warning msg="[fail] checkout_internal POST /store/payment-collections -> 500 {\"code\":\"unknown_error\",\"type\":\"unknown_error\",\"message\":\"An unknown error occurred.\"}" source=console
+time="2026-12-26T18:46:15Z" level=warning msg="[fail] checkout_internal POST /store/payment-collections -> 500 {\"code\":\"unknown_error\",\"type\":\"unknown_error\",\"message\":\"An unknown error occurred.\"}" source=console
+time="2026-12-26T18:46:15Z" level=warning msg="[fail] checkout_internal POST /store/payment-collections -> 500 {\"code\":\"unknown_error\",\"type\":\"unknown_error\",\"message\":\"An unknown error occurred.\"}" source=console
+time="2026-12-26T18:46:15Z" level=warning msg="[fail] checkout_internal POST /store/payment-collections -> 500 {\"code\":\"unknown_error\",\"type\":\"unknown_error\",\"message\":\"An unknown error occurred.\"}" source=console
+time="2026-12-26T18:46:15Z" level=warning msg="[fail] checkout_internal POST /store/payment-collections -> 500 {\"code\":\"unknown_error\",\"type\":\"unknown_error\",\"message\":\"An unknown error occurred.\"}" source=console
+time="2026-12-26T18:46:15Z" level=warning msg="[fail] checkout_internal POST /store/payment-collections -> 500 {\"code\":\"unknown_error\",\"type\":\"unknown_error\",\"message\":\"An unknown error occurred.\"}" source=console
+time="2026-12-26T18:46:15Z" level=warning msg="[fail] checkout_internal POST /store/payment-collections -> 500 {\"code\":\"unknown_error\",\"type\":\"unknown_error\",\"message\":\"An unknown error occurred.\"}" source=console
+time="2026-12-26T18:46:15Z" level=warning msg="[fail] checkout_internal POST /store/payment-collections -> 500 {\"code\":\"unknown_error\",\"type\":\"unknown_error\",\"message\":\"An unknown error occurred.\"}" source=console
+time="2026-12-26T18:46:15Z" level=warning msg="[fail] checkout_internal POST /store/payment-collections -> 500 {\"code\":\"unknown_error\",\"type\":\"unknown_error\",\"message\":\"An unknown error occurred.\"}" source=console
+time="2026-12-26T18:46:15Z" level=warning msg="[fail] checkout_internal POST /store/payment-collections -> 500 {\"code\":\"unknown_error\",\"type\":\"unknown_error\",\"message\":\"An unknown error occurred.\"}" source=console
+time="2026-12-26T18:46:15Z" level=warning msg="[fail] checkout_internal POST /store/payment-collections -> 500 {\"code\":\"unknown_error\",\"type\":\"unknown_error\",\"message\":\"An unknown error occurred.\"}" source=console
+time="2026-12-26T18:46:15Z" level=warning msg="[fail] checkout_internal POST /store/payment-collections -> 500 {\"code\":\"unknown_error\",\"type\":\"unknown_error\",\"message\":\"An unknown error occurred.\"}" source=console
+time="2026-12-26T18:46:15Z" level=warning msg="[fail] checkout_internal POST /store/payment-collections -> 500 {\"code\":\"unknown_error\",\"type\":\"unknown_error\",\"message\":\"An unknown error occurred.\"}" source=console
+time="2026-12-26T18:46:15Z" level=warning msg="[fail] checkout_internal POST /store/payment-collections -> 500 {\"code\":\"unknown_error\",\"type\":\"unknown_error\",\"message\":\"An unknown error occurred.\"}" source=console
+time="2026-12-26T18:46:15Z" level=warning msg="[fail] checkout_internal POST /store/payment-collections -> 500 {\"code\":\"unknown_error\",\"type\":\"unknown_error\",\"message\":\"An unknown error occurred.\"}" source=console
+time="2026-12-26T18:46:15Z" level=warning msg="[fail] checkout_internal POST /store/payment-collections -> 500 {\"code\":\"unknown_error\",\"type\":\"unknown_error\",\"message\":\"An unknown error occurred.\"}" source=console
+time="2026-12-26T18:46:15Z" level=warning msg="[fail] checkout_internal POST /store/payment-collections -> 500 {\"code\":\"unknown_error\",\"type\":\"unknown_error\",\"message\":\"An unknown error occurred.\"}" source=console
+time="2026-12-26T18:46:15Z" level=warning msg="[fail] checkout_internal POST /store/payment-collections -> 500 {\"code\":\"unknown_error\",\"type\":\"unknown_error\",\"message\":\"An unknown error occurred.\"}" source=console
+time="2026-12-26T18:46:15Z" level=warning msg="[fail] checkout_internal POST /store/payment-collections -> 500 {\"code\":\"unknown_error\",\"type\":\"unknown_error\",\"message\":\"An unknown error occurred.\"}" source=console
+time="2026-12-26T18:46:15Z" level=warning msg="[fail] checkout_internal POST /store/payment-collections -> 500 {\"code\":\"unknown_error\",\"type\":\"unknown_error\",\"message\":\"An unknown error occurred.\"}" source=console
+time="2026-12-26T18:46:16Z" level=warning msg="[fail] checkout_internal POST /store/payment-collections -> 500 {\"code\":\"unknown_error\",\"type\":\"unknown_error\",\"message\":\"An unknown error occurred.\"}" source=console
+time="2026-12-26T18:46:16Z" level=warning msg="[fail] checkout_internal POST /store/payment-collections -> 500 {\"code\":\"unknown_error\",\"type\":\"unknown_error\",\"message\":\"An unknown error occurred.\"}" source=console
+time="2026-12-26T18:46:16Z" level=warning msg="[fail] checkout_internal POST /store/payment-collections -> 500 {\"code\":\"unknown_error\",\"type\":\"unknown_error\",\"message\":\"An unknown error occurred.\"}" source=console
+time="2026-12-26T18:46:16Z" level=warning msg="[fail] payment_gateway POST http://127.0.0.1:9099/v1/intents/pi_00000658/confirm -> 500 {\"error\":{\"code\":\"gateway_error\"}}" source=console
+time="2026-12-26T18:46:18Z" level=warning msg="[fail] payment_gateway POST http://127.0.0.1:9099/v1/intents/pi_00000687/confirm -> 500 {\"error\":{\"code\":\"gateway_error\"}}" source=console
+time="2026-12-26T18:46:25Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/store/carts/cart_01MASTE9Y6JAC8YM9QYT68204E/complete\": request timeout"
+time="2026-12-26T18:46:25Z" level=warning msg="[fail] checkout_internal POST /store/carts/cart_01MASTE9Y6JAC8YM9QYT68204E/complete -> 0 null" source=console
+time="2026-12-26T18:46:26Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/store/carts/cart_01MASTEVPAY81X4JN6Z2HA22W1/complete\": request timeout"
+time="2026-12-26T18:46:26Z" level=warning msg="[fail] checkout_internal POST /store/carts/cart_01MASTEVPAY81X4JN6Z2HA22W1/complete -> 0 null" source=console
+time="2026-12-26T18:46:26Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/store/carts/cart_01MASTERP4EA9ATXHG9SQ680DJ/complete\": request timeout"
+time="2026-12-26T18:46:26Z" level=warning msg="[fail] checkout_internal POST /store/carts/cart_01MASTERP4EA9ATXHG9SQ680DJ/complete -> 0 null" source=console
+time="2026-12-26T18:46:26Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/store/carts/cart_01MASTEGP2BR37AD2WTVWTPK5E/complete\": request timeout"
+time="2026-12-26T18:46:26Z" level=warning msg="[fail] checkout_internal POST /store/carts/cart_01MASTEGP2BR37AD2WTVWTPK5E/complete -> 0 null" source=console
+time="2026-12-26T18:46:26Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/store/carts/cart_01MASTE7X61VWAJ5HTZR61W8SV/complete\": request timeout"
+time="2026-12-26T18:46:26Z" level=warning msg="[fail] checkout_internal POST /store/carts/cart_01MASTE7X61VWAJ5HTZR61W8SV/complete -> 0 null" source=console
+time="2026-12-26T18:46:26Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/store/carts/cart_01MASTE8D8A98B77JAK9SK6MWE/complete\": request timeout"
+time="2026-12-26T18:46:26Z" level=warning msg="[fail] checkout_internal POST /store/carts/cart_01MASTE8D8A98B77JAK9SK6MWE/complete -> 0 null" source=console
+time="2026-12-26T18:46:26Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/store/carts/cart_01MASTE9E01HN1SCJPCENN8YCW/complete\": request timeout"
+time="2026-12-26T18:46:26Z" level=warning msg="[fail] checkout_internal POST /store/carts/cart_01MASTE9E01HN1SCJPCENN8YCW/complete -> 0 null" source=console
+time="2026-12-26T18:46:26Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/store/carts/cart_01MASTEDHTQQNMBVC4Y63C9KME/complete\": request timeout"
+time="2026-12-26T18:46:26Z" level=warning msg="[fail] checkout_internal POST /store/carts/cart_01MASTEDHTQQNMBVC4Y63C9KME/complete -> 0 null" source=console
+time="2026-12-26T18:46:26Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/store/carts/cart_01MASTEG61TQC8HH076R8KMQHX/complete\": request timeout"
+time="2026-12-26T18:46:26Z" level=warning msg="[fail] checkout_internal POST /store/carts/cart_01MASTEG61TQC8HH076R8KMQHX/complete -> 0 null" source=console
+time="2026-12-26T18:46:26Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/store/carts/cart_01MASTEKPZZ48MDRMX5TGRB9H0/complete\": request timeout"
+time="2026-12-26T18:46:26Z" level=warning msg="[fail] checkout_internal POST /store/carts/cart_01MASTEKPZZ48MDRMX5TGRB9H0/complete -> 0 null" source=console
+time="2026-12-26T18:46:26Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/store/carts/cart_01MASTEH7J4F4MCKY09KDK0APX/complete\": request timeout"
+time="2026-12-26T18:46:26Z" level=warning msg="[fail] checkout_internal POST /store/carts/cart_01MASTEH7J4F4MCKY09KDK0APX/complete -> 0 null" source=console
+time="2026-12-26T18:46:26Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/store/carts/cart_01MASTF0T0A9Z5MYG0Y04RQZYD/complete\": request timeout"
+time="2026-12-26T18:46:26Z" level=warning msg="[fail] checkout_internal POST /store/carts/cart_01MASTF0T0A9Z5MYG0Y04RQZYD/complete -> 0 null" source=console
+time="2026-12-26T18:46:26Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/store/carts/cart_01MASTE7CBVDEAACBB6Y1XC0VV/complete\": request timeout"
+time="2026-12-26T18:46:26Z" level=warning msg="[fail] checkout_internal POST /store/carts/cart_01MASTE7CBVDEAACBB6Y1XC0VV/complete -> 0 null" source=console
+time="2026-12-26T18:46:27Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/store/carts/cart_01MASTEMEA022MVPMB6HWHMD8W/complete\": request timeout"
+time="2026-12-26T18:46:27Z" level=warning msg="[fail] checkout_internal POST /store/carts/cart_01MASTEMEA022MVPMB6HWHMD8W/complete -> 0 null" source=console
+time="2026-12-26T18:46:27Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/store/carts/cart_01MASTEZ3RQCD51JKGQ2HGQE6B/complete\": request timeout"
+time="2026-12-26T18:46:27Z" level=warning msg="[fail] checkout_internal POST /store/carts/cart_01MASTEZ3RQCD51JKGQ2HGQE6B/complete -> 0 null" source=console
+time="2026-12-26T18:46:27Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/store/carts/cart_01MASTEEKZCT3G51E8V4SAKDXR/complete\": request timeout"
+time="2026-12-26T18:46:27Z" level=warning msg="[fail] checkout_internal POST /store/carts/cart_01MASTEEKZCT3G51E8V4SAKDXR/complete -> 0 null" source=console
+time="2026-12-26T18:46:27Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/store/carts/cart_01MASTEW8ADBG5SEK13GQ038Y2/complete\": request timeout"
+time="2026-12-26T18:46:27Z" level=warning msg="[fail] checkout_internal POST /store/carts/cart_01MASTEW8ADBG5SEK13GQ038Y2/complete -> 0 null" source=console
+time="2026-12-26T18:46:27Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/store/carts/cart_01MASTEPMYQ02CKX33X4G8TN48/complete\": request timeout"
+time="2026-12-26T18:46:27Z" level=warning msg="[fail] checkout_internal POST /store/carts/cart_01MASTEPMYQ02CKX33X4G8TN48/complete -> 0 null" source=console
+time="2026-12-26T18:46:27Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/store/carts/cart_01MASTF08PJ8PBC0THWS04MK4X/complete\": request timeout"
+time="2026-12-26T18:46:27Z" level=warning msg="[fail] checkout_internal POST /store/carts/cart_01MASTF08PJ8PBC0THWS04MK4X/complete -> 0 null" source=console
+time="2026-12-26T18:46:27Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/store/carts/cart_01MASTEYHDY8HZD1HASHS057T1/complete\": request timeout"
+time="2026-12-26T18:46:27Z" level=warning msg="[fail] checkout_internal POST /store/carts/cart_01MASTEYHDY8HZD1HASHS057T1/complete -> 0 null" source=console
+time="2026-12-26T18:48:51Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/store/carts/cart_01MASTFPH5SN7X202YE1YRBFT7/complete\": request timeout"
+time="2026-12-26T18:48:51Z" level=warning msg="[fail] checkout_internal POST /store/carts/cart_01MASTFPH5SN7X202YE1YRBFT7/complete -> 0 null" source=console
+time="2026-12-26T18:48:51Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/store/carts/cart_01MASTFFBV1VWVVR57AM5E6XV9/complete\": request timeout"
+time="2026-12-26T18:48:51Z" level=warning msg="[fail] checkout_internal POST /store/carts/cart_01MASTFFBV1VWVVR57AM5E6XV9/complete -> 0 null" source=console
+time="2026-12-26T18:48:51Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/store/carts/cart_01MASTFEKQKZ7BKW2VMY63NR7N/complete\": request timeout"
+time="2026-12-26T18:48:51Z" level=warning msg="[fail] checkout_internal POST /store/carts/cart_01MASTFEKQKZ7BKW2VMY63NR7N/complete -> 0 null" source=console
+time="2026-12-26T18:48:51Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/store/carts/cart_01MASTF8B8FFZZ7DV0GCFJ657S/complete\": request timeout"
+time="2026-12-26T18:48:51Z" level=warning msg="[fail] checkout_internal POST /store/carts/cart_01MASTF8B8FFZZ7DV0GCFJ657S/complete -> 0 null" source=console
+time="2026-12-26T18:48:51Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/store/carts/cart_01MASTFMVF7Z2M3ESWGEK5JGZ2/complete\": request timeout"
+time="2026-12-26T18:48:51Z" level=warning msg="[fail] checkout_internal POST /store/carts/cart_01MASTFMVF7Z2M3ESWGEK5JGZ2/complete -> 0 null" source=console
+time="2026-12-26T18:48:51Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/store/carts/cart_01MASTFV731AKB9J5HZ4B122W2/complete\": request timeout"
+time="2026-12-26T18:48:51Z" level=warning msg="[fail] checkout_internal POST /store/carts/cart_01MASTFV731AKB9J5HZ4B122W2/complete -> 0 null" source=console
+time="2026-12-26T18:48:51Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/store/carts/cart_01MASTFRGB7F4F733ART1EGQDQ/complete\": request timeout"
+time="2026-12-26T18:48:51Z" level=warning msg="[fail] checkout_internal POST /store/carts/cart_01MASTFRGB7F4F733ART1EGQDQ/complete -> 0 null" source=console
+time="2026-12-26T18:48:51Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/store/carts/cart_01MASTFB8WJFDRMAJ7TDM79F5B/complete\": request timeout"
+time="2026-12-26T18:48:51Z" level=warning msg="[fail] checkout_internal POST /store/carts/cart_01MASTFB8WJFDRMAJ7TDM79F5B/complete -> 0 null" source=console
+time="2026-12-26T18:48:51Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/store/carts/cart_01MASTFQ781HJD2F1ZR45V9MM8/complete\": request timeout"
+time="2026-12-26T18:48:51Z" level=warning msg="[fail] checkout_internal POST /store/carts/cart_01MASTFQ781HJD2F1ZR45V9MM8/complete -> 0 null" source=console
+time="2026-12-26T18:48:51Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/store/carts/cart_01MASTFHNABGG4F4GH78918Y9X/complete\": request timeout"
+time="2026-12-26T18:48:51Z" level=warning msg="[fail] checkout_internal POST /store/carts/cart_01MASTFHNABGG4F4GH78918Y9X/complete -> 0 null" source=console
+time="2026-12-26T18:48:51Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/store/carts/cart_01MASTF5C768YHVBQ8K9DGKGJD/complete\": request timeout"
+time="2026-12-26T18:48:51Z" level=warning msg="[fail] checkout_internal POST /store/carts/cart_01MASTF5C768YHVBQ8K9DGKGJD/complete -> 0 null" source=console
+time="2026-12-26T18:48:52Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/store/carts/cart_01MASTFQTAH660HHWW8ZWXMZBE/complete\": request timeout"
+time="2026-12-26T18:48:52Z" level=warning msg="[fail] checkout_internal POST /store/carts/cart_01MASTFQTAH660HHWW8ZWXMZBE/complete -> 0 null" source=console
+time="2026-12-26T18:48:52Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/store/carts/cart_01MASTG0C2BD4CAMB87WKJG5MH/complete\": request timeout"
+time="2026-12-26T18:48:52Z" level=warning msg="[fail] checkout_internal POST /store/carts/cart_01MASTG0C2BD4CAMB87WKJG5MH/complete -> 0 null" source=console
+time="2026-12-26T18:48:52Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/store/carts/cart_01MASTF6YQX1F3BATCF69DSS16/complete\": request timeout"
+time="2026-12-26T18:48:52Z" level=warning msg="[fail] checkout_internal POST /store/carts/cart_01MASTF6YQX1F3BATCF69DSS16/complete -> 0 null" source=console
+time="2026-12-26T18:48:52Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/store/carts/cart_01MASTG4XVCDFF2SDZH5D8XCSJ/complete\": request timeout"
+time="2026-12-26T18:48:52Z" level=warning msg="[fail] checkout_internal POST /store/carts/cart_01MASTG4XVCDFF2SDZH5D8XCSJ/complete -> 0 null" source=console
+time="2026-12-26T18:51:23Z" level=warning msg="[rejected] checkout_internal POST /store/carts/cart_01MASTDMW3Y6CAYWCYEAJZV7FS/complete -> 400 {\"type\":\"not_allowed\",\"message\":\"Not enough stock available for item iitem_01MAMCWTEYVYQYY1ZX4PGMN17R at location sloc_01MAMCWQGS7ANTRQEDWQR53N1X\"}" source=console
+time="2026-12-26T18:51:23Z" level=warning msg="[rejected] checkout_internal POST /store/carts/cart_01MASTE33DR07CM0EXC1BBREER/complete -> 400 {\"type\":\"not_allowed\",\"message\":\"Not enough stock available for item iitem_01MAMCWTEYVYQYY1ZX4PGMN17R at location sloc_01MAMCWQGS7ANTRQEDWQR53N1X\"}" source=console
+time="2026-12-26T18:51:23Z" level=warning msg="[rejected] checkout_internal POST /store/carts/cart_01MASTDK3EP1BBK0GJEBJQKDTT/complete -> 400 {\"type\":\"not_allowed\",\"message\":\"Not enough stock available for item iitem_01MAMCWTEYVYQYY1ZX4PGMN17R at location sloc_01MAMCWQGS7ANTRQEDWQR53N1X\"}" source=console
+time="2026-12-26T18:51:23Z" level=warning msg="[rejected] checkout_internal POST /store/carts/cart_01MASTDSTWAKNRYYM6S7PQ7NSY/complete -> 400 {\"type\":\"not_allowed\",\"message\":\"Not enough stock available for item iitem_01MAMCWTEYVYQYY1ZX4PGMN17R at location sloc_01MAMCWQGS7ANTRQEDWQR53N1X\"}" source=console
+time="2026-12-26T18:51:24Z" level=warning msg="[rejected] checkout_internal POST /store/carts/cart_01MASTDX8VEKBCSWEB81B41TXY/complete -> 400 {\"type\":\"not_allowed\",\"message\":\"Not enough stock available for item iitem_01MAMCWTEYVYQYY1ZX4PGMN17R at location sloc_01MAMCWQGS7ANTRQEDWQR53N1X\"}" source=console
+time="2026-12-26T18:51:24Z" level=warning msg="[rejected] checkout_internal POST /store/carts/cart_01MASTDPMFV4W50QMWA6MKFRHQ/complete -> 400 {\"type\":\"not_allowed\",\"message\":\"Not enough stock available for item iitem_01MAMCWTEYVYQYY1ZX4PGMN17R at location sloc_01MAMCWQGS7ANTRQEDWQR53N1X\"}" source=console
+time="2026-12-26T18:51:24Z" level=warning msg="[rejected] checkout_internal POST /store/carts/cart_01MASTDQS1C1RD53SNQ8K7KDZW/complete -> 400 {\"type\":\"not_allowed\",\"message\":\"Not enough stock available for item iitem_01MAMCWTEYVYQYY1ZX4PGMN17R at location sloc_01MAMCWQGS7ANTRQEDWQR53N1X\"}" source=console
+time="2026-12-26T18:51:24Z" level=warning msg="[rejected] checkout_internal POST /store/carts/cart_01MASTDP1RYQQSJPEK7YC5N40A/complete -> 400 {\"type\":\"not_allowed\",\"message\":\"Not enough stock available for item iitem_01MAMCWTEYVYQYY1ZX4PGMN17R at location sloc_01MAMCWQGS7ANTRQEDWQR53N1X\"}" source=console
+time="2026-12-26T18:51:24Z" level=warning msg="[rejected] checkout_internal POST /store/carts/cart_01MASTDTYTEA409X8VQ3D743A7/complete -> 400 {\"type\":\"not_allowed\",\"message\":\"Not enough stock available for item iitem_01MAMCWTEYVYQYY1ZX4PGMN17R at location sloc_01MAMCWQGS7ANTRQEDWQR53N1X\"}" source=console
+time="2026-12-26T18:51:24Z" level=warning msg="[rejected] checkout_internal POST /store/carts/cart_01MASTDW41A4A1BQ4WY1VHYRWX/complete -> 400 {\"type\":\"not_allowed\",\"message\":\"Not enough stock available for item iitem_01MAMCWTEYVYQYY1ZX4PGMN17R at location sloc_01MAMCWQGS7ANTRQEDWQR53N1X\"}" source=console
+time="2026-12-26T18:51:24Z" level=warning msg="[rejected] checkout_internal POST /store/carts/cart_01MASTDTDJ0FF80QP6T4R0P7R0/complete -> 400 {\"type\":\"not_allowed\",\"message\":\"Not enough stock available for item iitem_01MAMCWTEYVYQYY1ZX4PGMN17R at location sloc_01MAMCWQGS7ANTRQEDWQR53N1X\"}" source=console
+time="2026-12-26T18:51:25Z" level=warning msg="[rejected] checkout_internal POST /store/carts/cart_01MASTE20HVCGGBRS95MJ5NM9D/complete -> 400 {\"type\":\"not_allowed\",\"message\":\"Not enough stock available for item iitem_01MAMCWTEYVYQYY1ZX4PGMN17R at location sloc_01MAMCWQGS7ANTRQEDWQR53N1X\"}" source=console
+time="2026-12-26T18:51:25Z" level=warning msg="[rejected] checkout_internal POST /store/carts/cart_01MASTE2JB30FBZ734D67ZJ1XW/complete -> 400 {\"type\":\"not_allowed\",\"message\":\"Not enough stock available for item iitem_01MAMCWTEYVYQYY1ZX4PGMN17R at location sloc_01MAMCWQGS7ANTRQEDWQR53N1X\"}" source=console
+time="2026-12-26T18:51:25Z" level=warning msg="[rejected] checkout_internal POST /store/carts/cart_01MASTDF2GVKR854VMQSQCD34X/complete -> 400 {\"type\":\"not_allowed\",\"message\":\"Not enough stock available for item iitem_01MAMCWTEYVYQYY1ZX4PGMN17R at location sloc_01MAMCWQGS7ANTRQEDWQR53N1X\"}" source=console
+time="2026-12-26T18:51:25Z" level=warning msg="[rejected] checkout_internal POST /store/carts/cart_01MASTD8W2P66PDDRHEVTE15G5/complete -> 400 {\"type\":\"not_allowed\",\"message\":\"Not enough stock available for item iitem_01MAMCWTEYVYQYY1ZX4PGMN17R at location sloc_01MAMCWQGS7ANTRQEDWQR53N1X\"}" source=console
+time="2026-12-26T18:51:25Z" level=warning msg="[rejected] checkout_internal POST /store/carts/cart_01MASTDBCEXZR1SJJ47FXY827Z/complete -> 400 {\"type\":\"not_allowed\",\"message\":\"Not enough stock available for item iitem_01MAMCWTEYVYQYY1ZX4PGMN17R at location sloc_01MAMCWQGS7ANTRQEDWQR53N1X\"}" source=console
+time="2026-12-26T18:51:25Z" level=warning msg="[rejected] checkout_internal POST /store/carts/cart_01MASTDKQM2W3B27V0YQ0Q19E1/complete -> 400 {\"type\":\"not_allowed\",\"message\":\"Not enough stock available for item iitem_01MAMCWTEYVYQYY1ZX4PGMN17R at location sloc_01MAMCWQGS7ANTRQEDWQR53N1X\"}" source=console
+time="2026-12-26T18:51:25Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/store/carts/cart_01MASTDG827BMPM00K079RF4JD/complete\": request timeout"
+time="2026-12-26T18:51:25Z" level=warning msg="[fail] checkout_internal POST /store/carts/cart_01MASTDG827BMPM00K079RF4JD/complete -> 0 null" source=console
+time="2026-12-26T18:51:25Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/store/carts/cart_01MASTDMABQSYQDVJ6R8Y3RPR8/complete\": request timeout"
+time="2026-12-26T18:51:25Z" level=warning msg="[fail] checkout_internal POST /store/carts/cart_01MASTDMABQSYQDVJ6R8Y3RPR8/complete -> 0 null" source=console
+time="2026-12-26T18:51:25Z" level=warning msg="[rejected] checkout_internal POST /store/carts/cart_01MASTD7QPRE5TE2Z1NXBQZX7W/complete -> 400 {\"type\":\"not_allowed\",\"message\":\"Not enough stock available for item iitem_01MAMCWTEYVYQYY1ZX4PGMN17R at location sloc_01MAMCWQGS7ANTRQEDWQR53N1X\"}" source=console
+time="2026-12-26T18:51:25Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/store/carts/cart_01MASTDZ9WJCJERT9D24J8PK06/complete\": request timeout"
+time="2026-12-26T18:51:25Z" level=warning msg="[fail] checkout_internal POST /store/carts/cart_01MASTDZ9WJCJERT9D24J8PK06/complete -> 0 null" source=console
+time="2026-12-26T18:51:25Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/store/carts/cart_01MASTDXS684YRH2K5410RE7QV/complete\": request timeout"
+time="2026-12-26T18:51:25Z" level=warning msg="[fail] checkout_internal POST /store/carts/cart_01MASTDXS684YRH2K5410RE7QV/complete -> 0 null" source=console
+time="2026-12-26T18:51:25Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/store/carts/cart_01MASTDDA4S7QCCZ358VD09BM8/complete\": request timeout"
+time="2026-12-26T18:51:25Z" level=warning msg="[fail] checkout_internal POST /store/carts/cart_01MASTDDA4S7QCCZ358VD09BM8/complete -> 0 null" source=console
+time="2026-12-26T18:51:25Z" level=warning msg="[rejected] checkout_internal POST /store/carts/cart_01MASTD4RHPACSC014H6ZD6K7J/complete -> 400 {\"type\":\"not_allowed\",\"message\":\"Not enough stock available for item iitem_01MAMCWTEYVYQYY1ZX4PGMN17R at location sloc_01MAMCWQGS7ANTRQEDWQR53N1X\"}" source=console
+time="2026-12-26T18:51:25Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/store/carts/cart_01MASTDRHRC5P0HY0PKDENTFTR/complete\": request timeout"
+time="2026-12-26T18:51:25Z" level=warning msg="[fail] checkout_internal POST /store/carts/cart_01MASTDRHRC5P0HY0PKDENTFTR/complete -> 0 null" source=console
+time="2026-12-26T18:51:26Z" level=warning msg="[rejected] checkout_internal POST /store/carts/cart_01MASTD5YHT2T6E344SJFRHFYR/complete -> 400 {\"type\":\"not_allowed\",\"message\":\"Not enough stock available for item iitem_01MAMCWTEYVYQYY1ZX4PGMN17R at location sloc_01MAMCWQGS7ANTRQEDWQR53N1X\"}" source=console
+time="2026-12-26T18:51:26Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/store/carts/cart_01MASTDDWN27PC2F3GTHHMEEF5/complete\": request timeout"
+time="2026-12-26T18:51:26Z" level=warning msg="[fail] checkout_internal POST /store/carts/cart_01MASTDDWN27PC2F3GTHHMEEF5/complete -> 0 null" source=console
+time="2026-12-26T18:51:26Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/store/carts/cart_01MASTE4PH3NYMHXZJF0YY8HVP/complete\": request timeout"
+time="2026-12-26T18:51:26Z" level=warning msg="[fail] checkout_internal POST /store/carts/cart_01MASTE4PH3NYMHXZJF0YY8HVP/complete -> 0 null" source=console
+time="2026-12-26T18:51:26Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/store/carts/cart_01MASTE0XWQYY1WKGV7KC51SW9/complete\": request timeout"
+time="2026-12-26T18:51:26Z" level=warning msg="[fail] checkout_internal POST /store/carts/cart_01MASTE0XWQYY1WKGV7KC51SW9/complete -> 0 null" source=console
+time="2026-12-26T18:51:26Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/store/carts/cart_01MASTDHBD8D581VFVGTT24PFT/complete\": request timeout"
+time="2026-12-26T18:51:26Z" level=warning msg="[fail] checkout_internal POST /store/carts/cart_01MASTDHBD8D581VFVGTT24PFT/complete -> 0 null" source=console
+time="2026-12-26T18:51:26Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/store/carts/cart_01MASTDHYFCRQHJ7135091AA66/complete\": request timeout"
+time="2026-12-26T18:51:26Z" level=warning msg="[fail] checkout_internal POST /store/carts/cart_01MASTDHYFCRQHJ7135091AA66/complete -> 0 null" source=console
+time="2026-12-26T18:51:26Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/store/carts/cart_01MASTDS62S5NHF5PSCMZ360WA/complete\": request timeout"
+time="2026-12-26T18:51:26Z" level=warning msg="[fail] checkout_internal POST /store/carts/cart_01MASTDS62S5NHF5PSCMZ360WA/complete -> 0 null" source=console
+time="2026-12-26T18:51:26Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/store/carts/cart_01MASTDVHDM78KNRR2RACMN1DK/complete\": request timeout"
+time="2026-12-26T18:51:26Z" level=warning msg="[fail] checkout_internal POST /store/carts/cart_01MASTDVHDM78KNRR2RACMN1DK/complete -> 0 null" source=console
+time="2026-12-26T18:51:26Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/store/carts/cart_01MASTD9FJS9ER636KSZNENEHP/complete\": request timeout"
+time="2026-12-26T18:51:26Z" level=warning msg="[fail] checkout_internal POST /store/carts/cart_01MASTD9FJS9ER636KSZNENEHP/complete -> 0 null" source=console
+time="2026-12-26T18:51:26Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/store/carts/cart_01MASTE45BFWBSNZMATR10XZ06/complete\": request timeout"
+time="2026-12-26T18:51:26Z" level=warning msg="[fail] checkout_internal POST /store/carts/cart_01MASTE45BFWBSNZMATR10XZ06/complete -> 0 null" source=console
+time="2026-12-26T18:51:26Z" level=warning msg="[rejected] checkout_internal POST /store/carts/cart_01MASTE58NYSSXN1MJCXRBZM64/complete -> 400 {\"type\":\"not_allowed\",\"message\":\"Not enough stock available for item iitem_01MAMCWTEYVYQYY1ZX4PGMN17R at location sloc_01MAMCWQGS7ANTRQEDWQR53N1X\"}" source=console
+time="2026-12-26T18:51:26Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/store/carts/cart_01MASTDGTJKKPEB0Z9AMBDYKMW/complete\": request timeout"
+time="2026-12-26T18:51:26Z" level=warning msg="[fail] checkout_internal POST /store/carts/cart_01MASTDGTJKKPEB0Z9AMBDYKMW/complete -> 0 null" source=console
+time="2026-12-26T18:51:26Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/store/carts/cart_01MASTDQ6C55WV23KEKTVASBKK/complete\": request timeout"
+time="2026-12-26T18:51:26Z" level=warning msg="[fail] checkout_internal POST /store/carts/cart_01MASTDQ6C55WV23KEKTVASBKK/complete -> 0 null" source=console
+time="2026-12-26T18:51:26Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/store/carts/cart_01MASTE6A3G79A2NFMDEEH862X/complete\": request timeout"
+time="2026-12-26T18:51:26Z" level=warning msg="[fail] checkout_internal POST /store/carts/cart_01MASTE6A3G79A2NFMDEEH862X/complete -> 0 null" source=console
+time="2026-12-26T18:51:26Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/store/carts/cart_01MASTD5B4BXZQDCEY3T0K4BZ7/complete\": request timeout"
+time="2026-12-26T18:51:26Z" level=warning msg="[fail] checkout_internal POST /store/carts/cart_01MASTD5B4BXZQDCEY3T0K4BZ7/complete -> 0 null" source=console
+time="2026-12-26T18:51:26Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/store/carts/cart_01MASTDFMZ4E208XZ3MTFFCK0Z/complete\": request timeout"
+time="2026-12-26T18:51:26Z" level=warning msg="[fail] checkout_internal POST /store/carts/cart_01MASTDFMZ4E208XZ3MTFFCK0Z/complete -> 0 null" source=console
+time="2026-12-26T18:51:26Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/store/carts/cart_01MASTDCN8A1R34MQ858QF9A3Q/complete\": request timeout"
+time="2026-12-26T18:51:26Z" level=warning msg="[fail] checkout_internal POST /store/carts/cart_01MASTDCN8A1R34MQ858QF9A3Q/complete -> 0 null" source=console
+time="2026-12-26T18:51:27Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:9099/v1/intents/pi_00000743/confirm\": request timeout"
+time="2026-12-26T18:51:27Z" level=warning msg="[fail] payment_gateway POST http://127.0.0.1:9099/v1/intents/pi_00000743/confirm -> 0 null" source=console
+time="2026-12-26T18:51:27Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/store/carts/cart_01MASTE3M710H95B159JKNZRNG/complete\": request timeout"
+time="2026-12-26T18:51:27Z" level=warning msg="[fail] checkout_internal POST /store/carts/cart_01MASTE3M710H95B159JKNZRNG/complete -> 0 null" source=console
+time="2026-12-26T18:51:27Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/store/carts/cart_01MASTDA4D6MQG2SR87MECK166/complete\": request timeout"
+time="2026-12-26T18:51:27Z" level=warning msg="[fail] checkout_internal POST /store/carts/cart_01MASTDA4D6MQG2SR87MECK166/complete -> 0 null" source=console
+time="2026-12-26T18:51:27Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/store/carts/cart_01MASTE5S13EMBFG16M1R5643V/complete\": request timeout"
+time="2026-12-26T18:51:27Z" level=warning msg="[fail] checkout_internal POST /store/carts/cart_01MASTE5S13EMBFG16M1R5643V/complete -> 0 null" source=console
+time="2026-12-26T18:51:27Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/store/carts/cart_01MASTE1EQ2VW2EZ5Z33YV4YMH/complete\": request timeout"
+time="2026-12-26T18:51:27Z" level=warning msg="[fail] checkout_internal POST /store/carts/cart_01MASTE1EQ2VW2EZ5Z33YV4YMH/complete -> 0 null" source=console
+time="2026-12-26T18:51:27Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/store/carts/cart_01MASTE0CJVTSCMV3RJYSTCM5D/complete\": request timeout"
+time="2026-12-26T18:51:27Z" level=warning msg="[fail] checkout_internal POST /store/carts/cart_01MASTE0CJVTSCMV3RJYSTCM5D/complete -> 0 null" source=console
+time="2026-12-26T18:51:27Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8080/store/carts/cart_01MASTDZTV5R4SX4MVC6WWJ4JW/complete\": request timeout"
+time="2026-12-26T18:51:27Z" level=warning msg="[fail] checkout_internal POST /store/carts/cart_01MASTDZTV5R4SX4MVC6WWJ4JW/complete -> 0 null" source=console
+time="2026-12-26T18:51:27Z" level=warning msg="[rejected] checkout_internal POST /store/carts/cart_01MASTD6JTS2G51CYPQWJ5STFH/complete -> 400 {\"type\":\"not_allowed\",\"message\":\"Not enough stock available for item iitem_01MAMCWTEYVYQYY1ZX4PGMN17R at location sloc_01MAMCWQGS7ANTRQEDWQR53N1X\"}" source=console
+time="2026-12-26T18:51:28Z" level=warning msg="[rejected] checkout_internal POST /store/carts/cart_01MASTDJGWGJ42X86M0QTKVYPX/complete -> 400 {\"type\":\"not_allowed\",\"message\":\"Not enough stock available for item iitem_01MAMCWTEYVYQYY1ZX4PGMN17R at location sloc_01MAMCWQGS7ANTRQEDWQR53N1X\"}" source=console

@@ -185,7 +185,13 @@ How a race is run and judged (Dec 26):
   out of stock, coupon used up, the twin of a double submit), `shed`, `engine_error` (5xx or timeout, a finding about the
   engine) or `adapter_error` (an undeclared 4xx such as a wrong route or a lost session, or no answer at all). A thrown
   error is `script_error`, a cart that could not be built is `prep_failed`. A status alone is never taken as a refusal,
-  because a malformed request answers with the same status as an out-of-stock checkout.
+  because a malformed request answers with the same status as an out-of-stock checkout: an answer the adapter only lists
+  in `expect` (say `expect: [400]`) counts as `adapter_error` unless its `refusal` matcher declared it. Matchers read
+  the error's own code and message, not the whole body (WooCommerce echoes the cart, coupons and stock included, in
+  every 409), and a "not found" counts as a refusal only for the second tab of a double submit.
+- The double capture's shopper return carries the confirm answer the gateway gave, as the other scenarios do (before
+  Dec 26 it carried none, so Cartwright refused every return for missing payment details and only its webhook path
+  was exercised).
 - `report.py` marks a race run invalid when a scenario did not test what it claims: fewer results than VUs, any script
   error, the restock not applied, more than 5 % of attempts that never raced (prep failed or adapter error), or nobody
   winning though there was something to win and the engine reported no error. Engine errors and declared refusals are

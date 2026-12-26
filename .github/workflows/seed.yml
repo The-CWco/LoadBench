@@ -31,10 +31,20 @@ jobs:
         env:
           SEED_KEY: ${{ secrets.SEED_KEY }}
         run: bash ci/pack.sh ${{ matrix.engine }}
+      # pull.sh restores seed-ENGINE: only a seed whose contract test passed gets that name. A failed one is kept (hours
+      # of seeding) under a name pull.sh never selects
       - uses: actions/upload-artifact@v4
-        if: always()
+        if: success()
         with:
           name: seed-${{ matrix.engine }}
+          path: out/
+          retention-days: 30
+          compression-level: 0
+          if-no-files-found: warn
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: failed-seed-${{ matrix.engine }}
           path: out/
           retention-days: 30
           compression-level: 0

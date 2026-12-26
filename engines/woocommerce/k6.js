@@ -11,7 +11,8 @@ const STATES = { MH: 'MH', KA: 'KA', TN: 'TN', TG: 'TS', DL: 'DL', WB: 'WB', GJ:
 function bodyError(j) { return j && typeof j === 'object' && !Array.isArray(j) && j.code && j.message && j.data && j.data.status >= 400 ? j.code : null; }
 // WooCommerce's business refusals at checkout (Store API error codes and messages): an item out of stock or held in
 // another shopper's reservation, a coupon past its usage limit. Any other 4xx is not a lost race
-const REFUSED = (res, j, be) => /stock|coupon|usage limit|reserved|not enough/i.test(String(res.body));
+// the error's own code and message only: a 409 echoes the whole cart in data.cart, whose coupon and stock fields would match
+const REFUSED = (res, j, be) => !!j && /stock|coupon|usage limit|reserved|not enough/i.test(`${j.code || ''} ${j.message || ''}`);
 const tokenOf = (r) => r.res.headers['Cart-Token'] || r.res.headers['cart-token'] || null;
 // every Store API call carries the cart's token, and the signed-in shopper's REST nonce
 const hdr = (cart, s) => ({ ...(cart && cart.token ? { 'Cart-Token': cart.token } : {}), ...(s && s.nonce ? { 'X-WP-Nonce': s.nonce } : {}) });

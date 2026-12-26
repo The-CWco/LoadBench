@@ -8,15 +8,16 @@ const raceOut = new Counter('race_outcomes');   // tags: race, result
 const raceErr = new Counter('race_errors');      // tags: race, detail: what kept an attempt from racing (report.py judges these)
 
 // One attempt's result. won: it got an order. lost: the engine refused it with an answer the adapter declares (out of
-// stock, coupon used up). shed: refused under load (429, 503 + Retry-After). engine_error: a 5xx or a timeout, a finding
+// stock, coupon used up) through its refusal matcher; a status the adapter only expects (expect: [400]) is not a
+// declaration, so it counts as never raced. shed: refused under load (429, 503 + Retry-After). engine_error: a 5xx or a timeout, a finding
 // about the engine. adapter_error: an undeclared 4xx (a wrong route, a lost session) or no answer at all: the attempt
 // never raced, which says nothing about the engine and makes the run invalid past a small share (report.py).
 function verdict(race, won, trail) {
   if (won) return 'won';
   const bad = trail.filter((x) => x.outcome !== 'ok');
   const last = bad[bad.length - 1];
-  const v = !last ? 'adapter_error' : last.outcome === 'rejected' ? 'lost' : last.outcome === 'shed' ? 'shed' : last.outcome === 'fail_4xx' ? 'adapter_error' : 'engine_error';
-  if (v === 'adapter_error' || v === 'engine_error') raceErr.add(1, { race, detail: last ? `${last.cls} ${last.status || last.outcome}` : 'no order and no refusal' });
+  const v = !last ? 'adapter_error' : last.outcome === 'rejected' ? (last.refused ? 'lost' : 'adapter_error') : last.outcome === 'shed' ? 'shed' : last.outcome === 'fail_4xx' ? 'adapter_error' : 'engine_error';
+  if (v === 'adapter_error' || v === 'engine_error') raceErr.add(1, { race, detail: last ? `${last.cls} ${last.status || last.outcome}${last.outcome === 'rejected' ? ' undeclared' : ''}` : 'no order and no refusal' });
   if (!last && __ENV.DEBUG && trail.length) { const x = trail[trail.length - 1]; console.warn(`[race ${race}] no order and no refusal; last answer ${x.path} -> ${x.status} ${x.body}`); }
   return v;
 }
@@ -121,10 +122,14 @@ export function suite(A) {
     if (!x || !x.cart) return prepFailed('double_capture', x ? x.why : 'no cart for this VU');
     jarRestore(x.jar); setXff(x.ip);
     const u = `${GW}/v1/intents/${x.pay.intentId}/confirm`;
-    http.batch([['POST', u, '{}', { tags: { cls: 'payment_gateway', svc: 'gateway', bucket: 'race' } }], ['POST', u, '{}', { tags: { cls: 'payment_gateway', svc: 'gateway', bucket: 'race' } }]]);
+    const cf = http.batch([['POST', u, '{}', { tags: { cls: 'payment_gateway', svc: 'gateway', bucket: 'race' } }], ['POST', u, '{}', { tags: { cls: 'payment_gateway', svc: 'gateway', bucket: 'race' } }]]);
+    // the shopper's return carries the confirm answer the gateway gave (Cartwright's verify needs its client secret;
+    // without it every return was refused as "payment details are required" and only the webhook path was exercised)
+    let confirm = null;
+    for (const c of cf) { if (c.status === 200) { try { confirm = c.json(); break; } catch (e) { /* not JSON */ } } }
     call('POST', `${GW}/v1/admin/redeliver`, { intent_id: x.pay.intentId, copies: 5 }, { cls: 'webhook_trigger', svc: 'gateway' });
     trailStart();
-    const r = A.afterConfirm ? A.afterConfirm(ctx(), x.cart, x.pay, { status: 'succeeded' }) : x.pay;
+    const r = A.afterConfirm ? A.afterConfirm(ctx(), x.cart, x.pay, confirm || { status: 'succeeded' }) : x.pay;
     const v = verdict('double_capture', Boolean((r && r.orderRef) || x.pay.orderRef || !A.afterConfirm), trailTake());
     raceOut.add(1, { race: 'double_capture', result: v === 'won' ? 'done' : v });
   }

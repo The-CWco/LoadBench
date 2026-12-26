@@ -12,6 +12,13 @@ held admin credentials) were left out.
 
 ## Race runs: corrections (Dec 26)
 
+After the code review on Dec 26, all six engines' races were run again (`*-smoke/races-dec26-review`, all valid): an
+answer the adapter only expects (`expect: [400]`) no longer counts as a lost race unless its refusal matcher declares
+it, WooCommerce's matcher reads the error's code and message rather than the echoed cart, Saleor's "not found" counts
+only for a double submit's second tab, and the double capture's shopper return now carries the gateway's confirm
+answer (before, Cartwright refused every such return for missing payment details). Each engine's `engine.yaml` lists
+both runs.
+
 The race runs committed before Dec 26 recorded every attempt that did not get an order as "lost", so a scenario that
 never ran looked like a clean result. Judged by the Dec 26 rules (each attempt gets a verdict; a run is invalid when a
 scenario did not really run), they show:

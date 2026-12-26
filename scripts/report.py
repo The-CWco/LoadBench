@@ -298,7 +298,8 @@ def run(d):
     # would describe the overload, not the adapter. Same counting rule as the mix above, so calibration closes the loop.
     # When no step held, only the first (lightest) step is used, and the measurement is marked: on the steps past the knee
     # most journeys abort after a request or two, so a ratio over every step describes the overload (Saleor measured
-    # 1.06 requests per browse journey that way, against 4.5 on a held step) and must not calibrate anything.
+    # 1.06 requests per browse journey that way, against 4.5 on a held step), so that all-steps ratio is never used.
+    # The first step is the least overloaded measurement such a probe has; calibrate.py uses it only when no probe held.
     held = [(s["start"], s["end"]) for s in out["stages"] if s["passes_slo"]]
     out["req_per_iter_basis"] = "held" if held else "overload"
     held = held or [(s["start"], s["end"]) for s in out["stages"][:1]] or [(-1e18, 1e18)]
