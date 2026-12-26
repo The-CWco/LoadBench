@@ -7,6 +7,10 @@ const auth = (t) => (t ? { Authorization: `Bearer ${t}` } : {});
 const newTok = (r) => (r.res.headers['Vendure-Auth-Token'] || r.res.headers['vendure-auth-token'] || null);
 function shop(cls, query, variables, t, opts = {}) { return call('POST', '/shop-api', { query, variables }, { cls, headers: auth(t), ...opts }); }
 function admin(query, variables, a) { return call('POST', '/admin-api', { query, variables }, { cls: 'admin_bulk', headers: auth(a && a.token) }); }
+// Vendure's business refusals: insufficient stock, a coupon past its limit, and the second of two identical submits
+// finding the order already moved on (a state transition from ArrangingPayment or a payment state). Any other error,
+// a transition that fails for another reason included, is not a lost race
+const REFUSED = (res, j, be) => /INSUFFICIENT_STOCK|COUPON_CODE_(LIMIT|EXPIRED|INVALID)|stock|from \\?"?(ArrangingPayment|PaymentAuthorized|PaymentSettled)/i.test(String(res.body));
 // a GraphQL error, or an ErrorResult union member (errorCode) on a 200, is an application error
 function bodyError(j) {
   if (!j) return null;
@@ -77,12 +81,12 @@ const A = {
   applyCoupon: (c, cart, code, s) => (shop('checkout_internal', 'mutation P($c: String!) { applyCouponCode(couponCode: $c) { ... on Order { id } ... on ErrorResult { errorCode } } }', { c: code }, tok(cart, s), { expect: ['body'] }).ok ? { cart } : null),
   // move the order to ArrangingPayment and have the plugin create the gateway intent (one document, run in order)
   checkout: (c, cart, s) => {
-    const r = shop('checkout_internal', 'mutation T { t: transitionOrderToState(state: "ArrangingPayment") { ... on Order { id state } ... on ErrorResult { errorCode message } } i: createBenchPaymentIntent { intentId } }', {}, tok(cart, s), { expect: ['body'] });
+    const r = shop('checkout_internal', 'mutation T { t: transitionOrderToState(state: "ArrangingPayment") { ... on Order { id state } ... on ErrorResult { errorCode message } } i: createBenchPaymentIntent { intentId } }', {}, tok(cart, s), { expect: ['body'], refusal: REFUSED });
     const i = d(r, 'i'); return r.ok && i && i.intentId ? { intentId: i.intentId } : null;
   },
   // after the shopper's confirm: add the payment; the handler reads the intent at the gateway before settling
   afterConfirm: (c, cart, pay, confirm, s) => {
-    const r = shop('checkout_internal', 'mutation F($i: String!) { addPaymentToOrder(input: { method: "bench-gateway", metadata: { intentId: $i } }) { ... on Order { id code state } ... on ErrorResult { errorCode message } } }', { i: pay.intentId }, tok(cart, s), { expect: ['body'] });
+    const r = shop('checkout_internal', 'mutation F($i: String!) { addPaymentToOrder(input: { method: "bench-gateway", metadata: { intentId: $i } }) { ... on Order { id code state } ... on ErrorResult { errorCode message } } }', { i: pay.intentId }, tok(cart, s), { expect: ['body'], refusal: REFUSED });
     const o = d(r, 'addPaymentToOrder'); return o && o.code && o.state === 'PaymentSettled' ? { orderRef: o.code } : null;
   },
   adminLogin: () => {

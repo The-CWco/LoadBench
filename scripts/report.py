@@ -167,15 +167,49 @@ def recovery(gw, orders):
         if paid.get(i["id"]) and first_ok.get(i["id"]) and paid[i["id"]] - first_ok[i["id"]] <= 75: by[i["fault"]][1] += 1
     return {"faulted": len(faulty), "recovered": rec, "rate_pct": round(100 * rec / len(faulty), 2), "by_fault": dict(by)}
 
+
+RACE_ATTEMPTS = {"last_units": lambda c: c["vus"], "single_use_coupon": lambda c: c["vus"], "double_submit": lambda c: 2 * c["vus"],
+                 "double_capture": lambda c: c["vus"], "restock_vs_buy": lambda c: c["vus"] + 1}
+RACE_NOT_RACED_MAX = 0.05     # attempts that never raced (prep failed, adapter or session error), as a share of a scenario
+
+
+def judge_races(races, rcfg):
+    """Reasons a race run did not test what it claims. A scenario must record one result per VU; none may hit a script
+    error; the restock must be applied; at most 5 % of attempts may fail to race (prep failed, an undeclared 4xx such as
+    a wrong route or a lost session, or no answer); and at least one attempt must get a decisive answer. A declared refusal
+    (out of stock, coupon used up) is a normal loss, a 5xx or a timeout is a finding about the engine, and neither makes
+    the run invalid."""
+    out = []
+    by = defaultdict(dict)
+    for (race, res), v in races.items(): by[race][res] = by[race].get(res, 0) + int(v)
+    for race, want in RACE_ATTEMPTS.items():
+        if race not in rcfg: continue
+        n_want = want(rcfg[race]); r = by.get(race, {}); n = sum(r.values())
+        if n != n_want: out.append(f"race {race}: {n} of {n_want} attempts recorded a result")
+        if r.get("script_error"): out.append(f"race {race}: {r['script_error']} script errors")
+        if race == "restock_vs_buy" and r.get("restocked", 0) != 1: out.append(f"race {race}: the restock was not applied")
+        racers = n - (1 if race == "restock_vs_buy" else 0)
+        not_raced = r.get("prep_failed", 0) + r.get("adapter_error", 0) + r.get("script_error", 0)
+        if racers and not_raced > RACE_NOT_RACED_MAX * racers:
+            out.append(f"race {race}: {not_raced} of {racers} attempts never raced (prep failed or adapter/session error)")
+        decisive = sum(r.get(k, 0) for k in ("won", "lost", "shed", "done"))
+        if racers and not decisive and not r.get("engine_error", 0): out.append(f"race {race}: no attempt got a decisive answer")
+        # every scenario has something to win (units in stock, an unused coupon, a cart to buy once): when nobody won and
+        # the engine reported no error, the refusals were not the race (a wrong id refused as "not found", say)
+        elif racers and not (r.get("won", 0) + r.get("done", 0)) and not r.get("engine_error", 0):
+            out.append(f"race {race}: nobody won, though the scenario always has a winner")
+    return out
+
 def run(d):
     man = jload(os.path.join(d, "manifest.json")); cfg = man["bench"]
     k6p = os.path.join(d, "k6.json.gz")
-    pts = defaultdict(list); drops = []; t0 = None; races = defaultdict(int); iters = defaultdict(float); empties = []; iter_pts = []; admin_iter = []; jreq = []; jops = defaultdict(float)
+    pts = defaultdict(list); drops = []; t0 = None; races = defaultdict(int); race_err = defaultdict(int); iters = defaultdict(float); empties = []; iter_pts = []; admin_iter = []; jreq = []; jops = defaultdict(float)
     for m, t, v, tags in read_k6(k6p):
         t0 = t if t0 is None or t < t0 else t0
         if m == "lat": pts[tags.get("svc", "internal")].append((t, v, tags.get("outcome"), tags.get("bucket"), tags.get("cls")))
         elif m == "dropped_iterations": drops.append((t, v, tags.get("scenario")))
         elif m == "race_outcomes": races[(tags.get("race"), tags.get("result"))] += v
+        elif m == "race_errors": race_err[(tags.get("race"), tags.get("detail"))] += v
         elif m == "iterations": iters[tags.get("scenario")] += v; iter_pts.append((t, v, tags.get("scenario")))
         elif m == "webhook_replay_empty": empties.append(t)
         elif m == "iteration_duration" and tags.get("scenario") == "admin": admin_iter.append((t, v))
@@ -184,7 +218,7 @@ def run(d):
     out = {"run": os.path.basename(d), "ladder": man.get("ladder"), "buckets": man.get("buckets") or "all", "engine": man["engine"], "tier": man["tier"], "mode": man["mode"], "trial": man["trial"],
            "suite": man.get("suite", "funnel"), "valid": True, "invalid_reasons": []}
     gates = jload(os.path.join(d, "gates.json"), {})
-    if gates.get("invalid"): out["valid"] = False; out["invalid_reasons"] = gates["invalid"]
+    if gates.get("invalid"): out["valid"] = False; out["invalid_reasons"] = list(gates["invalid"])
     out["k6_exit"] = int(open(os.path.join(d, "k6_exit")).read().strip()) if os.path.exists(os.path.join(d, "k6_exit")) else None
     if out["k6_exit"] not in (0, 99, None):                    # 99 = thresholds crossed, which is a result, not a harness failure
         out["valid"] = False; out["invalid_reasons"].append(f"k6 exit {out['k6_exit']}")
@@ -196,7 +230,9 @@ def run(d):
         jsave(out, os.path.join(d, "metrics.json")); return out
     if out["suite"] == "races":
         out["races"] = {f"{k[0]}:{k[1]}": int(v) for k, v in sorted(races.items())}
+        out["race_errors"] = {f"{k[0]}: {k[1]}": int(v) for k, v in sorted(race_err.items(), key=lambda kv: -kv[1])}
         out["invariants"] = jload(os.path.join(d, "invariants.json"))
+        for r in judge_races(races, cfg.get("races", {})): out["valid"] = False; out["invalid_reasons"].append(r)
         jsave(out, os.path.join(d, "metrics.json")); return out
     stages = stages_of(man, t0)
     slo = cfg["slo"]; out["stages"] = []

@@ -71,7 +71,8 @@ db_reset_statements || true
 
 t_start=$(date +%s)
 n_steps=$(echo "${LADDER:-x}" | tr ',' '\n' | wc -l)
-if [ "$SUITE" = contract ]; then K6_S=300; elif [ "$SUITE" = races ]; then K6_S=$(( 5 * ${RACE_GAP_S:-150} + 120 )); else K6_S=$(( WARMUP_S + n_steps * PLATEAU_S + 30 )); fi
+# races: setup() builds every racing cart first, within RACE_SETUP_S
+if [ "$SUITE" = contract ]; then K6_S=300; elif [ "$SUITE" = races ]; then K6_S=$(( ${RACE_SETUP_S:-1500} + 5 * ${RACE_GAP_S:-150} + 120 )); else K6_S=$(( WARMUP_S + n_steps * PLATEAU_S + 30 )); fi
 DUR=$(( IDLE_S + K6_S + COOLDOWN_S + 30 ))
 python3 "$ROOT/scripts/collect.py" "$D" "$DUR" "$(roles)" & PIDS+=($!)
 db_sample "$D/dbact.csv" "$DUR" & PIDS+=($!)

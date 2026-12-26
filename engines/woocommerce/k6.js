@@ -9,6 +9,9 @@ const S = '/wp-json/wc/store/v1';
 const STATES = { MH: 'MH', KA: 'KA', TN: 'TN', TG: 'TS', DL: 'DL', WB: 'WB', GJ: 'GJ' };   // WooCommerce's codes for India's states
 // a Store API error answers {code, message, data: {status}} with its HTTP status
 function bodyError(j) { return j && typeof j === 'object' && !Array.isArray(j) && j.code && j.message && j.data && j.data.status >= 400 ? j.code : null; }
+// WooCommerce's business refusals at checkout (Store API error codes and messages): an item out of stock or held in
+// another shopper's reservation, a coupon past its usage limit. Any other 4xx is not a lost race
+const REFUSED = (res, j, be) => /stock|coupon|usage limit|reserved|not enough/i.test(String(res.body));
 const tokenOf = (r) => r.res.headers['Cart-Token'] || r.res.headers['cart-token'] || null;
 // every Store API call carries the cart's token, and the signed-in shopper's REST nonce
 const hdr = (cart, s) => ({ ...(cart && cart.token ? { 'Cart-Token': cart.token } : {}), ...(s && s.nonce ? { 'X-WP-Nonce': s.nonce } : {}) });
@@ -81,7 +84,7 @@ const A = {
   // the Store API checkout makes the order and calls the gateway's process_payment, which creates the intent
   checkout: (c, cart, s) => {
     const r = store('checkout_internal', 'POST', '/checkout', { billing_address: addr(cart.cu, cart.email), shipping_address: addr(cart.cu),
-      payment_method: 'bench_gateway', payment_data: [] }, cart, s, { expect: ['body'] });
+      payment_method: 'bench_gateway', payment_data: [] }, cart, s, { expect: ['body'], refusal: REFUSED });
     const o = r.json; if (!r.ok || !o || !o.order_id || !o.payment_result) return null;
     const d = (o.payment_result.payment_details || []).find((x) => x.key === 'intent_id');
     return d ? { intentId: d.value, orderId: o.order_id, orderKey: o.order_key } : null;

@@ -7,6 +7,10 @@ function gql(cls, query, variables, opts = {}) {
   return call('POST', '/graphql/', { query, variables }, { cls, ...opts });
 }
 // a GraphQL error or a mutation's errors[] on a 200 is an application error
+// Saleor's business refusals: insufficient stock, a voucher no longer applicable, and the second of two identical
+// submits finding the checkout already turned into an order (NOT_FOUND on a checkout id the shopper held). Any other
+// error, an unpaid checkout included, is not a lost race
+const REFUSED = (res, j, be) => /INSUFFICIENT_STOCK|VOUCHER_NOT_APPLICABLE|PROMO_CODE|INVALID_VOUCHER|"NOT_FOUND"/.test(String(res.body));
 function bodyError(j) {
   if (!j) return null;
   if (j.errors && j.errors.length) return j.errors[0].message || 'graphql error';
@@ -69,14 +73,14 @@ const A = {
   // the payment app creates the gateway intent server-side and returns its id in `data`
   checkout: (c, cart, s) => {
     const r = gql('checkout_internal', 'mutation T($id: ID!, $g: PaymentGatewayToInitialize!) { transactionInitialize(id: $id, paymentGateway: $g) { transaction { id } transactionEvent { type } data errors { field code message } } }',
-      { id: cart.id, g: { id: 'bench.payments', data: {} } }, { headers: auth(s), expect: ['body'] });
+      { id: cart.id, g: { id: 'bench.payments', data: {} } }, { headers: auth(s), expect: ['body'], refusal: REFUSED });
     const t = d(r, 'transactionInitialize');
     return r.ok && t.transaction && t.data && t.data.intentId ? { intentId: t.data.intentId, tx: t.transaction.id } : null;
   },
   // after the shopper's confirm: Saleor asks the app for the intent's state, then completes the checkout (one request, run in order)
   afterConfirm: (c, cart, pay, confirm, s) => {
     const r = gql('checkout_internal', 'mutation F($tx: ID!, $id: ID!) { transactionProcess(id: $tx) { transactionEvent { type } errors { code } } checkoutComplete(id: $id) { order { id number total { gross { amount } } } errors { field code } } }',
-      { tx: pay.tx, id: cart.id }, { headers: auth(s), expect: ['body'] });
+      { tx: pay.tx, id: cart.id }, { headers: auth(s), expect: ['body'], refusal: REFUSED });
     const o = d(r, 'checkoutComplete'); return o && o.order ? { orderRef: o.order.id } : null;
   },
   adminLogin: () => {

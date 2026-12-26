@@ -108,3 +108,21 @@ def test_webhook_shed_needs_retry_after_on_503():
     d = [{"event_id": "a", "attempt": 0, "status": 503, "retry_after": "1"}, {"event_id": "a", "attempt": 1, "status": 200},
          {"event_id": "b", "attempt": 0, "status": 503, "retry_after": "1"}]
     assert undelivered(d, d) == 1
+
+
+def test_races_that_never_ran_are_invalid():
+    from report import judge_races
+    cfg = {"last_units": {"vus": 4}, "double_submit": {"vus": 2}, "restock_vs_buy": {"vus": 3}}
+    ok = {("last_units", "won"): 1, ("last_units", "lost"): 3, ("double_submit", "won"): 2, ("double_submit", "lost"): 2,
+          ("restock_vs_buy", "restocked"): 1, ("restock_vs_buy", "won"): 1, ("restock_vs_buy", "lost"): 2}
+    assert judge_races(ok, cfg) == []                                  # out-of-stock losses are normal
+    bad = dict(ok); del bad[("restock_vs_buy", "restocked")]; bad[("restock_vs_buy", "script_error")] = 1
+    r = judge_races(bad, cfg); assert any("script error" in x for x in r) and any("restock was not applied" in x for x in r)
+    sess = {**ok, ("double_submit", "won"): 0, ("double_submit", "lost"): 0, ("double_submit", "adapter_error"): 4}
+    r = judge_races(sess, cfg); assert any("never raced" in x for x in r) and any("decisive" in x for x in r)
+    short = {k: v for k, v in ok.items() if k[0] != "last_units"}; short[("last_units", "lost")] = 2
+    assert any("2 of 4" in x for x in judge_races(short, cfg))
+    slow = {**ok, ("last_units", "lost"): 0, ("last_units", "engine_error"): 3}   # timeouts are a finding, not invalid
+    assert judge_races(slow, cfg) == []
+    nowin = {**ok, ("last_units", "won"): 0, ("last_units", "lost"): 4}
+    assert any("nobody won" in x for x in judge_races(nowin, cfg))

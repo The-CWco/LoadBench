@@ -19,4 +19,8 @@ select json_build_object(
  'info_captured_payments',(select count(*) from payment where captured_at is not null and deleted_at is null),
  'info_carts_paid_not_ordered',(select count(*) from payment p join cart_payment_collection cp on cp.payment_collection_id=p.payment_collection_id
       join cart c on c.id=cp.cart_id where p.captured_at is not null and c.completed_at is null),
+ -- of those, the payments not refunded in full: money kept for a cart that never became an order
+ 'info_carts_paid_not_ordered_unrefunded',(select count(*) from payment p join cart_payment_collection cp on cp.payment_collection_id=p.payment_collection_id
+      join cart c on c.id=cp.cart_id where p.captured_at is not null and c.completed_at is null and p.deleted_at is null
+      and coalesce((select sum(r.amount) from refund r where r.payment_id=p.id and r.deleted_at is null), 0) < p.amount),
  'info_sub_paisa_amounts',(select count(*) from payment where deleted_at is null and amount*100 <> round(amount*100)));

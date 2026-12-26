@@ -12,6 +12,9 @@ function bodyError(j) {
   if (j && j.type === 'cart' && j.error) return j.error.message || 'cart completion failed';
   return null;
 }
+// Medusa's business refusals at completion: an item short of inventory, a promotion past its budget or usage, and 409
+// when another request is already completing the same cart (the duplicate submit). Any other error is not a lost race
+const REFUSED = (res, j, be) => res.status === 409 || /stock|inventory|promotion|budget|usage limit|exceed/i.test(be || String(res.body));
 const addr = (cu) => ({ first_name: cu.first_name, last_name: cu.last_name, address_1: cu.address.line1, city: cu.address.city, country_code: 'in',
   postal_code: cu.address.postal_code, province: STATES[cu.address.state], phone: cu.phone });
 const cartOf = (r) => r.ok && r.json && r.json.cart;
@@ -61,15 +64,15 @@ const A = {
   applyCoupon: (c, cart, code, s) => (post('checkout_internal', `/store/carts/${cart.id}/promotions`, { promo_codes: [code] }, s, { expect: [400] }).ok ? { cart } : null),
   // payment collection, then a session: the provider creates the gateway intent server-side and returns its id
   checkout: (c, cart, s) => {
-    const pc = post('checkout_internal', '/store/payment-collections', { cart_id: cart.id }, s);
+    const pc = post('checkout_internal', '/store/payment-collections', { cart_id: cart.id }, s, { refusal: REFUSED });
     const id = pc.ok && pc.json && pc.json.payment_collection && pc.json.payment_collection.id; if (!id) return null;
-    const r = post('checkout_internal', `/store/payment-collections/${id}/payment-sessions`, { provider_id: 'pp_bench-gateway_gateway' }, s);
+    const r = post('checkout_internal', `/store/payment-collections/${id}/payment-sessions`, { provider_id: 'pp_bench-gateway_gateway' }, s, { refusal: REFUSED });
     const ps = r.ok && r.json && r.json.payment_collection && (r.json.payment_collection.payment_sessions || [])[0];
     return ps && ps.data && ps.data.intent_id ? { intentId: ps.data.intent_id, session: ps.id } : null;
   },
   // after the shopper's confirm: complete the cart; Medusa asks the provider for the intent's state while authorizing
   afterConfirm: (c, cart, pay, confirm, s) => {
-    const r = post('checkout_internal', `/store/carts/${cart.id}/complete`, {}, s, { expect: ['body'] });
+    const r = post('checkout_internal', `/store/carts/${cart.id}/complete`, {}, s, { expect: ['body'], refusal: REFUSED });
     return r.json && r.json.type === 'order' && r.json.order ? { orderRef: r.json.order.id } : null;
   },
   adminLogin: () => {
