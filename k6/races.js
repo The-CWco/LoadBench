@@ -17,6 +17,7 @@ function verdict(race, won, trail) {
   const last = bad[bad.length - 1];
   const v = !last ? 'adapter_error' : last.outcome === 'rejected' ? 'lost' : last.outcome === 'shed' ? 'shed' : last.outcome === 'fail_4xx' ? 'adapter_error' : 'engine_error';
   if (v === 'adapter_error' || v === 'engine_error') raceErr.add(1, { race, detail: last ? `${last.cls} ${last.status || last.outcome}` : 'no order and no refusal' });
+  if (!last && __ENV.DEBUG && trail.length) { const x = trail[trail.length - 1]; console.warn(`[race ${race}] no order and no refusal; last answer ${x.path} -> ${x.status} ${x.body}`); }
   return v;
 }
 // every scenario body runs here: a thrown error is recorded (and logged), not lost as a silent k6 iteration error

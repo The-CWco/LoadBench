@@ -296,7 +296,12 @@ def run(d):
         else: break
     # requests per iteration, measured on the steps the engine held: past the knee journeys abort early and the ratio
     # would describe the overload, not the adapter. Same counting rule as the mix above, so calibration closes the loop.
-    held = [(s["start"], s["end"]) for s in out["stages"] if s["passes_slo"]] or [(s["start"], s["end"]) for s in out["stages"]] or [(-1e18, 1e18)]
+    # When no step held, only the first (lightest) step is used, and the measurement is marked: on the steps past the knee
+    # most journeys abort after a request or two, so a ratio over every step describes the overload (Saleor measured
+    # 1.06 requests per browse journey that way, against 4.5 on a held step) and must not calibrate anything.
+    held = [(s["start"], s["end"]) for s in out["stages"] if s["passes_slo"]]
+    out["req_per_iter_basis"] = "held" if held else "overload"
+    held = held or [(s["start"], s["end"]) for s in out["stages"][:1]] or [(-1e18, 1e18)]
     inw = lambda t: any(a <= t <= b for a, b in held)
     reqs = defaultdict(int); its = defaultdict(float)
     for x in pts["internal"] + pts["gateway"]:

@@ -10,7 +10,15 @@ function gql(cls, query, variables, opts = {}) {
 // Saleor's business refusals: insufficient stock, a voucher no longer applicable, and the second of two identical
 // submits finding the checkout already turned into an order (NOT_FOUND on a checkout id the shopper held). Any other
 // error, an unpaid checkout included, is not a lost race
-const REFUSED = (res, j, be) => /INSUFFICIENT_STOCK|VOUCHER_NOT_APPLICABLE|PROMO_CODE|INVALID_VOUCHER|"NOT_FOUND"/.test(String(res.body));
+// Saleor reports its own failures with HTTP 200 too: an "Internal Server Error" (a database OperationalError under the
+// race), and CHECKOUT_NOT_FULLY_PAID from checkoutComplete in the same request whose transactionProcess just returned
+// CHARGE_SUCCESS (the funnel's one-at-a-time checkouts complete; these come from the race waves). Both are the engine's answer at
+// the race, so they count as engine errors, not as attempts that never raced
+const REFUSED = (res, j, be) => {
+  const b = String(res.body);
+  if (/Internal Server Error|OperationalError|CHECKOUT_NOT_FULLY_PAID/.test(b)) return 'engine';
+  return /INSUFFICIENT_STOCK|VOUCHER_NOT_APPLICABLE|PROMO_CODE|INVALID_VOUCHER|"NOT_FOUND"/.test(b);
+};
 function bodyError(j) {
   if (!j) return null;
   if (j.errors && j.errors.length) return j.errors[0].message || 'graphql error';

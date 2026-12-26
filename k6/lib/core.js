@@ -83,13 +83,14 @@ export function call(method, url, body, opts = {}) {
   const be = _adapter && _adapter.bodyError && json ? _adapter.bodyError(json, res) : null;
   let outcome = classify({ status: res.status, errorCode: res.error_code, headers: res.headers, body: res.body }, { bucket, expect: opts.expect || [], bodyError: be });
   // opts.refusal(res, json, bodyError): a 4xx, or an error in a 200 body (GraphQL), that the adapter recognises by its
-  // code or message as a business refusal (out of stock, coupon used up). A status or "there is an error" alone cannot
+  // code or message as a business refusal (out of stock, coupon used up), or returns 'engine' for an engine failure that
+  // GraphQL reports with HTTP 200 (an internal server error). A status or "there is an error" alone cannot
   // tell it from a malformed request or a lost session, which must stay an error (races.js counts it as never raced).
   if (opts.refusal && outcome !== 'shed' && ((res.status >= 400 && res.status < 500) || (be && res.status < 400)))
-    outcome = opts.refusal(res, json, be) ? 'rejected' : 'fail_4xx';
+    { const v = opts.refusal(res, json, be); outcome = v === 'engine' ? 'fail' : v ? 'rejected' : 'fail_4xx'; }   // 'engine': the engine failed (a GraphQL internal error on a 200)
   const t = { bucket, cls, svc, outcome };
   outcomes.add(1, t); _jn += 1;
-  if (_trail && svc === 'internal') _trail.push({ cls, status: res.status, outcome });
+  if (_trail && svc === 'internal') _trail.push({ cls, status: res.status, outcome, path: __ENV.DEBUG ? `${method} ${url.split('?')[0]}` : undefined, body: __ENV.DEBUG ? String(res.body).slice(0, 300) : undefined });
   latency.add(res.timings.duration, t);
   if (outcome !== 'ok' && __ENV.DEBUG) console.warn(`[${outcome}] ${cls} ${method} ${url} -> ${res.status} ${String(res.body).slice(0, 300)}`);
   return { res, json, outcome, ok: outcome === 'ok', bodyError: be };

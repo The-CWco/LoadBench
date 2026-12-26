@@ -7,10 +7,17 @@ const auth = (t) => (t ? { Authorization: `Bearer ${t}` } : {});
 const newTok = (r) => (r.res.headers['Vendure-Auth-Token'] || r.res.headers['vendure-auth-token'] || null);
 function shop(cls, query, variables, t, opts = {}) { return call('POST', '/shop-api', { query, variables }, { cls, headers: auth(t), ...opts }); }
 function admin(query, variables, a) { return call('POST', '/admin-api', { query, variables }, { cls: 'admin_bulk', headers: auth(a && a.token) }); }
-// Vendure's business refusals: insufficient stock, a coupon past its limit, and the second of two identical submits
-// finding the order already moved on (a state transition from ArrangingPayment or a payment state). Any other error,
+// Vendure's business refusals: insufficient stock, a coupon past its limit, a declined payment, and the second of two
+// identical submits finding the order already moved on (a state transition from ArrangingPayment or a payment state). Any other error,
 // a transition that fails for another reason included, is not a lost race
-const REFUSED = (res, j, be) => /INSUFFICIENT_STOCK|COUPON_CODE_(LIMIT|EXPIRED|INVALID)|stock|from \\?"?(ArrangingPayment|PaymentAuthorized|PaymentSettled)/i.test(String(res.body));
+// A declined payment counts as a refusal only for the plugin's reasons that are correct answers: the intent did not
+// succeed (the gateway's seeded faults), the gateway errored, or another payment already settled the order (the second
+// tab of a double submit). "no intentId" or an intent of another order or amount would be the adapter's fault
+const REFUSED = (res, j, be) => {
+  const b = String(res.body);
+  if (/PAYMENT_DECLINED/.test(b)) return /already paid|intent (requires|processing|canceled|failed)|gateway \d/.test(b);
+  return /INSUFFICIENT_STOCK|COUPON_CODE_(LIMIT|EXPIRED|INVALID)|stock|from \\?"?(ArrangingPayment|PaymentAuthorized|PaymentSettled)/i.test(b);
+};
 // a GraphQL error, or an ErrorResult union member (errorCode) on a 200, is an application error
 function bodyError(j) {
   if (!j) return null;
@@ -81,13 +88,20 @@ const A = {
   applyCoupon: (c, cart, code, s) => (shop('checkout_internal', 'mutation P($c: String!) { applyCouponCode(couponCode: $c) { ... on Order { id } ... on ErrorResult { errorCode } } }', { c: code }, tok(cart, s), { expect: ['body'] }).ok ? { cart } : null),
   // move the order to ArrangingPayment and have the plugin create the gateway intent (one document, run in order)
   checkout: (c, cart, s) => {
-    const r = shop('checkout_internal', 'mutation T { t: transitionOrderToState(state: "ArrangingPayment") { ... on Order { id state } ... on ErrorResult { errorCode message } } i: createBenchPaymentIntent { intentId } }', {}, tok(cart, s), { expect: ['body'], refusal: REFUSED });
-    const i = d(r, 'i'); return r.ok && i && i.intentId ? { intentId: i.intentId } : null;
+    const r = shop('checkout_internal', 'mutation T { t: transitionOrderToState(state: "ArrangingPayment") { ... on Order { id code state } ... on ErrorResult { errorCode message } } i: createBenchPaymentIntent { intentId } }', {}, tok(cart, s), { expect: ['body'], refusal: REFUSED });
+    const i = d(r, 'i'); const t = d(r, 't'); return r.ok && i && i.intentId ? { intentId: i.intentId, code: t && t.code } : null;
   },
   // after the shopper's confirm: add the payment; the handler reads the intent at the gateway before settling
   afterConfirm: (c, cart, pay, confirm, s) => {
-    const r = shop('checkout_internal', 'mutation F($i: String!) { addPaymentToOrder(input: { method: "bench-gateway", metadata: { intentId: $i } }) { ... on Order { id code state } ... on ErrorResult { errorCode message } } }', { i: pay.intentId }, tok(cart, s), { expect: ['body'], refusal: REFUSED });
-    const o = d(r, 'addPaymentToOrder'); return o && o.code && o.state === 'PaymentSettled' ? { orderRef: o.code } : null;
+    const r = shop('checkout_internal', 'mutation F($i: String!) { addPaymentToOrder(input: { method: "bench-gateway", metadata: { intentId: $i } }) { ... on Order { id code state } ... on PaymentDeclinedError { paymentErrorMessage } ... on ErrorResult { errorCode message } } }', { i: pay.intentId }, tok(cart, s), { expect: ['body'], refusal: REFUSED });
+    const o = d(r, 'addPaymentToOrder'); if (o && o.code && o.state === 'PaymentSettled') return { orderRef: o.code };
+    // the gateway's webhook may have settled the order first (the plugin pays it from the webhook): the session then has no
+    // active order, and the shopper's client reads the order by its code, as Vendure's storefront does on its confirmation page
+    if (o && o.errorCode === 'NO_ACTIVE_ORDER_ERROR' && pay.code) {
+      const q = shop('checkout_internal', 'query Q($c: String!) { orderByCode(code: $c) { code state } }', { c: pay.code }, tok(cart, s));
+      const x = d(q, 'orderByCode'); if (x && x.state === 'PaymentSettled') return { orderRef: x.code };
+    }
+    return null;
   },
   adminLogin: () => {
     const r = admin('mutation L($u: String!, $p: String!) { login(username: $u, password: $p) { ... on CurrentUser { id } ... on ErrorResult { errorCode } } }', { u: X().admin_email, p: X().admin_password });

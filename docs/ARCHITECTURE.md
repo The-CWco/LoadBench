@@ -176,6 +176,21 @@ Races (`races.js`, closed model, `per-vu-iterations` + a barrier on the gateway 
 5. restock vs buy: an admin restocks a 5-unit item to 10 while 60 buyers check out → no negative stock, sales ≤ 15, ledger exact
 Invariants run after the funnel and again after the race wave.
 
+How a race is run and judged (Dec 26):
+- `setup()` builds every racing cart before any wave, one after another, each from its own shopper address. Building
+  200 carts at the same instant is a load burst on cart creation, not the race. Each cart keeps the cookies of its own
+  session, and the VU that races it takes them over: a session cart, as on Cartwright, lives in the cookie jar, which
+  k6 does not share between `setup()` and the VUs. Both VUs of a double submit get the same cart and session.
+- Each attempt records one result: `won` (it got an order), `lost` (a refusal the adapter names by code or message:
+  out of stock, coupon used up, the twin of a double submit), `shed`, `engine_error` (5xx or timeout, a finding about the
+  engine) or `adapter_error` (an undeclared 4xx such as a wrong route or a lost session, or no answer at all). A thrown
+  error is `script_error`, a cart that could not be built is `prep_failed`. A status alone is never taken as a refusal,
+  because a malformed request answers with the same status as an out-of-stock checkout.
+- `report.py` marks a race run invalid when a scenario did not test what it claims: fewer results than VUs, any script
+  error, the restock not applied, more than 5 % of attempts that never raced (prep failed or adapter error), or nobody
+  winning though there was something to win and the engine reported no error. Engine errors and declared refusals are
+  results and keep the run valid.
+
 Modes: `knee` (native limiters off, edge unlimited), `defense-native` (each engine's own limiters as shipped),
 `defense-edge` (identical nginx `limit_req`/`limit_conn` + upstream queue returning 503 with Retry-After for all).
 Engines with no native limiter show "none" in defense-native; that is a finding, not a gap to paper over.

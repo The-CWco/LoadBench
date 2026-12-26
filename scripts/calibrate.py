@@ -6,6 +6,12 @@ on all of them. Committed with the adapter; shown in Table E."""
 import json, os, sys
 *runs, engine = sys.argv[1:]
 ms = [json.load(open(os.path.join(r, "metrics.json"))) for r in runs]
+# Only probes measured on steps the engine held calibrate: a probe that held no step was measured under overload, where
+# journeys abort early, and pooling counts by iterations would let it outweigh every held probe (an overloaded probe
+# runs thousands of iterations on its upper steps, a held step a few dozen), so the calibration never moved. With no
+# held probe at all, the latest probe alone is used.
+held = [m for m in ms if m.get("req_per_iter_basis", "held") == "held"]
+ms = held or ms[-1:]
 cal = {}
 for b in {b for m in ms for b in m["req_per_iter"]}:
     pooled = [m["req_iter_counts"][b] for m in ms if b in (m.get("req_iter_counts") or {})]
@@ -14,5 +20,5 @@ for b in {b for m in ms for b in m["req_per_iter"]}:
     else:   # runs from before the counts were recorded: the latest run's ratio
         cal[b] = [m["req_per_iter"][b] for m in ms if b in m["req_per_iter"]][-1]
 p = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "engines", engine, "calibration.json")
-json.dump({**cal, "_from_run": "+".join(m["run"] for m in ms)}, open(p, "w"), indent=1)
+json.dump({**cal, "_from_run": "+".join(m["run"] for m in ms), "_basis": "held" if held else "overload (no probe held a step)"}, open(p, "w"), indent=1)
 print(open(p).read())

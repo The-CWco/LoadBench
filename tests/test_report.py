@@ -126,3 +126,24 @@ def test_races_that_never_ran_are_invalid():
     assert judge_races(slow, cfg) == []
     nowin = {**ok, ("last_units", "won"): 0, ("last_units", "lost"): 4}
     assert any("nobody won" in x for x in judge_races(nowin, cfg))
+
+
+def test_calibration_ignores_overloaded_probes():
+    import subprocess
+    root = os.path.join(os.path.dirname(__file__), "..")
+    tmp = tempfile.mkdtemp(); runs = []
+    # an overloaded probe (no step held: journeys aborted, thousands of iterations) and a held probe (a few dozen)
+    for name, basis, cnt in (("over", "overload", [18800, 17700]), ("held", "held", [300, 66])):
+        d = os.path.join(tmp, name); os.makedirs(d); runs.append(d)
+        json.dump({"run": name, "req_per_iter_basis": basis, "req_per_iter": {"browse": round(cnt[0] / cnt[1], 3)},
+                   "req_iter_counts": {"browse": cnt}}, open(os.path.join(d, "metrics.json"), "w"))
+    p = os.path.join(root, "engines", "_fake", "calibration.json"); old = open(p).read() if os.path.exists(p) else None
+    try:
+        subprocess.run([sys.executable, os.path.join(root, "scripts", "calibrate.py"), *runs, "_fake"], check=True, capture_output=True)
+        c = json.load(open(p)); assert abs(c["browse"] - 300 / 66) < 0.01 and c["_from_run"] == "held"
+        subprocess.run([sys.executable, os.path.join(root, "scripts", "calibrate.py"), runs[0], "_fake"], check=True, capture_output=True)
+        assert json.load(open(p))["_basis"].startswith("overload")
+    finally:
+        if old is None: os.remove(p)
+        else: open(p, "w").write(old)
+        shutil.rmtree(tmp)

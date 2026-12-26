@@ -5,8 +5,10 @@ const X = () => H().extra;
 const auth = (s) => (s && s.token ? { Authorization: `Bearer ${s.token}` } : {});
 const opt = (cls, s, more = {}) => ({ cls, headers: auth(s), ...more });
 // EverShop answers a refused call with {"error": {...}} and a GraphQL error with "errors" (and an HTTP 500 for a resolver error)
-// EverShop's business refusals at checkout: an item out of stock or short of the quantity, a coupon past its usage limit
-const REFUSED = (res, j, be) => /stock|quantity|coupon|usage|limit/i.test(be || String(res.body));
+// EverShop's business refusals at checkout: an item out of stock or short of the quantity, a coupon past its usage
+// limit, and "Invalid cart" (404) for the second of two identical submits, once the first turned the cart into an order.
+// EverShop answers a cart that fails validation at checkout with 500 ("Cart has errors"): that stays an engine error
+const REFUSED = (res, j, be) => /stock|quantity|coupon|usage|limit|Invalid cart/i.test(be || String(res.body));
 function bodyError(j) {
   if (!j) return null;
   if (j.errors && j.errors.length) return j.errors[0].message || 'graphql error';
