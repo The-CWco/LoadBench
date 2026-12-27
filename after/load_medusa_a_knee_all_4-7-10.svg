@@ -11,12 +11,16 @@
 <text x="39" y="34" text-anchor="end">10000</text>
 <line x1="44" x2="288" y1="90.7" y2="90.7" stroke="#cf222e" stroke-dasharray="4 3"/>
 <text x="47" y="88" fill="#cf222e" font-size="10">p95 limit 500 ms</text>
-<polyline fill="none" stroke="#0969da" stroke-width="2" points="49.1,94.7 52.9,93.0 56.7,95.1"/>
-<circle cx="49.1" cy="94.7" r="4" fill="#0969da" stroke="#0969da" stroke-width="2"><title>4 req/s: p95 410 ms</title></circle>
-<circle cx="52.9" cy="93.0" r="4" fill="#0969da" stroke="#0969da" stroke-width="2"><title>7 req/s: p95 447 ms</title></circle>
-<circle cx="56.7" cy="95.1" r="4" fill="#0969da" stroke="#0969da" stroke-width="2"><title>10 req/s: p95 404 ms</title></circle>
-<text x="44" y="185" text-anchor="middle">0</text>
-<text x="166" y="185" text-anchor="middle">96</text>
-<text x="288" y="185" text-anchor="end">192</text>
-<text x="8" y="202" font-size="10" fill="#59636e">p95 ms vs offered req/s · hollow = missed SLO</text>
+<polyline fill="none" stroke="#0969da" stroke-width="2" points="44.0,94.7 76.8,93.0 97.8,95.1"/>
+<circle cx="44.0" cy="94.7" r="4" fill="#0969da" stroke="#0969da" stroke-width="2"><title>4 req/s: p95 410 ms</title></circle>
+<circle cx="76.8" cy="93.0" r="4" fill="#0969da" stroke="#0969da" stroke-width="2"><title>7 req/s: p95 447 ms</title></circle>
+<circle cx="97.8" cy="95.1" r="4" fill="#0969da" stroke="#0969da" stroke-width="2"><title>10 req/s: p95 404 ms</title></circle>
+<text x="44" y="185" text-anchor="middle">4</text>
+<text x="85" y="185" text-anchor="middle">8</text>
+<text x="125" y="185" text-anchor="middle">16</text>
+<text x="166" y="185" text-anchor="middle">32</text>
+<text x="207" y="185" text-anchor="middle">64</text>
+<text x="247" y="185" text-anchor="middle">128</text>
+<text x="288" y="185" text-anchor="end">256</text>
+<text x="8" y="202" font-size="10" fill="#59636e">p95 ms vs offered req/s (log) · hollow = missed SLO</text>
 </svg>
