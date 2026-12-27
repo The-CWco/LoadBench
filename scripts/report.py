@@ -544,7 +544,9 @@ def aggregate(results, outdir):
     T["E"]["leaders"] = leaders(T)
     race_cfgs = [(m, ((jload(os.path.join(results, m["run"], "manifest.json"), {}) or {}).get("bench") or cfg).get("races", {}))
                  for ms in races.values() for m in ms]
-    T["G"] = report_views.build(groups, race_cfgs, cfg["slo"], MIN_N)
+    slos = {m["run"]: ((jload(os.path.join(results, m["run"], "manifest.json"), {}) or {}).get("bench") or cfg)["slo"]
+            for ms in groups.values() for m in ms}
+    T["G"] = report_views.build(groups, race_cfgs, slos, MIN_N)
     os.makedirs(outdir, exist_ok=True)
     for name, svg in report_views.charts(T["G"]).items(): open(os.path.join(outdir, name), "w").write(svg)
     jsave(T, os.path.join(outdir, "tables.json"))

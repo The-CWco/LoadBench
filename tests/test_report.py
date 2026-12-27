@@ -58,14 +58,33 @@ class T(unittest.TestCase):
         self.assertEqual((x["held_rps"], x["lower_bound"], x["why"]), (10, False, "p95 at 20"))
         self.assertEqual((y["held_rps"], y["lower_bound"]), (20, True))     # top step tried: the limit is unknown
         md = open(os.path.join(out, "REPORT.md")).read()
-        self.assertIn("\u2265 20", md); self.assertIn("load_x_a_knee_all_10-20.svg", md)
+        self.assertIn("\u2265 20", md); self.assertIn("load_x_a_knee_all_10-20_p95-500.svg", md)
         import xml.dom.minidom
         for f in report.report_views.charts(T["G"]): xml.dom.minidom.parse(os.path.join(out, f))
     def test_race_cells_show_unanswered_attempts(self):
         run = {"run": "r", "engine": "x", "tier": "a", "races": {"last_units:won": 0, "last_units:engine_error": 4},
                "invariants": {"oversold_units": 2}}
-        cells = report.report_views.race_row(run, {"last_units": {"vus": 4, "stock": 2}})["cells"]
-        self.assertEqual((cells[0], cells[1], cells[2]), ("0 won of 2 in stock, 4 unanswered", None, "**2**"))
+        run["races"].update({"double_submit:won": 1, "double_submit:adapter_error": 3})
+        row = report.report_views.race_row(run, {"last_units": {"vus": 4, "stock": 2}, "double_submit": {"vus": 2}})
+        self.assertEqual(row["outcomes"][:3], ["0 won of 2 in stock, 4 errors or timeouts", None, "1 accepted, 3 never raced"])
+        self.assertEqual(row["broken"][0], "**2**")
+    def test_views_use_each_runs_slo_and_every_trials_reason(self):
+        make_run(self.root, "s1", (100, 900)); make_run(self.root, "s2", (100, 100), step_drop=(0, 500), trial=2)
+        for n in ("s1", "s2"): report.run(os.path.join(self.root, n))
+        row, = report.aggregate(self.root, os.path.join(self.root, "_o"))["G"]["engines"]
+        self.assertEqual(row["why"], "p95, failures, drops at 20")
+        p = os.path.join(self.root, "s2", "manifest.json"); man = json.load(open(p))
+        man["bench"] = {**CFG, "slo": {**CFG["slo"], "p95_ms": 50}}; json.dump(man, open(p, "w"))
+        report.run(os.path.join(self.root, "s2"))
+        out = os.path.join(self.root, "_o2"); rows = report.aggregate(self.root, out)["G"]["engines"]
+        self.assertEqual(sorted(r["slo"]["p95_ms"] for r in rows), [50, 500])
+    def test_manifest_names_cannot_inject_markup(self):
+        make_run(self.root, "h1", (100, 100), engine="</text><script>a|b"); report.run(os.path.join(self.root, "h1"))
+        out = os.path.join(self.root, "_o"); T = report.aggregate(self.root, out)
+        import xml.dom.minidom
+        for f, svg in report.report_views.charts(T["G"]).items():
+            self.assertNotIn("<script", svg); self.assertNotIn("/", f); xml.dom.minidom.parseString(svg)
+        self.assertNotIn("<script", "\n".join(report.report_views.markdown(T["G"])))
     def test_mix_gate(self):
         bad = dict(CFG["mix"]); bad["browse"] = 0.70; bad["cart"] = 0.07
         m = report.run(make_run(self.root, "r5", (100, 100), mix=bad))

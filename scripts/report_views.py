@@ -1,6 +1,6 @@
 """At-a-glance views for REPORT.md: one summary row per engine, latency-vs-load charts, race results.
 Derived only from fields already in each run's metrics.json and manifest.json. Imports nothing from report.py."""
-import math, statistics as st
+import html, math, re, statistics as st
 
 SUT = ("app", "worker", "db", "cache")
 
@@ -28,6 +28,10 @@ def cpu_ms(stage):
 def mem_mb(stage):
     return (stage.get("resources") or {}).get("sut_total_rss_peak_mb")
 
+def esc(v):
+    """Engine, mode and bucket names come from a run's manifest: keep them inert in SVG, HTML and table cells."""
+    return html.escape(str(v)).replace("|", "&#124;").replace("[", "&#91;").replace("]", "&#93;")
+
 def engine_row(key, ms, slo, min_n):
     engine, tier, mode, ladder, buckets = key
     knees = [m["knee_step"] for m in ms]
@@ -37,40 +41,48 @@ def engine_row(key, ms, slo, min_n):
     if top: why = "untried above"
     else:
         nxt = 0 if k is None else k + 1
-        reasons = next((r for r in (missed(m["stages"][nxt], slo, min_n) for m in ms) if r), [])
+        reasons = list(dict.fromkeys(x for m in ms for x in missed(m["stages"][nxt], slo, min_n)))   # every trial's, once
         why = (", ".join(reasons) or "not recorded") + f" at {ladder[nxt]:g}"
     steps = []
     for i, rate in enumerate(ladder):
         ss = [m["stages"][i] for m in ms]
         steps.append({"offered": rate, "passed": all(s["passes_slo"] for s in ss),
+                      **{q + "_judged": all(s["aggregate"]["n"] >= min_n[q] for s in ss) for q in ("p95", "p99")},
                       **{f: med([s["aggregate"].get(f) for s in ss]) for f in ("ok_rps", "p50", "p95", "p99", "true_fail_pct", "dropped_pct", "shed_pct")},
                       "cpu_ms": med([cpu_ms(s) for s in ss]), "mem_mb": med([mem_mb(s) for s in ss])})
     held = steps[k] if k is not None else {}
     return {"engine": engine, "tier": tier, "mode": mode, "buckets": buckets, "trials": len(ms), "ladder": list(ladder),
-            "held_rps": ladder[k] if k is not None else None, "lower_bound": top, "why": why,
-            **{f: held.get(f) for f in ("p95", "p99", "shed_pct", "mem_mb", "cpu_ms")}, "steps": steps}
+            "held_rps": ladder[k] if k is not None else None, "lower_bound": top, "why": why, "slo": slo,
+            **{f: held.get(f) for f in ("p95", "p99", "p95_judged", "p99_judged", "shed_pct", "mem_mb", "cpu_ms")}, "steps": steps}
 
 def race_row(run, cfg):
     """One valid race run. cfg is the 'races' block of that run's manifest."""
     r = run.get("races") or {}; inv = run.get("invariants") or {}
-    def cell(race, verb, limit=None):
-        """Answered successes, with the attempts that got no usable answer beside them: a low count with
-        many unanswered attempts does not show that the rule held."""
+    def cell(race, verb, key="won", limit=None):
+        """Successes, then what else happened: a low count beside many errors does not show that the rule held."""
         if race not in cfg: return None
-        won = r.get(f"{race}:won", 0)
-        none = sum(r.get(f"{race}:{k}", 0) for k in ("engine_error", "adapter_error", "prep_failed", "script_error"))
-        n = f"**{won}**" if limit is not None and won > limit else str(won)
-        return f"{n} {verb}" + (f", {none} unanswered" if none else "")
+        got = r.get(f"{race}:{key}", 0)
+        errors = r.get(f"{race}:engine_error", 0)
+        unraced = sum(r.get(f"{race}:{k}", 0) for k in ("adapter_error", "prep_failed", "script_error"))
+        n = f"**{got}**" if limit is not None and got > limit else str(got)
+        return f"{n} {verb}" + (f", {errors} errors or timeouts" if errors else "") + (f", {unraced} never raced" if unraced else "")
     stock = (cfg.get("last_units") or {}).get("stock")
     flag = lambda k: "—" if inv.get(k) is None else (f"**{inv[k]}**" if inv[k] else "0")
     return {"engine": run["engine"], "tier": run["tier"], "run": run["run"],
-            "cells": [cell("last_units", f"won of {stock} in stock", stock), cell("single_use_coupon", "used it", 1),
-                      flag("oversold_units"), flag("negative_stock_rows"), flag("ledger_mismatch_rows"), flag("coupon_overburns"),
-                      flag("duplicate_orders_per_cart"), flag("duplicate_captures")]}
+            "outcomes": [cell("last_units", f"won of {stock} in stock", limit=stock), cell("single_use_coupon", "used it", limit=1),
+                         cell("double_submit", "accepted"), cell("double_capture", "done", key="done"), cell("restock_vs_buy", "won")],
+            "broken": [flag(k) for k in ("oversold_units", "negative_stock_rows", "ledger_mismatch_rows", "coupon_overburns",
+                                         "duplicate_orders_per_cart", "duplicate_captures")]}
 
-def build(funnels, races, slo, min_n):
-    """funnels: {(engine, tier, mode, ladder, buckets): [metrics]}. races: [(metrics, race config)]."""
-    return {"slo": slo, "engines": [engine_row(k, v, slo, min_n) for k, v in sorted(funnels.items())],
+def build(funnels, races, slos, min_n):
+    """funnels: {(engine, tier, mode, ladder, buckets): [metrics]}. races: [(metrics, race config)].
+    slos: {run name: the SLO that run was judged against}. Trials judged against different limits get their own rows."""
+    rows = []
+    for key, ms in sorted(funnels.items()):
+        by = {}
+        for m in ms: by.setdefault(tuple(sorted(slos[m["run"]].items())), []).append(m)
+        rows += [engine_row(key, group, dict(slo), min_n) for slo, group in sorted(by.items())]
+    return {"min_n": min_n, "engines": rows,
             "races": [race_row(m, cfg) for m, cfg in sorted(races, key=lambda x: (x[0]["engine"], x[0]["run"]))]}
 
 def num(v, nd=0):
@@ -78,21 +90,24 @@ def num(v, nd=0):
 
 def name(row):
     extra = "" if row["buckets"] == "all" else f", {row['buckets']} only"
-    return f"{row['engine']} ({row['tier']}{extra})"
+    return esc(f"{row['engine']} ({row['tier']}{extra})")
 
 def chart_file(row):
     steps = "-".join(f"{x:g}" for x in row["ladder"])
-    return f"load_{row['engine']}_{row['tier']}_{row['mode']}_{row['buckets']}_{steps}.svg".replace(",", "+")
+    limit = f"{row['slo']['p95_ms']:g}"
+    stem = f"load_{row['engine']}_{row['tier']}_{row['mode']}_{row['buckets']}_{steps}_p95-{limit}".replace(",", "+")
+    return re.sub(r"[^A-Za-z0-9_.+-]", "-", stem) + ".svg"
 
 W, H, L, R, TOP, BOT = 300, 210, 44, 12, 30, 40
 
-def chart(row, slo, xmin, xmax, ymin, ymax):
+def chart(row, xmin, xmax, ymin, ymax):
     """p95 against offered load for one engine. Both axes logarithmic; every chart of a report shares both scales."""
+    slo = row["slo"]
     X = lambda v: L + (W - L - R) * math.log(v / xmin) / math.log(xmax / xmin)
     Y = lambda v: TOP + (H - TOP - BOT) * (math.log10(ymax) - math.log10(max(v, ymin))) / (math.log10(ymax) - math.log10(ymin))
     t = lambda x, y, s, extra="": f'<text x="{x:.0f}" y="{y:.0f}" {extra}>{s}</text>'
     o = [f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" font-family="sans-serif" font-size="11" fill="#1f2328">',
-         f'<rect width="{W}" height="{H}" fill="#ffffff"/>', t(8, 17, f"{name(row)} · {row['mode']}", 'font-size="12" font-weight="bold"')]
+         f'<rect width="{W}" height="{H}" fill="#ffffff"/>', t(8, 17, f"{name(row)} · {esc(row['mode'])}", 'font-size="12" font-weight="bold"')]
     d = 10 ** math.floor(math.log10(ymin))
     while d <= ymax:
         if d >= ymin:
@@ -119,42 +134,55 @@ def charts(G):
     """{file name: svg} for every engine row."""
     steps = [s for r in G["engines"] for s in r["steps"] if s["p95"] is not None]
     if not steps: return {}
-    lim = G["slo"]["p95_ms"]
+    lim = max(r["slo"]["p95_ms"] for r in G["engines"])
     xmin = 2 ** math.floor(math.log2(min(s["offered"] for s in steps)))
     xmax = max(2 ** math.ceil(math.log2(max(s["offered"] for s in steps))), xmin * 2)
     ymin = 10 ** math.floor(math.log10(max(min(s["p95"] for s in steps), 1)))
     ymax = 10 ** math.ceil(math.log10(max(max(s["p95"] for s in steps), lim * 2)))
-    return {chart_file(r): chart(r, G["slo"], xmin, xmax, ymin, ymax) for r in G["engines"]}
+    return {chart_file(r): chart(r, xmin, xmax, ymin, ymax) for r in G["engines"]}
 
 def table(L, head, rows):
     L += ["| " + " | ".join(head) + " |", "|" + "---|" * len(head)] + ["| " + " | ".join(str(c) for c in r) + " |" for r in rows] + [""]
 
+def pctl(row, q):
+    """A percentile, starred when the step had too few requests for the SLO to judge it."""
+    return num(row.get(q)) + ("" if row.get(q) is None or row.get(q + "_judged") else "*")
+
+def limits(slo):
+    return (f"p95 ≤ {slo['p95_ms']} ms, p99 ≤ {slo['p99_ms']} ms, failed < {slo['true_fail_pct']}%, "
+            f"dropped < {slo['dropped_pct']}%")
+
 def markdown(G):
-    E = G["engines"]; slo = G["slo"]
+    E = G["engines"]; min_n = G["min_n"]
     L = ["## At a glance", ""]
     if not E: L += ["No valid load runs.", ""]
     for mode in sorted({r["mode"] for r in E}):
-        L += [f"### Load: {mode} mode", ""]
+        L += [f"### Load: {esc(mode)} mode", ""]
         rows = [r for r in E if r["mode"] == mode]
         table(L, ["Engine (tier)", "Held req/s", "Stopped by", "p95 ms", "p99 ms", "Shed %", "CPU ms / request", "Peak memory MB", "Trials"],
               [[name(r), "none" if r["held_rps"] is None else ("≥ " if r["lower_bound"] else "") + f"{r['held_rps']:g}", r["why"],
-                num(r["p95"]), num(r["p99"]), num(r["shed_pct"], 1), num(r["cpu_ms"], 1), num(r["mem_mb"]), r["trials"]] for r in rows])
+                pctl(r, "p95"), pctl(r, "p99"), num(r["shed_pct"], 1), num(r["cpu_ms"], 1), num(r["mem_mb"]), r["trials"]] for r in rows])
     if E:
-        L += [f"**Held** is the highest offered load where this and every lower step met the SLO (p95 ≤ {slo['p95_ms']} ms, p99 ≤ {slo['p99_ms']} ms, "
-              f"failed < {slo['true_fail_pct']}%, dropped < {slo['dropped_pct']}%). **≥** means the run never tried a higher step, so the limit is unknown. "
+        slos = {limits(r["slo"]) for r in E}
+        slo_text = slos.pop() if len(slos) == 1 else "; ".join(sorted({f"{name(r)}: {limits(r['slo'])}" for r in E}))
+        L += [f"**Held** is the highest offered load where this and every lower step met the SLO ({slo_text}). "
+              f"\\* not judged: the SLO only checks p95 with at least {min_n['p95']} requests in the step and p99 with at least {min_n['p99']}. "
+              "**≥** means the run never tried a higher step, so the limit is unknown. "
               "Engines were tried on different steps: compare the curves, not only this column. CPU and memory cover app, worker, database and cache at the held step. "
               "At low load, background CPU weighs heavily in the per-request figure. Engines are listed alphabetically.", "", "### p95 latency as load rises", "",
-              " ".join(f"![{name(r)} {r['mode']}: p95 against offered load]({chart_file(r)})" for r in sorted(E, key=lambda r: (r["mode"], r["engine"]))), "",
+              " ".join(f"![{name(r)} {esc(r['mode'])}: p95 against offered load]({chart_file(r)})" for r in sorted(E, key=lambda r: (r["mode"], r["engine"]))), "",
               "<details><summary>Every load step, in numbers</summary>", ""]
         table(L, ["Engine (tier)", "Mode", "Offered req/s", "OK req/s", "p50", "p95", "p99", "Failed %", "Dropped %", "Shed %", "CPU ms / request", "Peak memory MB", "SLO"],
-              [[name(r), r["mode"], f"{s['offered']:g}", num(s["ok_rps"], 1), num(s["p50"]), num(s["p95"]), num(s["p99"]), num(s["true_fail_pct"], 1),
+              [[name(r), esc(r["mode"]), f"{s['offered']:g}", num(s["ok_rps"], 1), num(s["p50"]), pctl(s, "p95"), pctl(s, "p99"), num(s["true_fail_pct"], 1),
                 num(s["dropped_pct"], 1), num(s["shed_pct"], 1), num(s["cpu_ms"], 1), num(s["mem_mb"]), "met" if s["passed"] else "missed"] for r in E for s in r["steps"]])
         L += ["</details>", ""]
     if G["races"]:
-        L += ["### Races: what got through", "",
-              "One row per valid race run. **Bold** is a broken rule. An unanswered attempt is one that ended in an error or timeout, "
-              "so a zero beside many of them does not show that the rule holds.", ""]
-        table(L, ["Engine (tier)", "Last-units buyers", "Single-use coupon", "Oversold units", "Negative stock rows", "Ledger mismatches",
-                  "Coupon over-burns", "Carts ordered twice", "Duplicate captures"],
-              [[f"{r['engine']} ({r['tier']})", *[c or "—" for c in r["cells"]]] for r in G["races"]])
+        L += ["### Races: what happened", "",
+              "One row per valid race run. **Bold** is over the limit. \"Never raced\" attempts failed in setup or in the adapter. "
+              "A low count beside many errors does not show that the rule holds.", ""]
+        table(L, ["Engine (tier)", "Last units", "Single-use coupon", "Double submit", "Double capture", "Restock vs buy"],
+              [[esc(f"{r['engine']} ({r['tier']})"), *[c or "—" for c in r["outcomes"]]] for r in G["races"]])
+        L += ["### Races: rules broken", ""]
+        table(L, ["Engine (tier)", "Oversold units", "Negative stock rows", "Ledger mismatches", "Coupon over-burns", "Carts ordered twice", "Duplicate captures"],
+              [[esc(f"{r['engine']} ({r['tier']})"), *r["broken"]] for r in G["races"]])
     return L
