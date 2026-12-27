@@ -50,6 +50,22 @@ class T(unittest.TestCase):
     def test_k6_exit(self):
         self.assertTrue(report.run(make_run(self.root, "r3", (100, 100), exit_code=99))["valid"])
         self.assertFalse(report.run(make_run(self.root, "r4", (100, 100), exit_code=107))["valid"])
+    def test_at_a_glance(self):
+        make_run(self.root, "g1", (100, 900)); make_run(self.root, "g2", (100, 100), engine="y")
+        for n in ("g1", "g2"): report.run(os.path.join(self.root, n))
+        out = os.path.join(self.root, "_out"); T = report.aggregate(self.root, out)
+        x, y = T["G"]["engines"]
+        self.assertEqual((x["held_rps"], x["lower_bound"], x["why"]), (10, False, "p95 at 20"))
+        self.assertEqual((y["held_rps"], y["lower_bound"]), (20, True))     # top step tried: the limit is unknown
+        md = open(os.path.join(out, "REPORT.md")).read()
+        self.assertIn("\u2265 20", md); self.assertIn("load_x_a_knee_all_10-20.svg", md)
+        import xml.dom.minidom
+        for f in report.report_views.charts(T["G"]): xml.dom.minidom.parse(os.path.join(out, f))
+    def test_race_cells_show_unanswered_attempts(self):
+        run = {"run": "r", "engine": "x", "tier": "a", "races": {"last_units:won": 0, "last_units:engine_error": 4},
+               "invariants": {"oversold_units": 2}}
+        cells = report.report_views.race_row(run, {"last_units": {"vus": 4, "stock": 2}})["cells"]
+        self.assertEqual((cells[0], cells[1], cells[2]), ("0 won of 2 in stock, 4 unanswered", None, "**2**"))
     def test_mix_gate(self):
         bad = dict(CFG["mix"]); bad["browse"] = 0.70; bad["cart"] = 0.07
         m = report.run(make_run(self.root, "r5", (100, 100), mix=bad))
