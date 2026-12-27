@@ -31,6 +31,6 @@ for row in T['G']['engines']:
     eq(held == m['ladder'][-1], row['lower_bound'], (row['engine'], 'lower bound'))
 for row in T['G']['races']:
     d = '/tmp/sel/' + row['run']; inv = json.load(open(d + '/invariants.json'))
-    for i, k in ((2, 'oversold_units'), (3, 'negative_stock_rows'), (4, 'ledger_mismatch_rows'), (5, 'coupon_overburns'), (6, 'duplicate_orders_per_cart'), (7, 'duplicate_captures')):
-        eq(int(row['cells'][i].strip('*')), inv[k], (row['engine'], k))
+    for i, k in enumerate(['oversold_units', 'negative_stock_rows', 'ledger_mismatch_rows', 'coupon_overburns', 'duplicate_orders_per_cart', 'duplicate_captures']):
+        eq(int(row['broken'][i].strip('*')), inv[k], (row['engine'], k))
 print(checked, 'checks,', len(bad), 'mismatches', bad[:20])
