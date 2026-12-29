@@ -126,6 +126,10 @@ class T(unittest.TestCase):
         self.assertAlmostEqual(m["req_per_iter"]["admin"], want, places=2)
         self.assertEqual(m["req_unsized_kinds"], ["admin:bulk_stock"])
 
+    def test_oom_kill_that_takes_the_container_down_is_counted(self):
+        r = lambda ts, cpu, mem, oom: {"ts": ts, "unit": "bench-x-db-1", "role": "db", "cpu_ns": cpu, "mem_bytes": mem, "rss_bytes": mem, "oom_kill": oom}
+        R = report.res_window([r(1, 10**9, 2**20, 0), r(2, 2 * 10**9, 2**20, 1), r(3, 0, 0, 0), r(4, 0, 0, 0)], 0, 10, 2)["db"]
+        self.assertEqual(R["oom"], 1); self.assertGreaterEqual(R["cpu_avg"], 0)
     def test_percentile(self):
         self.assertEqual(report.pct([1, 2, 3, 4], 0.5), 2.5); self.assertIsNone(report.pct([], .5))
 

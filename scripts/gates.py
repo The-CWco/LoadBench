@@ -64,6 +64,8 @@ def main():
         if lost: bad.append(f"{len(lost)} engine payments reference intents the gateway never created (wrong gateway or reset mid-run)")
         net = load(os.path.join(d, "net.json")); man = load(os.path.join(d, "manifest.json"), {}) or {}
         chk["net"] = net
+        back = load(os.path.join(d, "restarted.json"))
+        if back: chk["restarted_after_k6"] = back
         if man.get("topology") == "vm":
             if not net or not net["rtt_ms"]["n"]: bad.append("RTT to the SUT could not be measured")
             elif net["rtt_ms"]["p95"] > 1.0: bad.append(f"RTT p95 {net['rtt_ms']['p95']} ms > 1 ms between load generator and SUT")

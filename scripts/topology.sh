@@ -62,6 +62,21 @@ k6_run() {
     -e CALIBRATION="$( [ -f "$ROOT/engines/$E/calibration.json" ] && echo /bench/engines/$E/calibration.json )" -e RACE_GAP_S="${RACE_GAP_S:-}" -e RACE_SETUP_S="${RACE_SETUP_S:-}" -e MAX_VUS="${MAX_VUS:-}" -e BUCKETS="${BUCKETS:-}" -e ADMIN_OPS_PER_MIN="${ADMIN_OPS_PER_MIN:-}" -e DEBUG="${DEBUG:-}" -e SEED="$TRIAL" -e K6_NO_USAGE_REPORT=true \
     grafana/k6:latest run --quiet --out json=/out/k6.json.gz --summary-export=/out/k6_summary.json /out/run/entry.js > "$d/logs/k6.log" 2>&1
 }
+# A SUT container the run took down (an OOM kill of the database) is started again before anything is read from the
+# engine: the loss is the engine's result (stats.csv, and listed in restarted.json), but the end-of-run invariants need the
+# database up, as after a crash in production. Needs roles() and ready() from the adapter.
+revive_sut() {
+  local c i back=""
+  for c in $(python3 -c "import json,sys;print(' '.join(k for k,v in json.loads(sys.argv[1]).items() if v in ('db','cache','app','worker')))" "$(roles)"); do
+    [ "$(sut_docker inspect -f '{{.State.Running}}' "$c" 2>/dev/null)" = false ] || continue
+    log "$c stopped during the run: starting it for the end-of-run checks"
+    sut_docker start "$c" >/dev/null && back="$back $c"
+  done
+  [ -n "$back" ] || return 0
+  python3 -c "import json,sys;print(json.dumps(sys.argv[1].split()))" "$back" > "$D/restarted.json"
+  for i in $(seq 90); do ready && return 0; sleep 2; done
+  return 1
+}
 db_catalog() {
   local k; k=$(python3 -c "import json;print(json.load(open('$D/db.json'))['kind'])"); [ "$k" = none ] && { echo null; return 0; }
   if [ "$k" = pg ]; then db_psql < "$ROOT/common/pg_catalog.sql"; else db_mysql < "$ROOT/common/mysql_catalog.sql"; fi

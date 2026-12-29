@@ -84,6 +84,7 @@ set +e
 k6_run "$D" "$SUITE"; echo $? > "$D/k6_exit"
 set -e
 log "k6 exit $(cat "$D/k6_exit")"
+revive_sut || log "a stopped container did not come back"
 
 log "cooldown ${COOLDOWN_S}s"; sleep "$COOLDOWN_S"
 # end drain: up to 180 s, long enough for engines that finish paid checkouts on a timer (Saleor: delay + beat tick)

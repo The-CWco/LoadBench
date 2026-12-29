@@ -92,6 +92,11 @@ def res_window(rows, a, b, ncpu):
     tot_rss = defaultdict(float)
     for u, xs in by.items():
         xs.sort(key=lambda r: r["ts"]); R = role[xs[0]["role"]]
+        # OOM kills are summed step by step: a container the kill takes down has no cgroup left, so its counters read 0
+        # afterwards and last minus first would lose the kill. Those empty samples are left out of the other figures.
+        R["oom"] += sum(max(0, y["oom_kill"] - x["oom_kill"]) for x, y in zip(xs, xs[1:]))
+        xs = [r for r in xs if r["cpu_ns"] or r["mem_bytes"]]
+        if not xs: continue
         if len(xs) > 1:
             span = xs[-1]["ts"] - xs[0]["ts"]
             R["cpu_avg"] += 100 * (xs[-1]["cpu_ns"] - xs[0]["cpu_ns"]) / 1e9 / span if span else 0
@@ -99,7 +104,6 @@ def res_window(rows, a, b, ncpu):
             R["cpu_peak"] = max(R["cpu_peak"], peak)
         R["rss_peak_mb"] += max(x["rss_bytes"] for x in xs) / 2**20
         R["mem_peak_mb"] += max(x["mem_bytes"] for x in xs) / 2**20
-        R["oom"] += xs[-1]["oom_kill"] - xs[0]["oom_kill"]
         for x in xs:
             if R is not None and xs[0]["role"] in ("app", "worker", "db", "cache"): tot_rss[round(x["ts"])] += x["rss_bytes"] / 2**20
     out = {k: {kk: round(vv, 1) for kk, vv in v.items()} for k, v in role.items()}
