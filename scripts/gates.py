@@ -34,7 +34,10 @@ def main():
         need = ["negative_stock_rows", "oversold_units", "duplicate_captures", "coupon_overburns", "orphan_reservations",
                 "ledger_mismatch_rows", "duplicate_orders_per_cart"]
         miss = [k for k in need if not isinstance(inv.get(k), int)]
-        if miss: bad.append("adapter invariants() missing or non-integer keys: " + ",".join(miss))
+        if miss:
+            died = load(os.path.join(d, "restarted.json"))
+            why = f" (containers stopped during the run: {', '.join(died)}, so check they stayed up)" if died else ""
+            bad.append("adapter invariants() missing or non-integer keys: " + ",".join(miss) + why)
         h = load(os.path.join(d, "run", "handles.json"), {}) or {}
         hm = [k for k in ("products", "categories", "customers", "coupons", "search_terms", "race", "admin_pool_variants") if not h.get(k)]
         if not isinstance(h.get("extra"), dict): hm.append("extra")

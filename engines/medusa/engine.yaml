@@ -5,7 +5,7 @@ version: "2.24.3"
 stack: [node 22, typescript, postgres-17, redis-8]
 api: REST (store + admin)
 run:
-  server: "medusa start --cluster (one server process per SUT CPU), MEDUSA_WORKER_MODE=server"
+  server: "medusa start --cluster N --servers N (N = SUT CPUs, server mode only), MEDUSA_WORKER_MODE=server"
   worker: "medusa start, MEDUSA_WORKER_MODE=worker (subscribers, workflows, scheduled jobs)"
   redis: "cache, event bus, workflow engine, locking (Medusa's production modules)"
 payment: "app/src/modules/bench-gateway: initiatePayment creates the intent (idempotency key = payment session id); authorizePayment reads it; the gateway webhook at /hooks/payment/bench-gateway_gateway is verified (HMAC, 300 s) and lets Medusa's processPaymentWorkflow capture and complete the cart if the shopper never did"

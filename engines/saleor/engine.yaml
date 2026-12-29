@@ -6,7 +6,7 @@ stack: [python, django, graphql, postgres-17, redis-8, celery]
 api: GraphQL
 run:
   app: "upstream image CMD: uvicorn, 2 workers (image built from the 3.23.55 tag; ghcr.io unreachable from the build host)"
-  worker: "celery worker"
+  worker: "celery worker, --concurrency = SUT CPUs (Celery's default is one process per host CPU)"
   scheduler: "celery beat (DatabaseScheduler)"
   payment_app: "engines/saleor/payment-app (Node, on the SUT host, counted in the SUT's CPU and memory)"
 payment: >-

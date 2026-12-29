@@ -4,7 +4,7 @@ TOPO_SUT_CPUS=${TOPO_SUT_CPUS:-}; TOPO_GEN_CPUS=${TOPO_GEN_CPUS:-}; TOPO_GW_CPUS
 topology_prepare() {
   local tier=$1
   case "$TOPOLOGY" in
-    local) export SUT_CGROUP= GEN_CGROUP= GW_CGROUP= SUT_CPUS=$(nproc) ;;
+    local) export SUT_CGROUP= GEN_CGROUP= GW_CGROUP= SUT_CPUS=${SUT_CPUS:-$(nproc)} ;;
     cgroup)
       local cpus mem; cpus=$(cfg "d['tiers']['$tier']['sut_cpus']"); mem=$(cfg "d['tiers']['$tier']['sut_mem_mb']")
       local n; n=$(nproc)
@@ -73,6 +73,10 @@ revive_sut() {
     sut_docker start "$c" >/dev/null && back="$back $c"
   done
   [ -n "$back" ] || return 0
+  # a dead database leaves the app holding the memory that killed it: restart the app tier too, or it dies again
+  if python3 -c "import json,sys;r=json.loads(sys.argv[1]);sys.exit(0 if any(r.get(c)=='db' for c in sys.argv[2].split()) else 1)" "$(roles)" "$back"; then
+    for c in $(python3 -c "import json,sys;print(' '.join(k for k,v in json.loads(sys.argv[1]).items() if v in ('app','worker')))" "$(roles)"); do sut_docker restart "$c" >/dev/null || true; done
+  fi
   python3 -c "import json,sys;print(json.dumps(sys.argv[1].split()))" "$back" > "$D/restarted.json"
   for i in $(seq 90); do ready && return 0; sleep 2; done
   return 1

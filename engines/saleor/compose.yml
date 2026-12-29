@@ -52,7 +52,7 @@ services:
     network_mode: host
     cgroup_parent: ${SUT_CGROUP:-}
     environment: *env
-    command: ["celery", "--app", "saleor.celeryconf:app", "worker", "-E", "--loglevel=WARNING"]
+    command: ["celery", "--app", "saleor.celeryconf:app", "worker", "-E", "--loglevel=WARNING", "--concurrency=${SUT_CPUS:-2}"]
     depends_on: { db: { condition: service_healthy }, redis: { condition: service_healthy } }
   scheduler:
     image: local/saleor:3.23.55
