@@ -92,6 +92,24 @@ class T(unittest.TestCase):
         self.assertEqual(a["trials"], 3); self.assertEqual(a["knee_offered_rps"]["median"], 20); self.assertEqual(a["knee_offered_rps"]["min"], 10)
         self.assertAlmostEqual(a["p95"]["median"], 100)       # numbers come from the step every trial passed
         self.assertTrue(os.path.exists(os.path.join(self.root, "_out", "REPORT.md")))
+    def add_points(self, d, points, calibration=None):
+        with gzip.open(os.path.join(d, "k6.json.gz"), "rt") as f: lines = f.read().split("\n")
+        lines += [json.dumps({"type": "Point", "metric": m, "data": {"time": iso(t), "value": v, "tags": tags}}) for m, t, v, tags in points]
+        with gzip.open(os.path.join(d, "k6.json.gz"), "wt") as f: f.write("\n".join(lines))
+        if calibration:
+            p = os.path.join(d, "manifest.json"); man = json.load(open(p)); man["calibration"] = calibration; json.dump(man, open(p, "w"))
+
+    def test_drift_counts_the_requests_the_mix_counted(self):
+        # one request per admin journey, calibrated as 1: fuzz and webhooks are in the mix but not in the SLO aggregate,
+        # and weighting the mix by that aggregate read this as about 0.91 (a false drift)
+        d = make_run(self.root, "d1", (100, 100))
+        n = round(10 * CFG["mix"]["admin"] * 10) * 55                  # the first step's admin requests; step 2 has twice
+        T0 = 1_800_000_000.0
+        self.add_points(d, [("iterations", T0 + 10 + 60 * i + 6, n * (i + 1), {"scenario": "admin"}) for i in (0, 1)], {"admin": 1.0})
+        m = report.run(d)
+        self.assertEqual(m["calibration_drift"], {}); self.assertTrue(m["valid"], m["invalid_reasons"])
+        self.assertEqual(m["req_per_iter"]["admin"], 1.0)
+
     def test_percentile(self):
         self.assertEqual(report.pct([1, 2, 3, 4], 0.5), 2.5); self.assertIsNone(report.pct([], .5))
 

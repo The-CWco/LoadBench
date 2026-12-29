@@ -280,7 +280,7 @@ def run(d):
         ex = KNEE_EXCLUDES
         agg_k = summarize([(x[1], x[2], x[3]) for x in sel if x[3] not in ex], drop, dur)
         s.update({"aggregate": agg_k, "aggregate_all": agg, "passes_slo_all": passes(agg, slo), "webhook_replays_empty": empty,
-                  "by_cls": by_cls, "passes_slo": passes(agg_k, slo), "mix_pct": mix_pct, "mix_max_dev_pp": round(mix_dev, 2),
+                  "by_cls": by_cls, "passes_slo": passes(agg_k, slo), "mix_pct": mix_pct, "mix_n": tot, "mix_max_dev_pp": round(mix_dev, 2),
                   "orders_per_min_db": round(60 * len(od) / dur, 2), "paid_orders_per_min_db": round(60 * len(paid) / dur, 2),
                   "resources": res_window(stats, a, b, ncpu)})
         # counters logged on every step (owner, Dec 24): the admin load in requests and in operations, and how many requests
@@ -359,9 +359,12 @@ def run(d):
     sus = [s for s in out["stages"] if s["aggregate"]["n"] > 100 and s["aggregate"]["dropped_pct"] < 1 and s["passes_slo"]
            and (s["aggregate"]["shed_pct"] or 0) < 1] \
           or [s for s in out["stages"][:1] if s["aggregate"]["n"] > 100]
+    # weighted by the requests each step's mix was counted over (not the SLO aggregate, which leaves out fuzz, gateway
+    # confirms and webhooks): tot / 100 is then each bucket's request count, which the requests per journey below divides.
+    # Weighted by the aggregate, every bucket measured about 9 % small (Vendure's 1.0 admin requests read as 0.91).
     tot = defaultdict(float)
     for s in sus:
-        n = s["aggregate"]["n"]
+        n = s["mix_n"]
         for k, v in s["mix_pct"].items(): tot[k] += v * n
     T = sum(tot.values())
     out["window_mix_pct"] = {k: round(100 * v / T, 2) for k, v in tot.items()} if T else {}
