@@ -110,6 +110,22 @@ class T(unittest.TestCase):
         self.assertEqual(m["calibration_drift"], {}); self.assertTrue(m["valid"], m["invalid_reasons"])
         self.assertEqual(m["req_per_iter"]["admin"], 1.0)
 
+    def test_admin_kinds_are_weighted_by_the_config_not_by_the_draw(self):
+        d = make_run(self.root, "k1", (100, 100))
+        T0 = 1_800_000_000.0; pts = []
+        # drawn: 1 batch of 100 and 3 single requests of each other kind; bulk_stock never finished
+        for k, (op, size, times) in enumerate((("bulk_price", 100, 1), ("order_list", 1, 3), ("export", 1, 3))):
+            for j in range(times):
+                pts.append(("journey_requests", T0 + 20 + k + j, size, {"bucket": "admin", "op": op}))
+                pts.append(("journey_ops", T0 + 20 + k + j, 1, {"bucket": "admin", "op": op}))
+        pts.append(("iterations", T0 + 20, 7, {"scenario": "admin"}))
+        self.add_points(d, pts)
+        m = report.run(d)
+        w = CFG["journey"]["admin"]
+        want = (100 * w["bulk_price"] + w["order_list"] + w["export"]) / (w["bulk_price"] + w["order_list"] + w["export"])
+        self.assertAlmostEqual(m["req_per_iter"]["admin"], want, places=2)
+        self.assertEqual(m["req_unsized_kinds"], ["admin:bulk_stock"])
+
     def test_percentile(self):
         self.assertEqual(report.pct([1, 2, 3, 4], 0.5), 2.5); self.assertIsNone(report.pct([], .5))
 

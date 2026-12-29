@@ -1,6 +1,6 @@
 // Open-model combined-load funnel. One arrival-rate scenario per bucket; one adapter step per iteration.
 import { Counter } from 'k6/metrics';
-import { CFG, CALIB, H, GW, call, bindAdapter, setBucket, rnd, pick, chance, zipfSampler, uid, ordersCreated, journey, journeyOp } from './lib/core.js';
+import { CFG, CALIB, H, GW, call, bindAdapter, setBucket, rnd, pick, chance, zipfSampler, uid, ordersCreated, journey, journeyOp, outsideJourney } from './lib/core.js';
 const replayEmpty = new Counter('webhook_replay_empty');   // the gateway had no paid intent to replay yet
 import { funnelScenarios } from './lib/scenarios.js';
 
@@ -139,12 +139,12 @@ export function suite(A) {
   function admin() {
     setBucket('admin');
     const h = H(); const c = ctx();
-    if (!S.admin) S.admin = A.adminLogin(c);
-    const u = rnd();
+    if (!S.admin) S.admin = outsideJourney('admin_login', () => A.adminLogin(c));
+    const u = rnd(), K = J.admin;   // the kinds' weights are in bench.yaml, where calibration reads them too
     // 100 SKUs = every variant of 20 hot products (rows storefront traffic is reading), price written back unchanged
-    if (u < 0.3) { journeyOp('bulk_price'); const items = []; const seen = {}; for (let k = 0; k < 200 && Object.keys(seen).length < 20; k++) { const p = hot(); if (!seen[p.id]) { seen[p.id] = 1; for (const v of p.variants) items.push(v); } } A.adminBulkPrice(c, S.admin, items); }
-    else if (u < 0.6) { journeyOp('bulk_stock'); const pool = h.admin_pool_variants; const items = []; const k = Math.floor(rnd() * pool.length); for (let i = 0; i < 100; i++) items.push(pool[(k + i) % pool.length]); A.adminBulkStock(c, S.admin, items, 1000 + Math.floor(rnd() * 1000)); }
-    else if (u < 0.9) { journeyOp('order_list'); A.adminOrderList(c, S.admin, 1 + Math.floor(rnd() * 20)); }
+    if (u < K.bulk_price) { journeyOp('bulk_price'); const items = []; const seen = {}; for (let k = 0; k < 200 && Object.keys(seen).length < 20; k++) { const p = hot(); if (!seen[p.id]) { seen[p.id] = 1; for (const v of p.variants) items.push(v); } } A.adminBulkPrice(c, S.admin, items); }
+    else if (u < K.bulk_price + K.bulk_stock) { journeyOp('bulk_stock'); const pool = h.admin_pool_variants; const items = []; const k = Math.floor(rnd() * pool.length); for (let i = 0; i < 100; i++) items.push(pool[(k + i) % pool.length]); A.adminBulkStock(c, S.admin, items, 1000 + Math.floor(rnd() * 1000)); }
+    else if (u < K.bulk_price + K.bulk_stock + K.order_list) { journeyOp('order_list'); A.adminOrderList(c, S.admin, 1 + Math.floor(rnd() * 20)); }
     else { journeyOp('export'); A.adminExport(c, S.admin); }
   }
 

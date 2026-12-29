@@ -313,22 +313,26 @@ def run(d):
     out["req_per_iter"] = {b: round(reqs[b] / its[b], 3) for b in its if its[b] and b != "webhook"}
     out["req_iter_counts"] = {b: [reqs[b], its[b]] for b in its if its[b] and b != "webhook"}   # lets calibrate.py pool probes
     # A bucket whose journeys name their kind (admin): a probe completes only a handful of its journeys on the held steps, so
-    # the ratio above is mostly luck in which kinds came up. Its size is instead each kind's share of all the bucket's
-    # journeys in the probe (the kind is drawn at random, whatever the load) times that kind's mean size on the held steps
-    # (on every step if the held steps have fewer than 3 of it: a kind's size does not depend on the load unless it aborts).
-    # The shares come from journey_ops, counted when the kind is chosen: a long kind (a 20-request batch) that outlasts an
-    # overloaded step never records its size, so counting finished journeys would under-count it.
+    # the ratio above is mostly luck in which kinds came up. Its size is instead each kind's weight in bench.yaml (the share
+    # it is drawn with) times that kind's mean size on the held steps (on every step if the held steps have fewer than 3 of
+    # it: a kind's size does not depend on the load unless it aborts). The drawn shares are not used: with a dozen journeys
+    # they are mostly luck too (EverShop: 5 of 12 were 100-request batches against a weight of 6 in 10, so the bucket was
+    # sized at 38 requests instead of 60). Runs without weights in their manifest use the shares counted by journey_ops.
+    # A weighted kind that never finished cannot be sized; it is listed, and the mean is over the others.
     kinds = defaultdict(list)
     for t, v, b, op in jreq:
         if op: kinds[b].append((t, v, op))
     for b, js in kinds.items():
         starts = {op: c for (bb, op), c in jops.items() if bb == b}
         n = sum(starts.values()) or len(js); est = 0.0; w = 0.0
-        for op in {o for _, _, o in js} | set(starts):
+        weights = (cfg.get("journey") or {}).get(b) or {}
+        for op in {o for _, _, o in js} | set(starts) | set(weights):
             al = [v for _, v, o in js if o == op]; hd = [v for t, v, o in js if o == op and inw(t)]
             sz = hd if len(hd) >= 3 else al
-            if not sz: continue   # a kind that never finished cannot be sized: the mean is over the kinds that did
-            f = starts.get(op, len(al)) / n; est += f * (sum(sz) / len(sz)); w += f
+            if not sz:
+                if weights.get(op): out.setdefault("req_unsized_kinds", []).append(f"{b}:{op}")
+                continue
+            f = weights[op] if op in weights else starts.get(op, len(al)) / n; est += f * (sum(sz) / len(sz)); w += f
         if w: est /= w
         out["req_per_iter"][b] = round(est, 3); out["req_iter_counts"][b] = [est * n, n]
     out["knee_offered_rps"] = knee["offered_rps"] if knee else None

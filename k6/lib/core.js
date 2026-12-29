@@ -31,6 +31,14 @@ let _jn = 0, _jop = null;
 export const journeyOps = new Counter('journey_ops');
 let _jb = null;
 export function journeyOp(op) { _jop = op; journeyOps.add(1, { bucket: _jb, op }); }
+// A one-time request a virtual user makes before its first journey of a kind (the admin's login). It is not part of the
+// journey's size: how many there are depends on how many VUs k6 happens to use, which differs between a probe and a
+// trial (Vendure's admin measured 1.5 requests per operation in the probe and 1.0 in the trials). The request is real and
+// is timed like any other, under its own bucket.
+export function outsideJourney(bucket, fn) {
+  const b = _bucket, n = _jn; _bucket = bucket;
+  try { return fn(); } finally { _bucket = b; _jn = n; }
+}
 export function journey(bucket, fn) { return (...a) => { _jn = 0; _jop = null; _jb = bucket; try { return fn(...a); } finally { journeyRequests.add(_jn, _jop ? { bucket, op: _jop } : { bucket }); } }; }
 
 const LEAK = /Traceback \(most recent call last\)|\bat [\w.<>]+ \(?\/[^)]+\.(?:js|ts):\d+|SQLSTATE|syntax error at or near|PHP (?:Fatal|Warning|Notice)|Stack trace:|django\.db\.|QueryFailedError|psycopg/;

@@ -24,7 +24,8 @@ export function funnelScenarios(cfg, env, calib = {}) {
     // calib[b] = requests per iteration measured by `make calibrate`; iteration rate = request rate / that
     const k = 1 / (calib[b] || 1);
     const st = ladderStages(cfg, ladder.map((r) => r * share * k), plateau, warm, warmRate * share * k);
-    // k6 wants integer rates: express every rate per minute (rounding error < 0.2 %)
+    // k6 wants integer rates: express every rate per hour. Per minute was too coarse for a bucket with large journeys (admin
+    // at 0.4 operations a minute ran at 1, its floor: 2.6 times its share), and off by up to a third elsewhere at low rates.
     const pa = Math.min(maxVUs, Math.max(2, Math.ceil(ladder[ladder.length - 1] * share * k * 2)));
     // fixed-work check: admin pinned to ADMIN_OPS_PER_MIN operations per minute on every step, uncalibrated
     if (b === 'admin' && env.ADMIN_OPS_PER_MIN) {
@@ -33,9 +34,9 @@ export function funnelScenarios(cfg, env, calib = {}) {
         stages: st.map((x) => ({ duration: x.duration, target: r })), tags: { bucket: b } };
       continue;
     }
-    sc[b] = { executor: 'ramping-arrival-rate', exec: b, startRate: Math.max(1, Math.round(warmRate * share * k * 60)), timeUnit: '1m',
+    sc[b] = { executor: 'ramping-arrival-rate', exec: b, startRate: Math.max(1, Math.round(warmRate * share * k * 3600)), timeUnit: '1h',
       preAllocatedVUs: pa, maxVUs: Math.max(pa, Math.ceil(maxVUs * Math.max(share, 0.05))),
-      stages: st.map((x) => ({ duration: x.duration, target: Math.max(1, Math.round(x.target * 60)) })),
+      stages: st.map((x) => ({ duration: x.duration, target: Math.max(1, Math.round(x.target * 3600)) })),
       tags: { bucket: b } };
   }
   return sc;

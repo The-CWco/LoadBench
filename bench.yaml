@@ -31,6 +31,7 @@ journey:                 # branching inside buckets (spec section 3)
   cart: { add: 0.28, update: 0.12, remove: 0.06, get: 0.20 }
   checkout: { guest: 0.5, coupon: 0.25, pay: 0.95 }
   auth: { reuse: 0.80, fresh: 0.20, refresh: 0.3, logout: 0.05 }
+  admin: { bulk_price: 0.3, bulk_stock: 0.3, order_list: 0.3, export: 0.1 }   # share of admin operations by kind
 zipf_s: 1.1
 modes: [knee, defense-native, defense-edge]
 # Until a reviewed VM campaign passes every gate, reports carry a "harness validity check, not for publication" banner.

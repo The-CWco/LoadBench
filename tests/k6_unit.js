@@ -24,7 +24,7 @@ export default function () {
     '5xx elsewhere fail': () => C({ status: 502 }, { bucket: 'checkout' }) === 'fail',
   });
   const sc = funnelScenarios(cfg, { LADDER: '100,200', PLATEAU_S: '300', WARMUP_S: '120' });
-  const total = (b) => sc[b].stages[sc[b].stages.length - 1].target / 60;
+  const total = (b) => sc[b].stages[sc[b].stages.length - 1].target / 3600;
   let sum = 0; for (const b of Object.keys(cfg.mix)) sum += total(b);
   check(sc, {
     'one scenario per bucket': () => Object.keys(sc).length === Object.keys(cfg.mix).length,
@@ -34,7 +34,10 @@ export default function () {
     'warmup + 2 plateaus with ramps': () => sc.browse.stages.length === 6,
   });
   const cal = funnelScenarios(cfg, { LADDER: '100', PLATEAU_S: '300', WARMUP_S: '0' }, { checkout: 2 });
-  check(cal, { 'calibration halves iteration rate': () => cal.checkout.stages[1].target === 240 });
+  check(cal, { 'calibration halves iteration rate': () => cal.checkout.stages[1].target === 14400 });
+  // admin: 0.02 x 12 req/s / 60 requests an operation = 14.4 operations an hour; per minute this rounded up to 60
+  const slow = funnelScenarios(cfg, { LADDER: '12', PLATEAU_S: '300', WARMUP_S: '0' }, { admin: 60 });
+  check(slow, { 'a large journey keeps its low rate': () => slow.admin.stages[1].target === 14 && slow.admin.timeUnit === '1h' });
   const st = funnelScenarios(cfg, { LADDER: '50', PLATEAU_S: '60', WARMUP_S: '0', BUCKETS: 'fuzz', STANDALONE: '1' });
-  check(st, { 'standalone bucket takes the whole rate': () => st.fuzz.stages[1].target === 3000 && Object.keys(st).length === 1 });
+  check(st, { 'standalone bucket takes the whole rate': () => st.fuzz.stages[1].target === 180000 && Object.keys(st).length === 1 });
 }

@@ -12,6 +12,8 @@ ms = [json.load(open(os.path.join(r, "metrics.json"))) for r in runs]
 # held probe at all, the latest probe alone is used.
 held = [m for m in ms if m.get("req_per_iter_basis", "held") == "held"]
 ms = held or ms[-1:]
+for m in ms:
+    if m.get("req_unsized_kinds"): print(f"warning: {m['run']}: no finished journey to size {', '.join(m['req_unsized_kinds'])}", file=sys.stderr)
 cal = {}
 for b in {b for m in ms for b in m["req_per_iter"]}:
     pooled = [m["req_iter_counts"][b] for m in ms if b in (m.get("req_iter_counts") or {})]
