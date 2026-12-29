@@ -16,6 +16,7 @@ protocol:
   # total request rates (req/s). Probe finds the knee; the measured ladder is 3 steps around it.
   probe_ladder: [2, 4, 8, 16, 32, 64, 128, 256]   # smoke showed knees of 5-20 req/s on tier A, so the probe starts low
   probe_plateau_s: 60
+  calibration_min_journeys: 100   # per bucket of variable-length journeys, pooled over probes
 slo: { p95_ms: 500, p99_ms: 1500, true_fail_pct: 0.5, dropped_pct: 1.0 }
 mix:                     # share of total requests, must sum to 1.00
   browse: 0.58

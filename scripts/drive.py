@@ -20,12 +20,38 @@ def sh(env, *args):
     print("+", " ".join(args), flush=True)
     return subprocess.call(list(args), env={**os.environ, **env}, cwd=ROOT)
 
-def probe(e, tier, mode, rid=None):
-    P = CFG["protocol"]; lad = ",".join(str(x) for x in P["probe_ladder"])
+def probe(e, tier, mode, rid=None, ladder=None, plateau=None):
+    P = CFG["protocol"]; lad = ",".join(str(x) for x in (ladder or P["probe_ladder"]))
     rid = rid or f"probe-{e}-{tier}-{mode}"
-    sh({"LADDER": lad, "PLATEAU_S": str(P["probe_plateau_s"]), "WARMUP_S": "30", "RUN_ID": rid, "RESULTS": os.path.join(ROOT, "results", "_probes")},
+    sh({"LADDER": lad, "PLATEAU_S": str(plateau or P["probe_plateau_s"]), "WARMUP_S": "30", "RUN_ID": rid, "RESULTS": os.path.join(ROOT, "results", "_probes")},
        "bash", "scripts/run.sh", e, tier, mode, "0", "funnel")
     return os.path.join(ROOT, "results", "_probes", rid)
+
+def short_of_journeys(cal, rate):
+    """Seconds one plateau at `rate` req/s needs to give every variable-length bucket its minimum journeys (0: all have it).
+    A journey's length varies, so a ratio from a few dozen journeys can be far off (Cartwright: 3.59 from 39, against 4.4)."""
+    need = 0
+    for b in ("browse", "cart", "checkout", "auth"):
+        short = CFG["protocol"]["calibration_min_journeys"] - cal.get("_journeys", {}).get(b, 0)
+        if short > 0 and cal.get(b, 0) > 1.5:
+            need = max(need, short * cal[b] / (CFG["mix"][b] * rate))
+    return int(need * 1.1) + 1 if need else 0
+
+def size_calibration(e, tier, mode, done, rate):
+    """Pools the probes, then adds long plateaus at a rate the engine holds until every bucket has enough journeys."""
+    path = os.path.join(ROOT, "engines", e, "calibration.json")
+    for i in range(4):
+        if sh({}, "python3", "scripts/calibrate.py", *done, e): sys.exit(f"calibration failed for {e}")
+        need = short_of_journeys(json.load(open(path)), rate)
+        if not need: return
+        if i == 3: break
+        d = probe(e, tier, mode, f"probe-{e}-{tier}-{mode}-size{i}", ladder=[rate],
+                  plateau=max(CFG["protocol"]["probe_plateau_s"], min(need, 1800)))   # never shorter than the ramp
+        m = json.load(open(os.path.join(d, "metrics.json")))
+        bad = [r for r in m.get("invalid_reasons") or [] if not r.startswith(("calibration drift", "realized mix off"))]
+        if bad: sys.exit(f"sizing probe for {e} is invalid: {bad} ({d})")
+        done.append(d)
+    sys.exit(f"calibration for {e} still has too few journeys: {json.load(open(path))['_journeys']}")
 
 def calibrated_ladder(e, tier, mode):
     """Probe once to measure requests per iteration, write calibration.json, probe again with it (repeating while it drifts), and take the measured
@@ -53,6 +79,7 @@ def calibrated_ladder(e, tier, mode):
     k = m.get("knee_offered_rps") or P["probe_ladder"][0] / 2
     # measured ladder: the step below the probe knee, the knee, and the next step up (each a full plateau)
     ladder = [round(k * 0.75, 1), round(k, 1), round(k * 1.5, 1)]
+    size_calibration(e, tier, mode, done + [d2], ladder[0])
     json.dump({"probe_run": os.path.basename(d2), "probe_knee": k, "ladder": ladder},
               open(os.path.join(ROOT, "engines", e, f"probe-{tier}-{mode}.json"), "w"), indent=1)
     return ladder

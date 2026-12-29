@@ -35,6 +35,35 @@ def make_run(root, name, step_lat, step_drop=(0, 0), exit_code=0, mix=None, engi
               open(os.path.join(d, "orders.json"), "w"))
     return d
 
+def calib_ns():
+    """calibrate.py's and drive.py's functions, without running their command lines."""
+    ns = {"__file__": os.path.join(os.path.dirname(__file__), "..", "scripts", "calibrate.py")}
+    exec(open(ns["__file__"]).read().split("*runs, engine")[0], ns)
+    return ns
+
+def make_probe(root, ok_pct, kills=()):
+    d = os.path.join(root, f"p{ok_pct}-{len(os.listdir(root))}"); os.makedirs(d)
+    json.dump({"stages": [{"passes_slo": True, "end": 100, "aggregate": {"ok_pct": ok_pct}}]}, open(os.path.join(d, "metrics.json"), "w"))
+    open(os.path.join(d, "stats.csv"), "w").write("ts,unit,role,cpu_ns,mem_bytes,rss_bytes,oom_kill\n" + "".join(f"{t},s,app,0,0,0,{n}\n" for t, n in ((1, 0),) + tuple(kills)))
+    return d
+
+class Calibration(unittest.TestCase):
+    def setUp(self): self.root = tempfile.mkdtemp()
+    def tearDown(self): shutil.rmtree(self.root)
+    def test_refuses_a_dead_or_killed_engine(self):
+        no = calib_ns()["refusal"]
+        self.assertIsNone(no(make_probe(self.root, 99.0)))
+        self.assertIn("not answering", no(make_probe(self.root, 0.0)))
+        self.assertIn("OOM", no(make_probe(self.root, 99.0, kills=((50, 1),))))
+        self.assertIsNone(no(make_probe(self.root, 99.0, kills=((500, 1),))))   # past the measured steps: overload
+    def test_sizing_asks_for_more_journeys(self):
+        import drive
+        cal = {"browse": 6.0, "cart": 4.0, "checkout": 1.0, "auth": 4.3, "_journeys": {"browse": 300, "cart": 100, "checkout": 2, "auth": 39}}
+        need = drive.short_of_journeys(cal, 24.0)     # only auth is short: checkout's journeys are one request each
+        self.assertAlmostEqual(need, 61 * 4.3 / (0.05 * 24) * 1.1, delta=2)
+        cal["_journeys"]["auth"] = 100
+        self.assertEqual(drive.short_of_journeys(cal, 24.0), 0)
+
 class T(unittest.TestCase):
     def setUp(self): self.root = tempfile.mkdtemp()
     def tearDown(self): shutil.rmtree(self.root)
