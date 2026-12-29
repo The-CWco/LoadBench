@@ -12,7 +12,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        engine: [vendure]
+        engine: [medusa]
     runs-on: ubuntu-latest
     timeout-minutes: 355
     steps:
