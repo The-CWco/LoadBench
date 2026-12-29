@@ -84,10 +84,11 @@ const A = {
     return r.ok ? { cart } : null;
   },
   applyCoupon: (c, cart, code, s) => (gql('checkout_internal', 'mutation P($id: ID!, $c: String!) { checkoutAddPromoCode(id: $id, promoCode: $c) { checkout { id } errors { field code } } }', { id: cart.id, c: code }, { headers: auth(s), expect: ['body'] }).ok ? { cart } : null),
-  // the payment app creates the gateway intent server-side and returns its id in `data`
+  // the payment app creates the gateway intent server-side and returns its id in `data`. One idempotency key per cart, as
+  // the other adapters send: without it Saleor mints a new one per call, so a double submit is two separate payments.
   checkout: (c, cart, s) => {
-    const r = gql('checkout_internal', 'mutation T($id: ID!, $g: PaymentGatewayToInitialize!) { transactionInitialize(id: $id, paymentGateway: $g) { transaction { id } transactionEvent { type } data errors { field code message } } }',
-      { id: cart.id, g: { id: 'bench.payments', data: {} } }, { headers: auth(s), expect: ['body'], refusal: REFUSED });
+    const r = gql('checkout_internal', 'mutation T($id: ID!, $g: PaymentGatewayToInitialize!, $k: String!) { transactionInitialize(id: $id, paymentGateway: $g, idempotencyKey: $k) { transaction { id } transactionEvent { type } data errors { field code message } } }',
+      { id: cart.id, g: { id: 'bench.payments', data: {} }, k: `bench-${cart.id}` }, { headers: auth(s), expect: ['body'], refusal: REFUSED });
     const t = d(r, 'transactionInitialize');
     return r.ok && t.transaction && t.data && t.data.intentId ? { intentId: t.data.intentId, tx: t.transaction.id } : null;
   },
