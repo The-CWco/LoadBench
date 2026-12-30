@@ -4,6 +4,7 @@ dataset: { seed: 42, scale: 1.0 }
 tiers:
   a: { sut_cpus: 2, sut_mem_mb: 2048, label: "Tier A: 2 vCPU / 2 GB" }
   b: { sut_cpus: 4, sut_mem_mb: 8192, label: "Tier B: 4 vCPU / 8 GB" }
+  c: { sut_cpus: 2, sut_mem_mb: 4096, label: "Tier C: 2 vCPU / 4 GB" }
 loadgen: { cpus: 4, mem_mb: 8192, max_vus: 2000, client_timeout_s: 10 }
 gateway: { cpus: 1, mem_mb: 1024, profile: spec, fault_rate: 0.03, seed: 42 }
 protocol:
