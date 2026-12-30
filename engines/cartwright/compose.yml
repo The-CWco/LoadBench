@@ -62,7 +62,7 @@ services:
     command: ["redis-server", "--save", "", "--appendonly", "no", "--bind", "127.0.0.1", "--port", "6379"]
     healthcheck: { test: ["CMD", "redis-cli", "ping"], interval: 2s, retries: 30 }
   web:
-    image: local/cartwright-bench:66d1a46
+    image: local/cartwright-bench:e4fdbf7
     pull_policy: never
     network_mode: host
     cgroup_parent: ${SUT_CGROUP:-}
@@ -71,7 +71,7 @@ services:
     depends_on: { db: { condition: service_healthy }, redis: { condition: service_healthy } }
     volumes: ["${DATASET_DIR:-../../dataset/.generated}:/bench-data:ro"]
   worker:
-    image: local/cartwright-bench:66d1a46
+    image: local/cartwright-bench:e4fdbf7
     pull_policy: never
     network_mode: host
     cgroup_parent: ${SUT_CGROUP:-}
@@ -80,7 +80,7 @@ services:
     command: ["celery", "-A", "config", "worker", "-l", "info"]
     depends_on: { db: { condition: service_healthy }, redis: { condition: service_healthy } }
   beat:
-    image: local/cartwright-bench:66d1a46
+    image: local/cartwright-bench:e4fdbf7
     pull_policy: never
     network_mode: host
     cgroup_parent: ${SUT_CGROUP:-}
