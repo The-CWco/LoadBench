@@ -1,4 +1,5 @@
 // Saleor 3.23 adapter (GraphQL). One request per method, so calibration stays near 1.
+import exec from 'k6/execution';
 import { call, H, uid } from '../../k6/lib/core.js';
 const STATES = { MH: 'Maharashtra', KA: 'Karnataka', TN: 'Tamil Nadu', TG: 'Telangana', DL: 'Delhi', WB: 'West Bengal', GJ: 'Gujarat' };
 const ch = () => H().extra.channel;
@@ -7,6 +8,23 @@ function gql(cls, query, variables, opts = {}) {
   return call('POST', '/graphql/', { query, variables }, { cls, ...opts });
 }
 // a GraphQL error or a mutation's errors[] on a 200 is an application error
+// Saleor's business refusals: insufficient stock, a voucher no longer applicable, and the second of two identical
+// submits finding the checkout already turned into an order (NOT_FOUND on a checkout id the shopper held). Any other
+// error, an unpaid checkout included, is not a lost race
+// Saleor reports its own failures with HTTP 200 too: an "Internal Server Error" (a database OperationalError under the
+// race), and CHECKOUT_NOT_FULLY_PAID from checkoutComplete in the same request whose transactionProcess just returned
+// CHARGE_SUCCESS (the funnel's one-at-a-time checkouts complete; these come from the race waves). Both are the engine's answer at
+// the race, so they count as engine errors, not as attempts that never raced
+const REFUSED = (res, j, be) => {
+  const b = String(res.body);
+  if (/Internal Server Error|OperationalError|CHECKOUT_NOT_FULLY_PAID/.test(b)) return 'engine';
+  if (/INSUFFICIENT_STOCK|VOUCHER_NOT_APPLICABLE|PROMO_CODE|INVALID_VOUCHER/.test(b)) return true;
+  // NOT_FOUND on the checkout id is the checkout already turned into an order by the other tab of a double submit;
+  // in any other scenario it is a wrong or lost checkout id, which must stay an error
+  let sc = ''; try { sc = exec.scenario.name; } catch (e) { /* setup */ }
+  const errs = Object.values((j && j.data) || {}).flatMap((v) => (v && v.errors) || []);
+  return sc === 'double_submit' && errs.some((e) => e.code === 'NOT_FOUND' && (!e.field || /^(id|checkoutId|token)$/.test(e.field)));
+};
 function bodyError(j) {
   if (!j) return null;
   if (j.errors && j.errors.length) return j.errors[0].message || 'graphql error';
@@ -69,14 +87,14 @@ const A = {
   // the payment app creates the gateway intent server-side and returns its id in `data`
   checkout: (c, cart, s) => {
     const r = gql('checkout_internal', 'mutation T($id: ID!, $g: PaymentGatewayToInitialize!) { transactionInitialize(id: $id, paymentGateway: $g) { transaction { id } transactionEvent { type } data errors { field code message } } }',
-      { id: cart.id, g: { id: 'bench.payments', data: {} } }, { headers: auth(s), expect: ['body'] });
+      { id: cart.id, g: { id: 'bench.payments', data: {} } }, { headers: auth(s), expect: ['body'], refusal: REFUSED });
     const t = d(r, 'transactionInitialize');
     return r.ok && t.transaction && t.data && t.data.intentId ? { intentId: t.data.intentId, tx: t.transaction.id } : null;
   },
   // after the shopper's confirm: Saleor asks the app for the intent's state, then completes the checkout (one request, run in order)
   afterConfirm: (c, cart, pay, confirm, s) => {
     const r = gql('checkout_internal', 'mutation F($tx: ID!, $id: ID!) { transactionProcess(id: $tx) { transactionEvent { type } errors { code } } checkoutComplete(id: $id) { order { id number total { gross { amount } } } errors { field code } } }',
-      { tx: pay.tx, id: cart.id }, { headers: auth(s), expect: ['body'] });
+      { tx: pay.tx, id: cart.id }, { headers: auth(s), expect: ['body'], refusal: REFUSED });
     const o = d(r, 'checkoutComplete'); return o && o.order ? { orderRef: o.order.id } : null;
   },
   adminLogin: () => {

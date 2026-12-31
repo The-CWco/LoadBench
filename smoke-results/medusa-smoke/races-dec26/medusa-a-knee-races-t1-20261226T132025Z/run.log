@@ -1,0 +1,14 @@
+[13:20:25] run medusa-a-knee-races-t1-20261226T132025Z topology=cgroup ladder= plateau=300 warmup=120
+cgroup bench-sut cpus=0-1 quota=200000us mem=2147483648
+cgroup bench-gw cpus=2 quota=100000us mem=1073741824
+cgroup bench-gen cpus=3-3 quota=100000us mem=8589934592
+[13:20:25] restore snapshot
+[13:20:31] up
+[13:20:46] gateway + edge
+{"rtt_ms": {"n": 300, "p50": 0.099, "p95": 0.14, "max": 2.162}, "clock_skew_ms": {}}
+[13:20:50] idle 15s
+[13:21:05] k6 races
+[13:36:10] k6 exit 0
+[13:36:10] cooldown 60s
+{"run": "medusa-a-knee-races-t1-20261226T132025Z", "valid": true, "invalid_reasons": []}
+[13:40:28] done /home/claude/cartwright-benchmarks/results/medusa-a-knee-races-t1-20261226T132025Z

@@ -56,6 +56,21 @@ export function bindAdapter(a) { _adapter = a; }
 let _bucket = 'none';
 export function setBucket(b) { _bucket = b; }
 
+// trail: the engine answers of one race attempt, so a loss can be told from an attempt that never raced
+let _trail = null;
+export function trailStart() { _trail = []; }
+export function trailTake() { const t = _trail || []; _trail = null; return t; }
+// a cart prepared in setup() lives in setup's cookie jar; the VUs that race it need that jar's cookies (session carts)
+export function jarSnapshot() {
+  const c = http.cookieJar().cookiesForURL(BASE + '/'); const out = {};
+  for (const k of Object.keys(c)) out[k] = c[k][0];
+  return out;
+}
+export function jarRestore(snap) {
+  const j = http.cookieJar(); j.clear(BASE);
+  for (const [k, v] of Object.entries(snap || {})) j.set(BASE, k, v, { path: '/' });
+}
+
 // call(): every engine request goes through here. opts: {cls, svc, headers, expect, json(bool), bucket}
 export function call(method, url, body, opts = {}) {
   const bucket = opts.bucket || _bucket, svc = opts.svc || 'internal', cls = opts.cls || 'unknown';
@@ -66,9 +81,17 @@ export function call(method, url, body, opts = {}) {
   let json = null;
   if (res.body && opts.json !== false) { try { json = JSON.parse(res.body); } catch (e) { json = null; } }
   const be = _adapter && _adapter.bodyError && json ? _adapter.bodyError(json, res) : null;
-  const outcome = classify({ status: res.status, errorCode: res.error_code, headers: res.headers, body: res.body }, { bucket, expect: opts.expect || [], bodyError: be });
+  let refused = false;   // true only when opts.refusal declared this answer a business refusal (races.js: a lost race)
+  let outcome = classify({ status: res.status, errorCode: res.error_code, headers: res.headers, body: res.body }, { bucket, expect: opts.expect || [], bodyError: be });
+  // opts.refusal(res, json, bodyError): a 4xx, or an error in a 200 body (GraphQL), that the adapter recognises by its
+  // code or message as a business refusal (out of stock, coupon used up), or returns 'engine' for an engine failure that
+  // GraphQL reports with HTTP 200 (an internal server error). A status or "there is an error" alone cannot
+  // tell it from a malformed request or a lost session, which must stay an error (races.js counts it as never raced).
+  if (opts.refusal && outcome !== 'shed' && ((res.status >= 400 && res.status < 500) || (be && res.status < 400)))
+    { const v = opts.refusal(res, json, be); outcome = v === 'engine' ? 'fail' : v ? 'rejected' : 'fail_4xx'; refused = v === true; }   // 'engine': the engine failed (a GraphQL internal error on a 200)
   const t = { bucket, cls, svc, outcome };
   outcomes.add(1, t); _jn += 1;
+  if (_trail && svc === 'internal') _trail.push({ cls, status: res.status, outcome, refused, path: __ENV.DEBUG ? `${method} ${url.split('?')[0]}` : undefined, body: __ENV.DEBUG ? String(res.body).slice(0, 300) : undefined });
   latency.add(res.timings.duration, t);
   if (outcome !== 'ok' && __ENV.DEBUG) console.warn(`[${outcome}] ${cls} ${method} ${url} -> ${res.status} ${String(res.body).slice(0, 300)}`);
   return { res, json, outcome, ok: outcome === 'ok', bodyError: be };
@@ -85,5 +108,7 @@ export function zipfSampler(n, s) {
   return () => { const u = rnd() * t; let lo = 0, hi = n - 1; while (lo < hi) { const m = (lo + hi) >> 1; if (cum[m] < u) lo = m + 1; else hi = m; } return lo; };
 }
 // 10.64.0.0/12 pool: one stable address per VU, so per-IP limits see many shoppers, as in production
-export function xff() { const v = (__VU || 1) * 7919; return `10.${64 + ((v >> 16) & 15)}.${(v >> 8) & 255}.${(v & 255) || 1}`; }
+let _xff = null;
+export function setXff(a) { _xff = a; }   // a race cart keeps the address of the shopper who built it (races.js)
+export function xff() { if (_xff) return _xff; const v = (__VU || 1) * 7919; return `10.${64 + ((v >> 16) & 15)}.${(v >> 8) & 255}.${(v & 255) || 1}`; }
 export function uid() { return `${__VU}-${typeof __ITER === "undefined" ? "s" : __ITER}-${Date.now()}-${Math.floor(rnd() * 1e9)}`; }

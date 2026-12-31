@@ -1,0 +1,40 @@
+{
+ "run": "vendure-a-knee-races-t1-20261226T190823Z",
+ "ladder": [],
+ "buckets": "all",
+ "engine": "vendure",
+ "tier": "a",
+ "mode": "knee",
+ "trial": 1,
+ "suite": "races",
+ "valid": true,
+ "invalid_reasons": [],
+ "k6_exit": 0,
+ "races": {
+  "double_capture:done": 50,
+  "double_submit:adapter_error": 3,
+  "double_submit:lost": 40,
+  "double_submit:won": 57,
+  "last_units:lost": 6,
+  "last_units:won": 194,
+  "restock_vs_buy:lost": 3,
+  "restock_vs_buy:restocked": 1,
+  "restock_vs_buy:won": 57,
+  "single_use_coupon:won": 100
+ },
+ "race_errors": {
+  "double_submit: checkout_internal 200": 3
+ },
+ "invariants": {
+  "negative_stock_rows": 0,
+  "oversold_units": 245,
+  "duplicate_captures": 0,
+  "coupon_overburns": 1,
+  "orphan_reservations": 0,
+  "ledger_mismatch_rows": 4,
+  "duplicate_orders_per_cart": 0,
+  "info_orders_total": 2960,
+  "info_settled_payments": 460,
+  "info_orders_waiting_for_payment": 0
+ }
+}

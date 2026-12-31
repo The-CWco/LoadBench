@@ -5,6 +5,10 @@ const X = () => H().extra;
 const auth = (s) => (s && s.token ? { Authorization: `Bearer ${s.token}` } : {});
 const opt = (cls, s, more = {}) => ({ cls, headers: auth(s), ...more });
 // EverShop answers a refused call with {"error": {...}} and a GraphQL error with "errors" (and an HTTP 500 for a resolver error)
+// EverShop's business refusals at checkout: an item out of stock or short of the quantity, a coupon past its usage
+// limit, and "Invalid cart" (404) for the second of two identical submits, once the first turned the cart into an order.
+// EverShop answers a cart that fails validation at checkout with 500 ("Cart has errors"): that stays an engine error
+const REFUSED = (res, j, be) => /stock|quantity|coupon|usage|limit|Invalid cart/i.test(be || String(res.body));
 function bodyError(j) {
   if (!j) return null;
   if (j.errors && j.errors.length) return j.errors[0].message || 'graphql error';
@@ -92,14 +96,14 @@ const A = {
   // same call. Then the extension creates the gateway intent from the order's own total.
   checkout: (c, cart, s) => {
     const r = call('POST', `/api/carts/${cart.id}/checkout`, { cart_id: cart.id, paymentMethod: 'bench_gateway', customer: { email: cart.email || 'customer@bench.example' } },
-      opt('checkout_internal', s, { expect: ['body'] }));
+      opt('checkout_internal', s, { expect: ['body'], refusal: REFUSED }));
     const o = d(r); if (!r.ok || !o || !o.uuid) return null;
     const i = call('POST', '/api/bench/payment-intents', { order_id: o.uuid }, opt('checkout_internal', s));
     const it = d(i); return i.ok && it && it.intentId ? { intentId: it.intentId, orderUuid: o.uuid } : null;
   },
   // the shopper's return from the gateway: the extension reads the intent and pays the order (the webhook may have already)
   afterConfirm: (c, cart, pay, confirm, s) => {
-    const r = call('POST', '/api/bench/payment-confirm', { order_id: pay.orderUuid, intent_id: pay.intentId }, opt('checkout_internal', s, { expect: ['body'] }));
+    const r = call('POST', '/api/bench/payment-confirm', { order_id: pay.orderUuid, intent_id: pay.intentId }, opt('checkout_internal', s, { expect: ['body'], refusal: REFUSED }));
     const o = d(r); return o && o.payment_status === 'bench_captured' ? { orderRef: o.order_id } : null;
   },
   adminLogin: () => {

@@ -59,7 +59,7 @@ k6_run() {
   docker run --name bench-k6 --network host -u 0 $(cg_args "$GEN_CGROUP") -v "$ROOT:/bench:ro" -v "$d:/out" \
     -e BENCH_JSON=/out/run/bench.json -e HANDLES=/out/run/handles.json -e BASE_URL="${BASE_URL:-http://${SUT_HOST:-127.0.0.1}:8080}" \
     -e GATEWAY_URL="http://$GW_HOST:9099" -e LADDER="${LADDER:-}" -e PLATEAU_S="$PLATEAU_S" -e WARMUP_S="$WARMUP_S" -e RUN_ID="$RUN_ID" \
-    -e CALIBRATION="$( [ -f "$ROOT/engines/$E/calibration.json" ] && echo /bench/engines/$E/calibration.json )" -e RACE_GAP_S="${RACE_GAP_S:-}" -e MAX_VUS="${MAX_VUS:-}" -e BUCKETS="${BUCKETS:-}" -e ADMIN_OPS_PER_MIN="${ADMIN_OPS_PER_MIN:-}" -e DEBUG="${DEBUG:-}" -e SEED="$TRIAL" -e K6_NO_USAGE_REPORT=true \
+    -e CALIBRATION="$( [ -f "$ROOT/engines/$E/calibration.json" ] && echo /bench/engines/$E/calibration.json )" -e RACE_GAP_S="${RACE_GAP_S:-}" -e RACE_SETUP_S="${RACE_SETUP_S:-}" -e MAX_VUS="${MAX_VUS:-}" -e BUCKETS="${BUCKETS:-}" -e ADMIN_OPS_PER_MIN="${ADMIN_OPS_PER_MIN:-}" -e DEBUG="${DEBUG:-}" -e SEED="$TRIAL" -e K6_NO_USAGE_REPORT=true \
     grafana/k6:latest run --quiet --out json=/out/k6.json.gz --summary-export=/out/k6_summary.json /out/run/entry.js > "$d/logs/k6.log" 2>&1
 }
 db_catalog() {

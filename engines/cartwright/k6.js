@@ -19,7 +19,15 @@ const addr = (cu, email) => ({ full_name: `${cu.first_name} ${cu.last_name}`, ph
 let seq = 0;
 const key = (p) => `${p}-${__VU}-${Date.now()}-${++seq}`;
 const LIST = (q) => `${S}/products/?${q}`;
-const productOf = (id) => { const h = H(); return h.products.find((p) => String(p.id) === String(id)) || (h.race || []).find((p) => String(p.id) === String(id)); };
+// Cartwright's business refusals at checkout: 409 when an item is no longer available in the quantity, 400 with the
+// coupon's usage-limit message. Any other 4xx is an error (a wrong route, a lost session), not a lost race
+const REFUSED = (res) => res.status === 409 || (res.status === 400 && /usage limit|no longer available|out of stock|not enough stock/i.test(String(res.body)));
+// race items are not among the catalogue's products: handles.py keeps their products in race_products (race holds variants)
+const productOf = (id) => {
+  const h = H(); const p = h.products.find((x) => String(x.id) === String(id)) || (h.race_products || []).find((x) => String(x.id) === String(id));
+  if (!p) throw new Error(`cartwright adapter: no product ${id} in the handles`);
+  return p;
+};
 let admin = null;   // the staff token, shared by this VU's admin operations
 const adminCall = (method, path, body) => call(method, path, body, { cls: 'admin_bulk', headers: { Authorization: 'Bearer ' + admin } });
 
@@ -73,8 +81,11 @@ const AD = {
   // checkout makes the order from the session cart; the payment call makes the gateway intent from the order's own total
   checkout: (c, cart, s) => {
     const r = store('checkout_internal', 'POST', '/orders/checkout/', { ...addr(cart.cu, cart.email), shipping_method: X().shipping_method, payment_method: 'prepaid' },
-      s, { expect: ['body'], headers: { 'Idempotency-Key': cart.key } });
+      s, { expect: ['body'], headers: { 'Idempotency-Key': cart.key }, refusal: REFUSED });
     const o = r.json; if (!r.ok || !o || !o.id) return null;
+    // a resubmit of the same cart under the same Idempotency-Key replays the first order; the replay leaves out the guest
+    // order token, so only the first submission pays. The second shopper tab has the same order: no second order exists
+    if (!s && !o.guest_token) return { orderRef: String(o.id), replay: true };
     const g = o.guest_token ? { 'X-Guest-Order-Token': o.guest_token } : {};
     const p = store('checkout_internal', 'POST', '/orders/payment/', { order_id: o.id }, s, { expect: ['body'], headers: g });
     return p.ok && p.json && p.json.razorpay_order_id ? { intentId: p.json.razorpay_order_id, orderId: o.id, number: o.order_number, guest: g } : null;

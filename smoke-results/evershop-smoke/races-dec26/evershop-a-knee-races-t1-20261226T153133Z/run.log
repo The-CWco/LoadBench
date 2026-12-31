@@ -1,0 +1,14 @@
+[15:31:33] run evershop-a-knee-races-t1-20261226T153133Z topology=cgroup ladder= plateau=300 warmup=120
+cgroup bench-sut cpus=0-1 quota=200000us mem=2147483648
+cgroup bench-gw cpus=2 quota=100000us mem=1073741824
+cgroup bench-gen cpus=3-3 quota=100000us mem=8589934592
+[15:31:34] restore snapshot
+[15:31:38] up
+[15:31:44] gateway + edge
+{"rtt_ms": {"n": 300, "p50": 0.114, "p95": 0.151, "max": 3.267}, "clock_skew_ms": {}}
+[15:31:49] idle 15s
+[15:32:04] k6 races
+[15:43:16] k6 exit 0
+[15:43:16] cooldown 60s
+{"run": "evershop-a-knee-races-t1-20261226T153133Z", "valid": true, "invalid_reasons": []}
+[15:44:18] done /home/claude/cartwright-benchmarks/results/evershop-a-knee-races-t1-20261226T153133Z

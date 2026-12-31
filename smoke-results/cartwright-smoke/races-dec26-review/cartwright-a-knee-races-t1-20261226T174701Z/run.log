@@ -1,0 +1,14 @@
+[17:47:01] run cartwright-a-knee-races-t1-20261226T174701Z topology=cgroup ladder= plateau=300 warmup=120
+cgroup bench-sut cpus=0-1 quota=200000us mem=2147483648
+cgroup bench-gw cpus=2 quota=100000us mem=1073741824
+cgroup bench-gen cpus=3-3 quota=100000us mem=8589934592
+[17:47:02] restore snapshot
+[17:47:07] up
+[17:47:15] gateway + edge
+{"rtt_ms": {"n": 300, "p50": 0.112, "p95": 0.142, "max": 2.822}, "clock_skew_ms": {}}
+[17:47:20] idle 15s
+[17:47:35] k6 races
+[17:58:12] k6 exit 0
+[17:58:12] cooldown 60s
+{"run": "cartwright-a-knee-races-t1-20261226T174701Z", "valid": true, "invalid_reasons": []}
+[17:59:13] done /home/claude/cartwright-benchmarks/results/cartwright-a-knee-races-t1-20261226T174701Z

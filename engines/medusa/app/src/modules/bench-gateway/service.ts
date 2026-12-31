@@ -21,9 +21,23 @@ import type {
 type Options = { gatewayUrl?: string; webhookSecret?: string; publicUrl?: string; timeoutMs?: number }
 type Intent = { id: string; status: string; amount_minor: number; currency: string; client_secret?: string; metadata?: Record<string, unknown> }
 
+// Medusa hands amounts over in several forms: a number, a numeric string, a BigNumber (its .numeric getter), the same
+// BigNumber after a workflow step serialised it to a plain object ({ numeric_, raw_: { value, precision } }), a raw
+// value ({ value, precision }) or a bignumber.js instance. Refunds arrive as the serialised form.
+const amountOf = (v: unknown): unknown => {
+  if (v === null || typeof v !== "object") return v
+  const o = v as Record<string, any>
+  if ("numeric" in o && typeof o.numeric !== "object") return o.numeric
+  if (o.raw_ && o.raw_.value !== undefined) return o.raw_.value
+  if (o.value !== undefined) return o.value
+  if (o.numeric_ !== undefined) return o.numeric_
+  if (typeof o.toNumber === "function") return o.toNumber()
+  return v
+}
 const minor = (v: unknown) => {
-  const n = Number((v as { numeric?: unknown })?.numeric ?? v)
-  if (!Number.isFinite(n)) throw new MedusaError(MedusaError.Types.INVALID_DATA, `bad amount ${String(v)}`)
+  const a = amountOf(v)
+  const n = typeof a === "string" ? Number(a.trim()) : Number(a)
+  if (!Number.isFinite(n)) throw new MedusaError(MedusaError.Types.INVALID_DATA, `bad amount ${JSON.stringify(v)}`)
   return Math.round(n * 100)
 }
 
