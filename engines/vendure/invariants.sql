@@ -18,6 +18,9 @@ select json_build_object(
       when 'RELEASE' then -abs(m.quantity) when 'SALE' then -abs(m.quantity) else 0 end) from stock_movement m
       where m."productVariantId"=s."productVariantId" and m."stockLocationId"=s."stockLocationId"),0)),
  'duplicate_orders_per_cart',0,   -- the cart is the order in Vendure: one row, so a second order per cart cannot exist (see payments above)
+ 'info_oversold',(select coalesce(json_agg(y),'[]') from (select s."productVariantId" variant, s."stockOnHand" on_hand, s."stockAllocated" allocated, x.held from stock_level s join (
+      select l."productVariantId" v, sum(l.quantity) held from order_line l join "order" o on o.id=l."orderId"
+      where o.state in ('PaymentAuthorized','PaymentSettled','PartiallyShipped') group by 1) x on x.v=s."productVariantId" where x.held>s."stockOnHand" limit 20) y),
  'info_orders_total',(select count(*) from "order" where active=false),
  'info_settled_payments',(select count(*) from payment where state='Settled'),
  'info_orders_waiting_for_payment',(select count(*) from "order" where state='ArrangingPayment'));

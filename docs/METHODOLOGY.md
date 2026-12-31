@@ -72,7 +72,8 @@ the fuzz leak count, or the test fails.
 - Saleor's, Medusa's, Vendure's, EverShop's and WooCommerce's adapters are built and smoke-tested.
 - VM topology has not run yet. Its gates (RTT p95 ≤ 1 ms, clock skew ≤ 50 ms) are wired, and reports carry a
   "harness validity check, not for publication" banner until a reviewed `vm-validation.json` is committed after a reviewed
-  VM campaign passes every gate. The first VM campaign is that check, not a publishable result.
+  VM campaign passes every gate. Runs in cgroup mode (one host) are instead labelled "single-host run": they compare engines
+  on the same machine and are not production capacity figures.
 - Tier B in cgroup mode needs 6+ cores (4 SUT + 1 loadgen + 1 gateway).
 
 
@@ -162,3 +163,12 @@ the fuzz leak count, or the test fails.
   pooled. With that, the smoke Saleor probe loop converged at the first recalibration (calibrated probe valid, knee
   16 req/s offered). Saleor's, Medusa's, Vendure's and EverShop's committed calibrations predate the Dec 25 browse change
   (browse about 1.0): the first probe of a campaign runs with them and re-calibrates.
+
+## Dec 31 changes
+- **Races wait for answers.** Race requests time out after `loadgen.race_timeout_s` (120 s; the load test keeps 10 s) and
+  the edge proxy waits longer still: with 10 s, most engines on 2 vCPU gave no answer to 100-200 simultaneous checkouts, so
+  the rule under test was never reached. The report gives the median and slowest time from checkout to verdict.
+- **One shopper per racing cart.** Shoppers were picked at random, so two carts could belong to one shopper.
+- **Oversell evidence.** `invariants()` also names the oversold items (`info_oversold`).
+- **Images are pinned by digest**, the load generator included.
+- **Tier C** (2 vCPU / 4 GB) and per-engine settings: `docs/TUNING.md`.

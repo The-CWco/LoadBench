@@ -2,3 +2,4 @@
 tiers:
   a: { instance: "", monthly_usd: null, source_url: "", checked_on: "" }
   b: { instance: "", monthly_usd: null, source_url: "", checked_on: "" }
+  c: { instance: "", monthly_usd: null, source_url: "", checked_on: "" }

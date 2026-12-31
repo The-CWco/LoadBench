@@ -1,7 +1,7 @@
 name: cartwright
 category: self-hosted headless commerce (Python/Django)
 status: adapter built; contract passes (62/62); one unreviewed smoke pass on smoke-scale data (Dec 25)
-version: "main at 66d1a46 (Dec 25, 2026)"
+version: "v1.0.0 (e4fdbf7, Dec 29, 2026)"
 stack: [python 3.15, django + drf, gunicorn gthread, celery worker + beat, postgres-17, redis-8]
 image: "Cartwright's own backend/Dockerfile at the pinned commit (app/SOURCE), unchanged; local/cartwright-bench adds the bench app (payment adapter, webhook bridge, seed commands) and selects bench.settings (Cartwright's config.settings plus that app)"
 api: "v1 REST: /api/v1/store (catalogue, session cart with CSRF, checkout with a required Idempotency-Key, payment, verify), /api/v1/account (customer JWTs; refresh token in an HttpOnly cookie), /api/v1/admin and the staff product write route (staff JWTs; staff sign-in needs a TOTP device, trusted once per run)"

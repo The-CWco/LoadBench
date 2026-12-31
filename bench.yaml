@@ -4,18 +4,21 @@ dataset: { seed: 42, scale: 1.0 }
 tiers:
   a: { sut_cpus: 2, sut_mem_mb: 2048, label: "Tier A: 2 vCPU / 2 GB" }
   b: { sut_cpus: 4, sut_mem_mb: 8192, label: "Tier B: 4 vCPU / 8 GB" }
-loadgen: { cpus: 4, mem_mb: 8192, max_vus: 2000, client_timeout_s: 10 }
+  c: { sut_cpus: 2, sut_mem_mb: 4096, label: "Tier C: 2 vCPU / 4 GB" }
+loadgen: { cpus: 4, mem_mb: 8192, max_vus: 2000, client_timeout_s: 10, race_timeout_s: 120 }
 gateway: { cpus: 1, mem_mb: 1024, profile: spec, fault_rate: 0.03, seed: 42 }
 protocol:
   warmup_s: 120          # unmeasured
   window_s: 900          # measured: 3 plateaus x 300 s
   plateau_s: 300
   ramp_s: 10             # excluded from plateau stats
+  race_gap_s: 450        # one race scenario's slot: every racing checkout must be able to finish inside it
   cooldown_s: 60         # backlog drain + webhook retry window
   trials: 3
   # total request rates (req/s). Probe finds the knee; the measured ladder is 3 steps around it.
   probe_ladder: [2, 4, 8, 16, 32, 64, 128, 256]   # smoke showed knees of 5-20 req/s on tier A, so the probe starts low
   probe_plateau_s: 60
+  calibration_min_journeys: 100   # per bucket of variable-length journeys, pooled over probes
 slo: { p95_ms: 500, p99_ms: 1500, true_fail_pct: 0.5, dropped_pct: 1.0 }
 mix:                     # share of total requests, must sum to 1.00
   browse: 0.58

@@ -35,6 +35,35 @@ def make_run(root, name, step_lat, step_drop=(0, 0), exit_code=0, mix=None, engi
               open(os.path.join(d, "orders.json"), "w"))
     return d
 
+def calib_ns():
+    """calibrate.py's and drive.py's functions, without running their command lines."""
+    ns = {"__file__": os.path.join(os.path.dirname(__file__), "..", "scripts", "calibrate.py")}
+    exec(open(ns["__file__"]).read().split("*runs, engine")[0], ns)
+    return ns
+
+def make_probe(root, ok_pct, kills=()):
+    d = os.path.join(root, f"p{ok_pct}-{len(os.listdir(root))}"); os.makedirs(d)
+    json.dump({"stages": [{"passes_slo": True, "end": 100, "aggregate": {"ok_pct": ok_pct}}]}, open(os.path.join(d, "metrics.json"), "w"))
+    open(os.path.join(d, "stats.csv"), "w").write("ts,unit,role,cpu_ns,mem_bytes,rss_bytes,oom_kill\n" + "".join(f"{t},s,app,0,0,0,{n}\n" for t, n in ((1, 0),) + tuple(kills)))
+    return d
+
+class Calibration(unittest.TestCase):
+    def setUp(self): self.root = tempfile.mkdtemp()
+    def tearDown(self): shutil.rmtree(self.root)
+    def test_refuses_a_dead_or_killed_engine(self):
+        no = calib_ns()["refusal"]
+        self.assertIsNone(no(make_probe(self.root, 99.0)))
+        self.assertIn("not answering", no(make_probe(self.root, 0.0)))
+        self.assertIn("OOM", no(make_probe(self.root, 99.0, kills=((50, 1),))))
+        self.assertIsNone(no(make_probe(self.root, 99.0, kills=((500, 1),))))   # past the measured steps: overload
+    def test_sizing_asks_for_more_journeys(self):
+        import drive
+        cal = {"browse": 6.0, "cart": 4.0, "checkout": 1.0, "auth": 4.3, "_journeys": {"browse": 300, "cart": 100, "checkout": 2, "auth": 39}}
+        need = drive.short_of_journeys(cal, 24.0)     # only auth is short: checkout's journeys are one request each
+        self.assertAlmostEqual(need, 61 * 4.3 / (0.05 * 24) * 1.1, delta=2)
+        cal["_journeys"]["auth"] = 100
+        self.assertEqual(drive.short_of_journeys(cal, 24.0), 0)
+
 class T(unittest.TestCase):
     def setUp(self): self.root = tempfile.mkdtemp()
     def tearDown(self): shutil.rmtree(self.root)
@@ -50,6 +79,41 @@ class T(unittest.TestCase):
     def test_k6_exit(self):
         self.assertTrue(report.run(make_run(self.root, "r3", (100, 100), exit_code=99))["valid"])
         self.assertFalse(report.run(make_run(self.root, "r4", (100, 100), exit_code=107))["valid"])
+    def test_at_a_glance(self):
+        make_run(self.root, "g1", (100, 900)); make_run(self.root, "g2", (100, 100), engine="y")
+        for n in ("g1", "g2"): report.run(os.path.join(self.root, n))
+        out = os.path.join(self.root, "_out"); T = report.aggregate(self.root, out)
+        x, y = T["G"]["engines"]
+        self.assertEqual((x["held_rps"], x["lower_bound"], x["why"]), (10, False, "p95 at 20"))
+        self.assertEqual((y["held_rps"], y["lower_bound"]), (20, True))     # top step tried: the limit is unknown
+        md = open(os.path.join(out, "REPORT.md")).read()
+        self.assertIn("\u2265 20", md); self.assertIn("load_x_a_knee_all_10-20_p95-500.svg", md)
+        import xml.dom.minidom
+        for f in report.report_views.charts(T["G"]): xml.dom.minidom.parse(os.path.join(out, f))
+    def test_race_cells_show_unanswered_attempts(self):
+        run = {"run": "r", "engine": "x", "tier": "a", "races": {"last_units:won": 0, "last_units:engine_error": 4},
+               "invariants": {"oversold_units": 2}}
+        run["races"].update({"double_submit:won": 1, "double_submit:adapter_error": 3})
+        row = report.report_views.race_row(run, {"last_units": {"vus": 4, "stock": 2}, "double_submit": {"vus": 2}})
+        self.assertEqual(row["outcomes"][:3], ["0 won of 2 in stock, 4 errors or timeouts", None, "1 accepted, 3 never raced"])
+        self.assertEqual(row["broken"][0], "**2**")
+    def test_views_use_each_runs_slo_and_every_trials_reason(self):
+        make_run(self.root, "s1", (100, 900)); make_run(self.root, "s2", (100, 100), step_drop=(0, 500), trial=2)
+        for n in ("s1", "s2"): report.run(os.path.join(self.root, n))
+        row, = report.aggregate(self.root, os.path.join(self.root, "_o"))["G"]["engines"]
+        self.assertEqual(row["why"], "p95, failures, drops at 20")
+        p = os.path.join(self.root, "s2", "manifest.json"); man = json.load(open(p))
+        man["bench"] = {**CFG, "slo": {**CFG["slo"], "p95_ms": 50}}; json.dump(man, open(p, "w"))
+        report.run(os.path.join(self.root, "s2"))
+        out = os.path.join(self.root, "_o2"); rows = report.aggregate(self.root, out)["G"]["engines"]
+        self.assertEqual(sorted(r["slo"]["p95_ms"] for r in rows), [50, 500])
+    def test_manifest_names_cannot_inject_markup(self):
+        make_run(self.root, "h1", (100, 100), engine="</text><script>a|b"); report.run(os.path.join(self.root, "h1"))
+        out = os.path.join(self.root, "_o"); T = report.aggregate(self.root, out)
+        import xml.dom.minidom
+        for f, svg in report.report_views.charts(T["G"]).items():
+            self.assertNotIn("<script", svg); self.assertNotIn("/", f); xml.dom.minidom.parseString(svg)
+        self.assertNotIn("<script", "\n".join(report.report_views.markdown(T["G"])))
     def test_mix_gate(self):
         bad = dict(CFG["mix"]); bad["browse"] = 0.70; bad["cart"] = 0.07
         m = report.run(make_run(self.root, "r5", (100, 100), mix=bad))

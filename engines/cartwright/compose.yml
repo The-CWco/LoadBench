@@ -48,7 +48,7 @@ x-env: &env
   PROMETHEUS_MULTIPROC_DIR: /tmp/cartwright-metrics
 services:
   db:
-    image: postgres:17
+    image: postgres:17@sha256:00bac32e99d4924150fa2a55aa5ae7ef0cea493b04f9484af55219ca20152a57
     network_mode: host
     cgroup_parent: ${SUT_CGROUP:-}
     environment: { POSTGRES_USER: cartwright, POSTGRES_PASSWORD: "${CW_DB_PASSWORD:?}", POSTGRES_DB: cartwright }
@@ -62,7 +62,7 @@ services:
     command: ["redis-server", "--save", "", "--appendonly", "no", "--bind", "127.0.0.1", "--port", "6379"]
     healthcheck: { test: ["CMD", "redis-cli", "ping"], interval: 2s, retries: 30 }
   web:
-    image: local/cartwright-bench:66d1a46
+    image: local/cartwright-bench:e4fdbf7
     pull_policy: never
     network_mode: host
     cgroup_parent: ${SUT_CGROUP:-}
@@ -71,16 +71,17 @@ services:
     depends_on: { db: { condition: service_healthy }, redis: { condition: service_healthy } }
     volumes: ["${DATASET_DIR:-../../dataset/.generated}:/bench-data:ro"]
   worker:
-    image: local/cartwright-bench:66d1a46
+    image: local/cartwright-bench:e4fdbf7
     pull_policy: never
     network_mode: host
     cgroup_parent: ${SUT_CGROUP:-}
     environment: *env
     env_file: [{ path: .state/limits.env, required: false }]
-    command: ["celery", "-A", "config", "worker", "-l", "info"]
+    # tuned: one worker process per CPU of the tier, as Saleor's (Celery alone counts the host's CPUs, not the cpuset)
+    command: ["celery", "-A", "config", "worker", "-l", "info", "--concurrency=${SUT_CPUS:-2}"]
     depends_on: { db: { condition: service_healthy }, redis: { condition: service_healthy } }
   beat:
-    image: local/cartwright-bench:66d1a46
+    image: local/cartwright-bench:e4fdbf7
     pull_policy: never
     network_mode: host
     cgroup_parent: ${SUT_CGROUP:-}

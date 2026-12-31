@@ -294,7 +294,7 @@ WooCommerce 11.4.1 on WordPress 7.2 (PHP 8.3, Apache mod_php, MySQL 8.4, Action 
   wp-login.php and use the wp_rest nonce. Admin: WC REST v3 with an Application Password; the price batch is one variations
   batch per product.
 
-Cartwright main at 66d1a46 (Django 5 + DRF, gunicorn, PostgreSQL 17, Redis, Celery worker and beat)
+Cartwright v1.0.0 (e4fdbf7) (Django 5 + DRF, gunicorn, PostgreSQL 17, Redis, Celery worker and beat)
 - Run: Cartwright's own backend Dockerfile, built from the pinned commit, with a thin overlay (`bench` app: settings, one URL,
   the payment adapter and the seed commands). Production settings, DEBUG off; TLS redirect and secure cookies off because the
   edge speaks plain HTTP. Workers and admission control get the SUT's CPU count.

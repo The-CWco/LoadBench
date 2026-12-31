@@ -4,7 +4,7 @@ TOPO_SUT_CPUS=${TOPO_SUT_CPUS:-}; TOPO_GEN_CPUS=${TOPO_GEN_CPUS:-}; TOPO_GW_CPUS
 topology_prepare() {
   local tier=$1
   case "$TOPOLOGY" in
-    local) export SUT_CGROUP= GEN_CGROUP= GW_CGROUP= SUT_CPUS=$(nproc) ;;
+    local) export SUT_CGROUP= GEN_CGROUP= GW_CGROUP= SUT_CPUS=${SUT_CPUS:-$(nproc)} ;;
     cgroup)
       local cpus mem; cpus=$(cfg "d['tiers']['$tier']['sut_cpus']"); mem=$(cfg "d['tiers']['$tier']['sut_mem_mb']")
       local n; n=$(nproc)
@@ -49,7 +49,7 @@ edge_start() {
   rm -rf "$D/run/edge"; python3 "$ROOT/scripts/render_edge.py" "$m" "$D/run/edge" > /dev/null
   sut_docker rm -f bench-edge >/dev/null 2>&1 || true
   # shellcheck disable=SC2046
-  sut_docker run -d --name bench-edge --network host $(cg_args "$SUT_CGROUP") -v "$D/run/edge/conf.d:/etc/nginx/conf.d:ro" -v "$D/run/edge/bench:/etc/nginx/bench:ro" nginx:1.27-alpine >/dev/null
+  sut_docker run -d --name bench-edge --network host $(cg_args "$SUT_CGROUP") -v "$D/run/edge/conf.d:/etc/nginx/conf.d:ro" -v "$D/run/edge/bench:/etc/nginx/bench:ro" nginx:1.27-alpine@sha256:65645c7bb6a0661892a8b03b89d0743208a18dd2f3f17a54ef4b76fb8e2f2a10 >/dev/null
   for i in $(seq 20); do curl -sf -o /dev/null "http://127.0.0.1:8080/__edge_health" && return 0; sleep 0.5; done
 }
 k6_run() {
@@ -60,7 +60,7 @@ k6_run() {
     -e BENCH_JSON=/out/run/bench.json -e HANDLES=/out/run/handles.json -e BASE_URL="${BASE_URL:-http://${SUT_HOST:-127.0.0.1}:8080}" \
     -e GATEWAY_URL="http://$GW_HOST:9099" -e LADDER="${LADDER:-}" -e PLATEAU_S="$PLATEAU_S" -e WARMUP_S="$WARMUP_S" -e RUN_ID="$RUN_ID" \
     -e CALIBRATION="$( [ -f "$ROOT/engines/$E/calibration.json" ] && echo /bench/engines/$E/calibration.json )" -e RACE_GAP_S="${RACE_GAP_S:-}" -e RACE_SETUP_S="${RACE_SETUP_S:-}" -e MAX_VUS="${MAX_VUS:-}" -e BUCKETS="${BUCKETS:-}" -e ADMIN_OPS_PER_MIN="${ADMIN_OPS_PER_MIN:-}" -e DEBUG="${DEBUG:-}" -e SEED="$TRIAL" -e K6_NO_USAGE_REPORT=true \
-    grafana/k6:latest run --quiet --out json=/out/k6.json.gz --summary-export=/out/k6_summary.json /out/run/entry.js > "$d/logs/k6.log" 2>&1
+    grafana/k6:latest@sha256:3d8e5c7f1d53ec59408c2ffbd9943602a0985ffcbd4a2430ec00f3ffca89796e run --quiet --out json=/out/k6.json.gz --summary-export=/out/k6_summary.json /out/run/entry.js > "$d/logs/k6.log" 2>&1
 }
 # A SUT container the run took down (an OOM kill of the database) is started again before anything is read from the
 # engine: the loss is the engine's result (stats.csv, and listed in restarted.json), but the end-of-run invariants need the
@@ -73,6 +73,10 @@ revive_sut() {
     sut_docker start "$c" >/dev/null && back="$back $c"
   done
   [ -n "$back" ] || return 0
+  # a dead database leaves the app holding the memory that killed it: restart the app tier too, or it dies again
+  if python3 -c "import json,sys;r=json.loads(sys.argv[1]);sys.exit(0 if any(r.get(c)=='db' for c in sys.argv[2].split()) else 1)" "$(roles)" "$back"; then
+    for c in $(python3 -c "import json,sys;print(' '.join(k for k,v in json.loads(sys.argv[1]).items() if v in ('app','worker')))" "$(roles)"); do sut_docker restart "$c" >/dev/null || true; done
+  fi
   python3 -c "import json,sys;print(json.dumps(sys.argv[1].split()))" "$back" > "$D/restarted.json"
   for i in $(seq 90); do ready && return 0; sleep 2; done
   return 1

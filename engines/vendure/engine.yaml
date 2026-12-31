@@ -2,7 +2,7 @@ name: vendure
 category: self-hosted headless commerce (Node/TS/GraphQL)
 status: adapter built; contract passes (62/62); one unreviewed smoke pass on smoke-scale data (Dec 24)
 version: "3.6.0"
-stack: [node 22, typescript, nestjs, graphql, postgres-17]
+stack: [node 22, typescript, nestjs, graphql, postgres-17, redis-8 cache]
 api: GraphQL (shop-api, admin-api), bearer sessions in the vendure-auth-token header
 run:
   server: "node dist/index.js (one process; Vendure documents horizontal scaling by more instances behind a load balancer, not a cluster flag)"

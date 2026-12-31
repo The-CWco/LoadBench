@@ -119,7 +119,7 @@ import json, subprocess
 def dig(i):
     r = subprocess.run(["docker", "image", "inspect", "-f", "{{.Id}}", i], capture_output=True, text=True); return r.stdout.strip() or None
 print(json.dumps({"engine": "saleor", "version": "3.23.55", "build": "local image built from the 3.23.55 tag source",
-  "images": {i: dig(i) for i in ("local/saleor:3.23.55", "postgres:17", "redis:8-alpine", "node:22-alpine")}}))
+  "images": {i: dig(i) for i in ("local/saleor:3.23.55", "postgres:17@sha256:00bac32e99d4924150fa2a55aa5ae7ef0cea493b04f9484af55219ca20152a57", "redis:8-alpine@sha256:7c001f908c1ff6b7cb87fabf75dce17abea4de0f4a4a1e26d94a43a7c2a4ddb2", "node:22-alpine@sha256:83d923b3c7447fd998cbada9d918d67f64efc7375a104f4ce681f0e8cd496400")}}))
 PY
 }
 # Saleor's image is upstream's own Dockerfile at the 3.23.55 tag (ghcr.io images were unreachable when this was written;

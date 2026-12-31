@@ -2,7 +2,7 @@
 # pull.sh USER@HOST ENGINE [REPO_DIR_ON_HOST]: run from your machine. The host downloads the artifact straight from
 # GitHub through a short-lived signed URL, so no GitHub token is ever put on it.
 set -euo pipefail
-HOST=$1 E=$2 DIR=${3:-commerce-loadbench}; R=boredompeaks/cartwright-benchmarks
+HOST=$1 E=$2 DIR=${3:-commerce-loadbench}; R=The-CWco/LoadBench
 KEY=${SEED_KEY_FILE:-$HOME/.config/joy/seed_key}
 id=$(gh api "repos/$R/actions/artifacts?name=seed-$E&per_page=1" --jq '.artifacts[0].id')
 [ -n "$id" ] && [ "$id" != null ] || { echo "no artifact for $E" >&2; exit 1; }

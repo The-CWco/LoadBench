@@ -144,7 +144,7 @@ import json, subprocess, sys
 def dig(i):
     r = subprocess.run(["docker", "image", "inspect", "-f", "{{.Id}}", i], capture_output=True, text=True); return r.stdout.strip() or None
 print(json.dumps({"engine": "cartwright", "version": "main at " + sys.argv[3], "build": "engines/cartwright/app over Cartwright's own backend/Dockerfile at that commit",
-  "images": {i: dig(i) for i in (sys.argv[1], sys.argv[2], "postgres:17", "redis:8-alpine@sha256:7c001f908c1ff6b7cb87fabf75dce17abea4de0f4a4a1e26d94a43a7c2a4ddb2")}}))
+  "images": {i: dig(i) for i in (sys.argv[1], sys.argv[2], "postgres:17@sha256:00bac32e99d4924150fa2a55aa5ae7ef0cea493b04f9484af55219ca20152a57", "redis:8-alpine@sha256:7c001f908c1ff6b7cb87fabf75dce17abea4de0f4a4a1e26d94a43a7c2a4ddb2")}}))
 PY
 }
 # the base image is Cartwright's own Dockerfile at the pinned commit; CARTWRIGHT_BASE_IMAGE names one built elsewhere

@@ -117,7 +117,7 @@ import json, subprocess
 def dig(i):
     r = subprocess.run(["docker", "image", "inspect", "-f", "{{.Id}}", i], capture_output=True, text=True); return r.stdout.strip() or None
 print(json.dumps({"engine": "evershop", "version": "2.4.0", "build": "engines/evershop/app (official image pinned by digest, plus the payment extension)",
-  "images": {i: dig(i) for i in ("local/evershop-bench:2.4.0", "postgres:17")}}))
+  "images": {i: dig(i) for i in ("local/evershop-bench:2.4.0", "postgres:17@sha256:00bac32e99d4924150fa2a55aa5ae7ef0cea493b04f9484af55219ca20152a57")}}))
 PY
 }
 build() { app_image_build "$ES_IMAGE" "$ES_DIR/app"; }

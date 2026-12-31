@@ -16,7 +16,7 @@ x-env: &env
   MEDUSA_DISABLE_TELEMETRY: "true"
 services:
   db:
-    image: postgres:17
+    image: postgres:17@sha256:00bac32e99d4924150fa2a55aa5ae7ef0cea493b04f9484af55219ca20152a57
     network_mode: host
     cgroup_parent: ${SUT_CGROUP:-}
     environment: { POSTGRES_USER: medusa, POSTGRES_PASSWORD: "${MEDUSA_DB_PASSWORD:?}", POSTGRES_DB: medusa }
@@ -24,7 +24,7 @@ services:
     volumes: ["../../common/postgresql.conf:/etc/bench/postgresql.conf:ro", "pgdata:/var/lib/postgresql/data"]
     healthcheck: { test: ["CMD-SHELL", "pg_isready -U medusa -h 127.0.0.1"], interval: 2s, retries: 60 }
   redis:
-    image: redis:8-alpine
+    image: redis:8-alpine@sha256:7c001f908c1ff6b7cb87fabf75dce17abea4de0f4a4a1e26d94a43a7c2a4ddb2
     network_mode: host
     cgroup_parent: ${SUT_CGROUP:-}
     command: ["redis-server", "--save", "", "--appendonly", "no", "--bind", "127.0.0.1", "--port", "6379"]
@@ -36,7 +36,9 @@ services:
     cgroup_parent: ${SUT_CGROUP:-}
     # Medusa's own cluster mode (medusa start --cluster): one server process per CPU the SUT cgroup allows, the counterpart
     # of Saleor's uvicorn workers. Without it one Node process saturates one core (smoke1: 99% of a core at 10 req/s).
-    command: ["npx", "medusa", "start", "--cluster"]
+    # Both numbers are needed: a bare --cluster forks one process per HOST CPU (it does not see the cpuset), and without
+    # --servers the forks run in "shared" mode, which overrides MEDUSA_WORKER_MODE and runs jobs in the server too.
+    command: ["npx", "medusa", "start", "--cluster", "${SUT_CPUS:-2}", "--servers", "${SUT_CPUS:-2}"]
     environment: { <<: *env, MEDUSA_WORKER_MODE: server, PORT: "9000" }
     depends_on: { db: { condition: service_healthy }, redis: { condition: service_healthy } }
     volumes: ["${DATASET_DIR:-../../dataset/.generated}:/bench-data:ro"]

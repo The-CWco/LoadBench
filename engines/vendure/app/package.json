@@ -6,6 +6,7 @@
   "dependencies": {
     "@vendure/asset-server-plugin": "3.6.0",
     "@vendure/core": "3.6.0",
+    "ioredis": "5.4.1",
     "pg": "8.13.1",
     "typescript": "5.6.3"
   },
