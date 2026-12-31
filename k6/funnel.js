@@ -141,6 +141,9 @@ export function suite(A) {
     const h = H(); const c = ctx();
     // admin tokens expire (Saleor's after 5 minutes, inside one 17-minute trial): log in again before they can
     if (!S.admin || Date.now() - S.admin.at > 240000) S.admin = outsideJourney('admin_login', () => A.adminLogin(c));
+    // a login the engine did not answer (already counted as a failed request): there is no admin to act as. Going on
+    // without a token threw inside the adapter, and the journey was recorded as one of 0 requests
+    if (!S.admin) return;
     const u = rnd(), K = J.admin;   // the kinds' weights are in bench.yaml, where calibration reads them too
     // 100 SKUs = every variant of 20 hot products (rows storefront traffic is reading), price written back unchanged
     if (u < K.bulk_price) { journeyOp('bulk_price'); const items = []; const seen = {}; for (let k = 0; k < 200 && Object.keys(seen).length < 20; k++) { const p = hot(); if (!seen[p.id]) { seen[p.id] = 1; for (const v of p.variants) items.push(v); } } A.adminBulkPrice(c, S.admin, items); }

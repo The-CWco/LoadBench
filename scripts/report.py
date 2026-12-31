@@ -335,7 +335,8 @@ def run(d):
         n = sum(starts.values()) or len(js); est = 0.0; w = 0.0
         weights = (cfg.get("journey") or {}).get(b) or {}
         for op in {o for _, _, o in js} | set(starts) | set(weights):
-            al = [v for _, v, o in js if o == op]; hd = [v for t, v, o in js if o == op and inw(t)]
+            # a journey that made no request at all (no admin session) says nothing about the size of its kind
+            al = [v for _, v, o in js if o == op and v > 0]; hd = [v for t, v, o in js if o == op and v > 0 and inw(t)]
             sz = hd if len(hd) >= 3 else al
             if not sz:
                 if weights.get(op): out.setdefault("req_unsized_kinds", []).append(f"{b}:{op}")

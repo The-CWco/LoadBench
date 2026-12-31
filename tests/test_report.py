@@ -182,6 +182,8 @@ class T(unittest.TestCase):
             for j in range(times):
                 pts.append(("journey_requests", T0 + 20 + k + j, size, {"bucket": "admin", "op": op}))
                 pts.append(("journey_ops", T0 + 20 + k + j, 1, {"bucket": "admin", "op": op}))
+        for j in range(20):   # journeys that could not log in made no request: they must not shrink the batch's size
+            pts.append(("journey_requests", T0 + 30 + j, 0, {"bucket": "admin", "op": "bulk_price"}))
         pts.append(("iterations", T0 + 20, 7, {"scenario": "admin"}))
         self.add_points(d, pts)
         m = report.run(d)
