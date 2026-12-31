@@ -25,9 +25,11 @@ M=$ROOT/engines/$E/.state/snapshot/meta.json
 fresh=$(python3 - "$M" "$DATASET.sha256" "$(provenance)" <<'PY'
 import json, os, sys
 if not os.path.exists(sys.argv[1]): print("no snapshot"); sys.exit()
+# the same image written as name:tag or name:tag@sha256:... is the same image: compare names without the pin, and ids
+ids = lambda d: {k.split("@")[0]: v for k, v in d.items()}
 m = json.load(open(sys.argv[1])); want = open(sys.argv[2]).read().split()[0]; imgs = json.loads(sys.argv[3]).get("images", {})
 if m.get("dataset_sha256") != want: print("dataset changed")
-elif m.get("images") != imgs: print("engine image changed")
+elif ids(m.get("images") or {}) != ids(imgs): print("engine image changed")
 else: print("ok")
 PY
 )
