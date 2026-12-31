@@ -1,7 +1,7 @@
 // Vendure 3.6 production config for the benchmark: bearer sessions, Postgres, the database search index, the database
-// job queue and scheduler (Vendure's defaults, no Redis), no dashboard. Schema comes from Vendure's own entities: the seed
+// job queue and scheduler (Vendure's defaults), Redis as the shared cache, no dashboard. Schema comes from Vendure's own entities: the seed
 // step runs once with DB_SYNCHRONIZE=1 on an empty database; server and worker always start with synchronize off.
-import { DefaultCachePlugin, DefaultJobQueuePlugin, DefaultSchedulerPlugin, DefaultSearchPlugin, VendureConfig } from '@vendure/core';
+import { DefaultJobQueuePlugin, DefaultSchedulerPlugin, DefaultSearchPlugin, RedisCachePlugin, VendureConfig } from '@vendure/core';
 import { BenchGatewayPlugin } from './plugins/bench-gateway';
 
 export const config: VendureConfig = {
@@ -17,6 +17,8 @@ export const config: VendureConfig = {
     synchronize: process.env.DB_SYNCHRONIZE === '1', migrations: [], logging: false,
   },
   paymentOptions: { paymentMethodHandlers: [] },
-  // DefaultCachePlugin: sessions and caches in the database, which Vendure requires once there is more than one instance
-  plugins: [DefaultCachePlugin.init({}), DefaultSearchPlugin.init({ bufferUpdates: false, indexStockStatus: true }), DefaultJobQueuePlugin.init({}), DefaultSchedulerPlugin.init({}), BenchGatewayPlugin],
+  // Vendure requires a cache outside the process once there is more than one instance. Redis, not DefaultCachePlugin: the
+  // database cache takes a second pooled connection inside a checkout's transaction, and 200 simultaneous checkouts left
+  // all 20 connections idle in transaction, each waiting for another.
+  plugins: [RedisCachePlugin.init({ redisOptions: { host: '127.0.0.1', port: 6379 } }), DefaultSearchPlugin.init({ bufferUpdates: false, indexStockStatus: true }), DefaultJobQueuePlugin.init({}), DefaultSchedulerPlugin.init({}), BenchGatewayPlugin],
 };

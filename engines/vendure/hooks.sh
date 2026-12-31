@@ -19,7 +19,7 @@ db_psql() { vd_psql; }
 seed() {   # empty database, Vendure's own schema (TypeORM sync of its entities, seed step only), canonical dataset, snapshot
   vd_env
   vd_dc down -v --remove-orphans >/dev/null 2>&1 || true
-  vd_dc up -d --wait db
+  vd_dc up -d --wait db redis
   vd_dc run --rm -T --no-deps -e DB_SYNCHRONIZE=1 -e DATASET=/bench-data/$(basename "$DATASET") server node dist/seed.js > "$VD_STATE/seed_out.json"
   grep -h '^{"bench_seed"' "$VD_STATE/seed_out.json" | tail -1 > "$VD_STATE/seed_result.json"; chmod 600 "$VD_STATE/seed_out.json" "$VD_STATE/seed_result.json"
   [ -s "$VD_STATE/seed_result.json" ] || { echo "seed printed no result line" >&2; return 1; }
@@ -41,11 +41,12 @@ restore() {
   [ "$(python3 -c "import json;print(json.load(open('$VD_SNAP/meta.json'))['dataset_sha256'])")" = "$(cut -d' ' -f1 "$DATASET.sha256")" ] \
     || { echo "snapshot was seeded from a different dataset" >&2; return 1; }
   vd_dc stop server worker >/dev/null 2>&1 || true
-  vd_dc up -d --wait db
+  vd_dc up -d --wait db redis
   echo "select pg_terminate_backend(pid) from pg_stat_activity where datname='vendure' and pid<>pg_backend_pid();" | docker exec -i bench-vendure-db-1 psql -X -q -U vendure -d postgres >/dev/null
   docker exec bench-vendure-db-1 sh -c 'dropdb -U vendure vendure && createdb -U vendure vendure'
   docker exec -i bench-vendure-db-1 pg_restore --no-owner -U vendure -d vendure < "$VD_SNAP/vendure.dump"
   echo "create extension if not exists pg_stat_statements; vacuum analyze;" | vd_psql >/dev/null
+  docker exec bench-vendure-redis-1 redis-cli flushall >/dev/null   # sessions cached against the database just replaced
   [ "$(counts)" = "$(cat "$VD_SNAP/counts.json")" ] || { echo "restored counts differ from snapshot" >&2; return 1; }
 }
 up() { vd_dc up -d server worker; }
@@ -93,7 +94,7 @@ orders_since() {
      from \"order\" o where o.\"orderPlacedAt\" >= to_timestamp($1);" | vd_psql
 }
 invariants() { vd_psql < "$VD_DIR/invariants.sql"; }
-roles() { echo '{"bench-vendure-server-1":"app","bench-vendure-worker-1":"worker","bench-vendure-db-1":"db",
+roles() { echo '{"bench-vendure-server-1":"app","bench-vendure-worker-1":"worker","bench-vendure-db-1":"db","bench-vendure-redis-1":"cache",
   "bench-edge":"edge","bench-gw":"gateway","bench-k6":"loadgen"}'; }
 upstream() { echo 127.0.0.1:3000; }
 provenance() {
@@ -102,7 +103,7 @@ import json, subprocess
 def dig(i):
     r = subprocess.run(["docker", "image", "inspect", "-f", "{{.Id}}", i], capture_output=True, text=True); return r.stdout.strip() or None
 print(json.dumps({"engine": "vendure", "version": "3.6.0", "build": "engines/vendure/app (package.json pins exact versions)",
-  "images": {i: dig(i) for i in ("local/vendure-bench:3.6.0", "postgres:17@sha256:00bac32e99d4924150fa2a55aa5ae7ef0cea493b04f9484af55219ca20152a57")}}))
+  "images": {i: dig(i) for i in ("local/vendure-bench:3.6.0", "postgres:17@sha256:00bac32e99d4924150fa2a55aa5ae7ef0cea493b04f9484af55219ca20152a57", "redis:8-alpine@sha256:7c001f908c1ff6b7cb87fabf75dce17abea4de0f4a4a1e26d94a43a7c2a4ddb2")}}))
 PY
 }
 build() { app_image_build local/vendure-bench:3.6.0 "$VD_DIR/app" "${VENDURE_BASE_IMAGE:-}"; }

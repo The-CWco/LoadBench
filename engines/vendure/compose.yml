@@ -19,13 +19,19 @@ services:
     command: ["postgres", "-c", "config_file=/etc/bench/postgresql.conf"]
     volumes: ["../../common/postgresql.conf:/etc/bench/postgresql.conf:ro", "pgdata:/var/lib/postgresql/data"]
     healthcheck: { test: ["CMD-SHELL", "pg_isready -U vendure -h 127.0.0.1"], interval: 2s, retries: 60 }
+  redis:
+    image: redis:8-alpine@sha256:7c001f908c1ff6b7cb87fabf75dce17abea4de0f4a4a1e26d94a43a7c2a4ddb2
+    network_mode: host
+    cgroup_parent: ${SUT_CGROUP:-}
+    command: ["redis-server", "--save", "", "--appendonly", "no", "--bind", "127.0.0.1", "--port", "6379"]
+    healthcheck: { test: ["CMD", "redis-cli", "ping"], interval: 2s, retries: 30 }
   server:
     image: local/vendure-bench:3.6.0
     pull_policy: never
     network_mode: host
     cgroup_parent: ${SUT_CGROUP:-}
     environment: { <<: *env, PORT: "3000", SERVER_PROCESSES: "${SUT_CPUS:-2}" }
-    depends_on: { db: { condition: service_healthy } }
+    depends_on: { db: { condition: service_healthy }, redis: { condition: service_healthy } }
     volumes: ["${DATASET_DIR:-../../dataset/.generated}:/bench-data:ro"]
   worker:
     image: local/vendure-bench:3.6.0
@@ -33,5 +39,5 @@ services:
     network_mode: host
     cgroup_parent: ${SUT_CGROUP:-}
     environment: { <<: *env, VENDURE_WORKER: "1" }
-    depends_on: { db: { condition: service_healthy } }
+    depends_on: { db: { condition: service_healthy }, redis: { condition: service_healthy } }
 volumes: { pgdata: {} }

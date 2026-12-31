@@ -10,6 +10,6 @@ vendor's documentation. Nothing here changes an engine's code, checkout logic or
 | Cartwright | gunicorn workers and Celery concurrency = tier CPUs | one process per CPU |
 | Medusa | `--cluster` and `--servers` = tier CPUs, separate worker | Medusa's cluster and worker modes |
 | Saleor | uvicorn workers and Celery concurrency = tier CPUs; PostgreSQL `max_connections` 500 | ran out of connections at 200 under the races |
-| Vendure | server processes = tier CPUs; `DefaultCachePlugin` | Vendure's horizontal-scaling guide |
+| Vendure | server processes = tier CPUs; `RedisCachePlugin` | Vendure's horizontal-scaling guide. `DefaultCachePlugin` deadlocked the database pool under the races |
 | WooCommerce | Apache `MaxRequestWorkers` 32 | 150 workers do not fit beside MySQL; MySQL was OOM-killed at 2 GB |
 | EverShop | none | one web process; `evershop start` has no multi-process mode |
