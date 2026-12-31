@@ -1,10 +1,11 @@
 // Closed-model race waves. Each VU prepares, waits at a gateway barrier, then fires in the same instant.
 import http from 'k6/http';
 import exec from 'k6/execution';
-import { Counter } from 'k6/metrics';
+import { Counter, Trend } from 'k6/metrics';
 import { CFG, H, GW, BASE, call, bindAdapter, setBucket, pick, uid, trailStart, trailTake, jarSnapshot, jarRestore, setXff } from './lib/core.js';
 
 const raceOut = new Counter('race_outcomes');   // tags: race, result
+const raceTime = new Trend('race_attempt_ms');   // tags: race; checkout started -> verdict, however long it took
 const raceErr = new Counter('race_errors');      // tags: race, detail: what kept an attempt from racing (report.py judges these)
 
 // One attempt's result. won: it got an order. lost: the engine refused it with an answer the adapter declares (out of
@@ -34,7 +35,7 @@ function guarded(race, fn) {
 
 export function suite(A) {
   bindAdapter(A);
-  const R = CFG.races; const gap = Number(__ENV.RACE_GAP_S || 150);
+  const R = CFG.races; const gap = Number(__ENV.RACE_GAP_S || (CFG.protocol && CFG.protocol.race_gap_s) || 450);
   const sc = {}; let t = 0;
   for (const [name, n] of [['last_units', R.last_units.vus], ['single_use_coupon', R.single_use_coupon.vus], ['double_submit', R.double_submit.vus * 2], ['double_capture', R.double_capture.vus], ['restock_vs_buy', R.restock_vs_buy.vus + 1]]) {
     sc[name] = { executor: 'per-vu-iterations', exec: name, vus: n, iterations: 1, maxDuration: `${gap - 10}s`, startTime: `${t}s`, tags: { race: name } };
@@ -45,16 +46,16 @@ export function suite(A) {
   const wait = (name, parties) => call('POST', `${GW}/v1/barrier/${name}-${__ENV.RUN_ID || 'r'}`, { parties, timeout_ms: 90000 }, { cls: 'barrier', svc: 'gateway', timeout: '100s' });
   const normal = () => { const h = H(); return pick(h.products[Math.floor(Math.random() * 50)].variants); };
 
-  function prep(variant, coupon) {
+  function prep(variant, coupon, n) {
     trailStart();
-    const cart = prep0(variant, coupon); const t = trailTake();
+    const cart = prep0(variant, coupon, n); const t = trailTake();
     if (!cart) { const b = t.filter((x) => x.outcome !== 'ok').pop(); prepWhy = b ? `prep ${b.cls} ${b.status || b.outcome}` : 'prep: adapter returned nothing'; }
     return cart;
   }
   let prepWhy = '';
   function prepFailed(race, why) { raceOut.add(1, { race, result: 'prep_failed' }); raceErr.add(1, { race, detail: why || prepWhy || 'prep failed' }); }
-  function prep0(variant, coupon) {
-    const c = ctx(); const cu = pick(H().customers);
+  function prep0(variant, coupon, n) {
+    const c = ctx(); const cu = H().customers[n % H().customers.length];
     let cart = A.cartCreate(c); if (!cart) return null;
     let r = A.cartAdd(c, cart, variant, 1); if (!r) return null; if (r.cart) cart = r.cart;
     r = A.setAddress(c, cart, cu); if (!r) return null; if (r.cart) cart = r.cart;
@@ -80,7 +81,7 @@ export function suite(A) {
     let nSlot = 0;
     const slot = (variant, coupon) => {
       nSlot += 1; const ip = `10.79.${(nSlot >> 8) & 255}.${nSlot & 255}`; setXff(ip);
-      const c = prep(variant, coupon); return c ? { cart: c, jar: jarSnapshot(), ip } : { why: prepWhy };
+      const c = prep(variant, coupon, nSlot); return c ? { cart: c, jar: jarSnapshot(), ip } : { why: prepWhy };
     };
     const lu = []; for (let i = 0; i < R.last_units.vus; i++) lu.push(slot(h.race[0]));
     const su = []; for (let i = 0; i < R.single_use_coupon.vus; i++) su.push(slot(normal(), h.coupons.single[0]));
@@ -88,7 +89,7 @@ export function suite(A) {
     for (let i = 0; i < R.double_submit.vus; i++) ds.push(slot(normal()));
     for (let i = 0; i < R.double_capture.vus; i++) {
       const ip = `10.78.${((i + 1) >> 8) & 255}.${(i + 1) & 255}`; setXff(ip);
-      const c = prep(normal()); let p = null;
+      const c = prep(normal(), undefined, nSlot + 1 + i); let p = null;
       if (c) { trailStart(); p = A.checkout(ctx(), c); const t = trailTake().filter((x) => x.outcome !== 'ok').pop(); if (!(p && p.intentId)) prepWhy = t ? `checkout ${t.cls} ${t.status || t.outcome}` : 'checkout gave no payment intent'; }
       dc.push(c && p && p.intentId ? { cart: c, pay: p, jar: jarSnapshot(), ip } : { why: prepWhy });
     }
@@ -98,8 +99,9 @@ export function suite(A) {
 
   // checkout and pay one prepared cart; the verdict comes from the engine's answers on the way
   function attempt(race, cart) {
-    trailStart();
+    trailStart(); const t0 = Date.now();
     const p = A.checkout(ctx(), cart); const r = pay(cart, p);
+    raceTime.add(Date.now() - t0, { race });
     raceOut.add(1, { race, result: verdict(race, Boolean((r && r.orderRef) || (p && p.orderRef)), trailTake()) });
   }
   // a VU takes its prepared cart and session, waits at the barrier, then checks out with all the others at once

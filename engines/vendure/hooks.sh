@@ -102,7 +102,7 @@ import json, subprocess
 def dig(i):
     r = subprocess.run(["docker", "image", "inspect", "-f", "{{.Id}}", i], capture_output=True, text=True); return r.stdout.strip() or None
 print(json.dumps({"engine": "vendure", "version": "3.6.0", "build": "engines/vendure/app (package.json pins exact versions)",
-  "images": {i: dig(i) for i in ("local/vendure-bench:3.6.0", "postgres:17")}}))
+  "images": {i: dig(i) for i in ("local/vendure-bench:3.6.0", "postgres:17@sha256:00bac32e99d4924150fa2a55aa5ae7ef0cea493b04f9484af55219ca20152a57")}}))
 PY
 }
 build() { app_image_build local/vendure-bench:3.6.0 "$VD_DIR/app" "${VENDURE_BASE_IMAGE:-}"; }

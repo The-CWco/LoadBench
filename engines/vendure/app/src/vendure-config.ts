@@ -1,7 +1,7 @@
 // Vendure 3.6 production config for the benchmark: bearer sessions, Postgres, the database search index, the database
 // job queue and scheduler (Vendure's defaults, no Redis), no dashboard. Schema comes from Vendure's own entities: the seed
 // step runs once with DB_SYNCHRONIZE=1 on an empty database; server and worker always start with synchronize off.
-import { DefaultJobQueuePlugin, DefaultSchedulerPlugin, DefaultSearchPlugin, VendureConfig } from '@vendure/core';
+import { DefaultCachePlugin, DefaultJobQueuePlugin, DefaultSchedulerPlugin, DefaultSearchPlugin, VendureConfig } from '@vendure/core';
 import { BenchGatewayPlugin } from './plugins/bench-gateway';
 
 export const config: VendureConfig = {
@@ -17,5 +17,6 @@ export const config: VendureConfig = {
     synchronize: process.env.DB_SYNCHRONIZE === '1', migrations: [], logging: false,
   },
   paymentOptions: { paymentMethodHandlers: [] },
-  plugins: [DefaultSearchPlugin.init({ bufferUpdates: false, indexStockStatus: true }), DefaultJobQueuePlugin.init({}), DefaultSchedulerPlugin.init({}), BenchGatewayPlugin],
+  // DefaultCachePlugin: sessions and caches in the database, which Vendure requires once there is more than one instance
+  plugins: [DefaultCachePlugin.init({}), DefaultSearchPlugin.init({ bufferUpdates: false, indexStockStatus: true }), DefaultJobQueuePlugin.init({}), DefaultSchedulerPlugin.init({}), BenchGatewayPlugin],
 };

@@ -9,5 +9,5 @@ proxy_set_header Connection "";
 proxy_set_header Host ${UPSTREAM_HOST_HEADER};
 proxy_set_header X-Forwarded-For $remote_addr;
 proxy_set_header X-Forwarded-Proto http;
-proxy_connect_timeout 5s; proxy_send_timeout 30s; proxy_read_timeout 30s;
+proxy_connect_timeout 5s; proxy_send_timeout 130s; proxy_read_timeout 130s;   # above loadgen.race_timeout_s
 proxy_buffering on;

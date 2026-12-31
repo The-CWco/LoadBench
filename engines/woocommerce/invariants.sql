@@ -35,6 +35,9 @@ select json_object(
  'duplicate_orders_per_cart',(select count(*) from (select a.id from live a join live b on b.cart_hash=a.cart_hash and b.billing_email=a.billing_email
       and b.id>a.id and abs(timestampdiff(second, a.date_created_gmt, b.date_created_gmt)) <= 60
       where a.status in ('wc-processing','wc-completed') and b.status in ('wc-processing','wc-completed') and a.cart_hash<>'') d),
+ 'info_oversold',(select json_arrayagg(json_object('variation',product_id,'base',base,'now',now,'paid',paid)) from stock where (untouched and paid>base) or (not untouched and now<0)),
+ 'info_duplicate_orders',(select json_arrayagg(json_object('first',a.id,'second',b.id,'email',a.billing_email,'cart_hash',a.cart_hash)) from live a join live b on b.cart_hash=a.cart_hash and b.billing_email=a.billing_email
+      and b.id>a.id and abs(timestampdiff(second, a.date_created_gmt, b.date_created_gmt)) <= 60 where a.status in ('wc-processing','wc-completed') and b.status in ('wc-processing','wc-completed') and a.cart_hash<>''),
  'info_orders_total',(select count(*) from live where status<>'wc-checkout-draft'),
  'info_paid_orders',(select count(*) from live where status in ('wc-processing','wc-completed')),
  'info_orders_waiting_for_payment',(select count(*) from live where status='wc-pending'),

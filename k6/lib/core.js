@@ -17,6 +17,10 @@ export const BASE = __ENV.BASE_URL || 'http://127.0.0.1:8080';
 export const GW = __ENV.GATEWAY_URL || 'http://127.0.0.1:9099';
 export const TIMEOUT = `${(CFG.loadgen && CFG.loadgen.client_timeout_s) || 10}s`;
 
+// A race asks whether a rule holds when everyone buys at once, not how fast: a request given up on after 10 s never reaches
+// the rule. Race requests wait much longer; how long the answers took is reported beside the outcome.
+export const RACE_TIMEOUT = `${(CFG.loadgen && CFG.loadgen.race_timeout_s) || 120}s`;
+
 export const outcomes = new Counter('outcomes');            // tags: bucket, cls, svc, outcome
 export const latency = new Trend('lat', true);              // tags: bucket, cls, svc, outcome
 export const ordersCreated = new Counter('orders_created');
@@ -85,7 +89,7 @@ export function call(method, url, body, opts = {}) {
   const headers = Object.assign({ 'Content-Type': 'application/json', 'X-Forwarded-For': xff() }, opts.headers || {});
   const payload = body === null || body === undefined ? null : (typeof body === 'string' ? body : JSON.stringify(body));
   const tags = { bucket, cls, svc };
-  const res = http.request(method, url.startsWith('http') ? url : BASE + url, payload, { headers, tags, timeout: opts.timeout || TIMEOUT, redirects: 0 });
+  const res = http.request(method, url.startsWith('http') ? url : BASE + url, payload, { headers, tags, timeout: opts.timeout || (bucket === 'race' ? RACE_TIMEOUT : TIMEOUT), redirects: 0 });
   let json = null;
   if (res.body && opts.json !== false) { try { json = JSON.parse(res.body); } catch (e) { json = null; } }
   const be = _adapter && _adapter.bodyError && json ? _adapter.bodyError(json, res) : null;

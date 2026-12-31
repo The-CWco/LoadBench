@@ -5,7 +5,7 @@ up() {
   # shellcheck disable=SC2046
   sut_docker run -d --name bench-fake-app --network host $(cg_args "$SUT_CGROUP") -v "$ROOT:/bench:ro" -w /bench \
     -e DATASET=/bench/dataset/.generated/canonical.json -e PORT=$FAKE_PORT -e GATEWAY_URL=http://$GW_HOST:9099 \
-    -e SELF_URL=http://127.0.0.1:$FAKE_PORT -e FAKE_BUGS="${FAKE_BUGS:-}" node:22-alpine node engines/_fake/server.js >/dev/null
+    -e SELF_URL=http://127.0.0.1:$FAKE_PORT -e FAKE_BUGS="${FAKE_BUGS:-}" node:22-alpine@sha256:83d923b3c7447fd998cbada9d918d67f64efc7375a104f4ce681f0e8cd496400 node engines/_fake/server.js >/dev/null
 }
 down() { sut_docker rm -f bench-fake-app >/dev/null 2>&1 || true; }
 ready() { curl -sf "http://127.0.0.1:$FAKE_PORT/health" >/dev/null; }
@@ -19,5 +19,5 @@ orders_since() { curl -sf "http://127.0.0.1:$FAKE_PORT/__orders"; }
 invariants() { curl -sf "http://127.0.0.1:$FAKE_PORT/__invariants"; }
 roles() { echo '{"bench-fake-app":"app","bench-edge":"edge","bench-gw":"gateway","bench-k6":"loadgen"}'; }
 upstream() { echo "127.0.0.1:$FAKE_PORT"; }
-provenance() { echo "{\"engine\":\"fake\",\"image\":\"node:22-alpine\",\"digest\":\"$(docker image inspect -f '{{index .RepoDigests 0}}' node:22-alpine 2>/dev/null)\"}"; }
+provenance() { echo "{\"engine\":\"fake\",\"image\":\"node:22-alpine@sha256:83d923b3c7447fd998cbada9d918d67f64efc7375a104f4ce681f0e8cd496400\",\"digest\":\"$(docker image inspect -f '{{index .RepoDigests 0}}' node:22-alpine@sha256:83d923b3c7447fd998cbada9d918d67f64efc7375a104f4ce681f0e8cd496400 2>/dev/null)\"}"; }
 build() { :; }   # runs a stock node image

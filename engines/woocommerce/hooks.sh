@@ -137,7 +137,7 @@ import json, subprocess
 def dig(i):
     r = subprocess.run(["docker", "image", "inspect", "-f", "{{.Id}}", i], capture_output=True, text=True); return r.stdout.strip() or None
 print(json.dumps({"engine": "woocommerce", "version": "11.4.1 on WordPress 7.2", "build": "engines/woocommerce/app (official image pinned by digest; plugins pinned by sha256)",
-  "images": {i: dig(i) for i in ("local/woocommerce-bench:11.4.1", "mysql:8.4.13@sha256:2eefa37102820b382a2655dd5f0d3c237dc9e7101881cf8606f0552b134676ac", "redis:8-alpine")}}))
+  "images": {i: dig(i) for i in ("local/woocommerce-bench:11.4.1", "mysql:8.4.13@sha256:2eefa37102820b382a2655dd5f0d3c237dc9e7101881cf8606f0552b134676ac", "redis:8-alpine@sha256:7c001f908c1ff6b7cb87fabf75dce17abea4de0f4a4a1e26d94a43a7c2a4ddb2")}}))
 PY
 }
 build() { wc_vendor && app_image_build "$WC_IMAGE" "$WC_DIR/app"; }

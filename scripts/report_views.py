@@ -68,7 +68,9 @@ def race_row(run, cfg):
         return f"{n} {verb}" + (f", {errors} errors or timeouts" if errors else "") + (f", {unraced} never raced" if unraced else "")
     stock = (cfg.get("last_units") or {}).get("stock")
     flag = lambda k: "—" if inv.get(k) is None else (f"**{inv[k]}**" if inv[k] else "0")
+    secs = run.get("race_seconds") or {}
     return {"engine": run["engine"], "tier": run["tier"], "run": run["run"],
+            "seconds": [f"{secs[k][0]:g} / {secs[k][1]:g}" if k in secs else None for k in ("last_units", "single_use_coupon", "double_submit", "restock_vs_buy")],
             "outcomes": [cell("last_units", f"won of {stock} in stock", limit=stock), cell("single_use_coupon", "used it", limit=1),
                          cell("double_submit", "accepted"), cell("double_capture", "done", key="done"), cell("restock_vs_buy", "won")],
             "broken": [flag(k) for k in ("oversold_units", "negative_stock_rows", "ledger_mismatch_rows", "coupon_overburns",
@@ -182,6 +184,9 @@ def markdown(G):
               "A low count beside many errors does not show that the rule holds.", ""]
         table(L, ["Engine (tier)", "Last units", "Single-use coupon", "Double submit", "Double capture", "Restock vs buy"],
               [[esc(f"{r['engine']} ({r['tier']})"), *[c or "—" for c in r["outcomes"]]] for r in G["races"]])
+        L += ["### Races: how long a racing checkout took (median / slowest, seconds)", ""]
+        table(L, ["Engine (tier)", "Last units", "Single-use coupon", "Double submit", "Restock vs buy"],
+              [[esc(f"{r['engine']} ({r['tier']})"), *[c or "—" for c in r["seconds"]]] for r in G["races"]])
         L += ["### Races: rules broken", ""]
         table(L, ["Engine (tier)", "Oversold units", "Negative stock rows", "Ledger mismatches", "Coupon over-burns", "Carts ordered twice", "Duplicate captures"],
               [[esc(f"{r['engine']} ({r['tier']})"), *r["broken"]] for r in G["races"]])

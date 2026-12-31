@@ -24,7 +24,7 @@ x-env: &env
   BENCH_PUBLIC_URL: ${BENCH_PUBLIC_URL:-http://127.0.0.1:3000}
 services:
   db:
-    image: postgres:17
+    image: postgres:17@sha256:00bac32e99d4924150fa2a55aa5ae7ef0cea493b04f9484af55219ca20152a57
     network_mode: host
     cgroup_parent: ${SUT_CGROUP:-}
     environment: { POSTGRES_USER: evershop, POSTGRES_PASSWORD: "${EVERSHOP_DB_PASSWORD:?}", POSTGRES_DB: evershop }

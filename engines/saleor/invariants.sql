@@ -9,6 +9,7 @@ select json_build_object(
    + (select count(*) from warehouse_allocation a join order_orderline l on l.id=a.order_line_id join order_order o on o.id=l.order_id where o.status in ('canceled','expired') and a.quantity_allocated>0),
  'ledger_mismatch_rows',(select count(*) from warehouse_stock s where s.quantity_allocated <> coalesce((select sum(a.quantity_allocated) from warehouse_allocation a where a.stock_id=s.id),0)),
  'duplicate_orders_per_cart',(select count(*) from (select checkout_token from order_order where checkout_token is not null and checkout_token<>'' group by checkout_token having count(*)>1) x),
+ 'info_oversold',(select coalesce(json_agg(x),'[]') from (select product_variant_id variant, quantity, quantity_allocated allocated from warehouse_stock where quantity_allocated>quantity order by quantity_allocated-quantity desc limit 20) x),
  'info_orders_total',(select count(*) from order_order),
  'info_charged_transactions',(select count(*) from payment_transactionitem where charged_value>0),
  'info_checkouts_charged_not_ordered',(select count(*) from payment_transactionitem where checkout_id is not null and order_id is null and charged_value>0));

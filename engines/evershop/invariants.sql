@@ -24,6 +24,7 @@ select json_build_object(
  'orphan_reservations',(select count(*) from live where placed_at is null and status <> 'canceled' and created_at < now() - interval '30 minutes'),
  'ledger_mismatch_rows',(select count(*) from stock where untouched and now <> base - held),
  'duplicate_orders_per_cart',(select count(*) from (select cart_id from live group by 1 having count(*)>1) z),
+ 'info_oversold',(select coalesce(json_agg(y),'[]') from (select product_id, base, now, held, paid, untouched from stock where (untouched and paid>base) or (not untouched and now<0) limit 20) y),
  'info_orders_total',(select count(*) from live),
  'info_paid_orders',(select count(*) from live where placed_at is not null),
  'info_orders_waiting_for_payment',(select count(*) from live where placed_at is null and status <> 'canceled'),

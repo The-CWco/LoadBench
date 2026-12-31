@@ -102,7 +102,6 @@ const AD = {
   },
   // staff sign in with password + their trusted MFA device (the trust cookie, as the operator's browser holds it)
   adminLogin: () => {
-    if (admin) return { at: Date.now() };
     const r = call('POST', `${A}/login/`, { username: X().admin_user, password: X().admin_password },
       { cls: 'admin_bulk', headers: { Cookie: 'mfa_trusted_device=' + X().admin_trust } });
     if (!r.ok || !r.json || !r.json.access) return null;

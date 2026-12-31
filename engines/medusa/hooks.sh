@@ -123,7 +123,7 @@ import json, subprocess
 def dig(i):
     r = subprocess.run(["docker", "image", "inspect", "-f", "{{.Id}}", i], capture_output=True, text=True); return r.stdout.strip() or None
 print(json.dumps({"engine": "medusa", "version": "2.24.3", "build": "engines/medusa/app (package-lock.json pins every dependency)",
-  "images": {i: dig(i) for i in ("local/medusa-bench:2.24.3", "postgres:17", "redis:8-alpine")}}))
+  "images": {i: dig(i) for i in ("local/medusa-bench:2.24.3", "postgres:17@sha256:00bac32e99d4924150fa2a55aa5ae7ef0cea493b04f9484af55219ca20152a57", "redis:8-alpine@sha256:7c001f908c1ff6b7cb87fabf75dce17abea4de0f4a4a1e26d94a43a7c2a4ddb2")}}))
 PY
 }
 build() { app_image_build local/medusa-bench:2.24.3 "$MD_DIR/app" "${MEDUSA_BASE_IMAGE:-}"; }
