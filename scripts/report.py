@@ -513,6 +513,11 @@ def aggregate(results, outdir):
             if kstep is not None:
                 T.setdefault("unmet", []).append(f"{e} (tier {tier}): no load level met the latency SLO, so it has no knee; "
                     f"its rows are measured at {ms[0]['stages'][kstep]['offered_rps']} req/s offered, the highest it answered without failures")
+        elif kstep is None:
+            # never drop an engine from Table A without saying why
+            per = ", ".join(f"{m['knee_offered_rps']:g}" if m["knee_offered_rps"] is not None else "none" for m in ms)
+            T.setdefault("unmet", []).append(f"{e} (tier {tier}): a trial's first load step missed the latency SLO, so there is "
+                f"no knee for all trials and no rows in Table A; knee per trial, req/s offered: {per}")
         at = [m["stages"][kstep] for m in ms] if kstep is not None else []
         classes = sorted({c for s in at for c in s["by_cls"]}) + ["aggregate"]
         for c in classes:

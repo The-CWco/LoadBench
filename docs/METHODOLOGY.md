@@ -176,5 +176,6 @@ the fuzz leak count, or the test fails.
   SLO, the engine has no knee, and the report says so. Its journeys are still sized, and its latencies still reported,
   on the steps it answered: failures and drops within the SLO's limits, and p95 no more than twice that of the lightest
   step. The measured ladder is centred on the highest such rate. Engines that meet the SLO at any judged step are
-  treated as before. WooCommerce at 2 vCPU / 4 GB is the case that needed this: its category and search requests take
-  about 1.2 s with no queueing.
+  treated as before. WooCommerce at 2 vCPU / 4 GB is the case that needed this: in the 60 s calibration probes, with a
+  cold object cache, its category and search requests take about 1.2 s with no queueing. In the measured trials (120 s
+  warmup, 300 s steps) their median is about 0.2 s and steps do meet the SLO, so this fallback only affects its sizing.
