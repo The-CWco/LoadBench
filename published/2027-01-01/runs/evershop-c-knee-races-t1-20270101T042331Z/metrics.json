@@ -1,0 +1,72 @@
+{
+ "run": "evershop-c-knee-races-t1-20270101T042331Z",
+ "ladder": [],
+ "buckets": "all",
+ "engine": "evershop",
+ "tier": "c",
+ "mode": "knee",
+ "trial": 1,
+ "suite": "races",
+ "valid": true,
+ "invalid_reasons": [],
+ "k6_exit": 0,
+ "races": {
+  "double_capture:done": 50,
+  "double_submit:engine_error": 90,
+  "double_submit:won": 10,
+  "last_units:engine_error": 186,
+  "last_units:won": 14,
+  "restock_vs_buy:engine_error": 53,
+  "restock_vs_buy:restocked": 1,
+  "restock_vs_buy:won": 7,
+  "single_use_coupon:engine_error": 89,
+  "single_use_coupon:won": 11
+ },
+ "race_errors": {
+  "last_units: checkout_internal 500": 186,
+  "double_submit: checkout_internal 500": 90,
+  "single_use_coupon: checkout_internal 500": 89,
+  "restock_vs_buy: checkout_internal 500": 53
+ },
+ "invariants": {
+  "negative_stock_rows": 1,
+  "oversold_units": 9,
+  "duplicate_captures": 0,
+  "coupon_overburns": 1,
+  "orphan_reservations": 0,
+  "ledger_mismatch_rows": 0,
+  "duplicate_orders_per_cart": 0,
+  "info_oversold": [
+   {
+    "product_id": 9994,
+    "base": 5,
+    "now": -9,
+    "held": 14,
+    "paid": 14,
+    "untouched": true
+   }
+  ],
+  "info_orders_total": 92,
+  "info_paid_orders": 92,
+  "info_orders_waiting_for_payment": 0,
+  "info_units_held_by_unpaid_orders": 0
+ },
+ "race_seconds": {
+  "double_submit": [
+   2.7,
+   3.8
+  ],
+  "last_units": [
+   4.7,
+   5.5
+  ],
+  "restock_vs_buy": [
+   2.2,
+   3.3
+  ],
+  "single_use_coupon": [
+   3.6,
+   4.6
+  ]
+ }
+}

@@ -1,0 +1,76 @@
+{
+ "run": "saleor-c-knee-races-t1-20270101T034113Z",
+ "ladder": [],
+ "buckets": "all",
+ "engine": "saleor",
+ "tier": "c",
+ "mode": "knee",
+ "trial": 1,
+ "suite": "races",
+ "valid": true,
+ "invalid_reasons": [],
+ "k6_exit": 0,
+ "races": {
+  "double_capture:done": 44,
+  "double_capture:engine_error": 6,
+  "double_submit:engine_error": 6,
+  "double_submit:won": 94,
+  "last_units:lost": 194,
+  "last_units:won": 6,
+  "restock_vs_buy:engine_error": 2,
+  "restock_vs_buy:lost": 6,
+  "restock_vs_buy:restocked": 1,
+  "restock_vs_buy:won": 52,
+  "single_use_coupon:engine_error": 4,
+  "single_use_coupon:lost": 76,
+  "single_use_coupon:won": 20
+ },
+ "race_errors": {
+  "double_submit: checkout_internal 200": 6,
+  "double_capture: checkout_internal 200": 6,
+  "single_use_coupon: checkout_internal 200": 4,
+  "restock_vs_buy: checkout_internal 200": 2
+ },
+ "invariants": {
+  "negative_stock_rows": 0,
+  "oversold_units": 43,
+  "duplicate_captures": 0,
+  "coupon_overburns": 0,
+  "orphan_reservations": 0,
+  "ledger_mismatch_rows": 0,
+  "duplicate_orders_per_cart": 0,
+  "info_oversold": [
+   {
+    "variant": 10002,
+    "quantity": 10,
+    "allocated": 52
+   },
+   {
+    "variant": 10001,
+    "quantity": 5,
+    "allocated": 6
+   }
+  ],
+  "info_orders_total": 50178,
+  "info_charged_transactions": 460,
+  "info_checkouts_charged_not_ordered": 282
+ },
+ "race_seconds": {
+  "double_submit": [
+   41.7,
+   44.1
+  ],
+  "last_units": [
+   117.9,
+   123.7
+  ],
+  "restock_vs_buy": [
+   28.5,
+   31.1
+  ],
+  "single_use_coupon": [
+   54.5,
+   56.6
+  ]
+ }
+}

@@ -3,6 +3,12 @@
 A reusable, open benchmark harness for self-hosted headless commerce engines. Same data, same edge, same database
 config, same hardware envelope for every engine; every published number is computed by `scripts/report.py` from raw files.
 
+## Published results
+
+**[published/2027-01-01](published/2027-01-01/REPORT.md)**: six engines at 2 vCPU / 4 GB, three trials each plus race
+tests. Measured on **one** 4 vCPU virtual machine, with the engine pinned to its own physical core;
+[read what that does and does not show](published/2027-01-01/README.md). Cartwright, one of the six, is the author's own.
+
 Design: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md). How the spec maps to code, and where it was tightened: [docs/METHODOLOGY.md](docs/METHODOLOGY.md).
 
 ## Quick start
@@ -10,7 +16,7 @@ Design: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md). How the spec maps to code,
 One command runs the whole benchmark, with nothing to edit in between:
 
 ```
-make bench ENGINES=saleor,medusa,vendure TIER=a      # TOPOLOGY=cgroup by default; TOPOLOGY=vm for publishable runs
+make bench ENGINES=saleor,medusa,vendure TIER=c      # one Linux machine with 4 CPUs; run as root for the cgroup limits
 ```
 
 For each engine it:
@@ -34,8 +40,9 @@ make prepare ENGINE=vendure  # steps 1-4 for one engine
 make run ENGINE=vendure TIER=a MODE=knee TRIAL=1 LADDER=4,8,12   # one trial
 ```
 
-`TOPOLOGY=vm` (three hosts; `SUT_DOCKER_HOST`, `GW_DOCKER_HOST` as `ssh://user@host`) is the publishable setup.
-`TOPOLOGY=cgroup` (one host, three cpuset-pinned memory-capped cgroups) is for development and is labelled in every table.
+`TOPOLOGY=cgroup` (one host, three cpuset-pinned memory-capped cgroups) is what the published results use; the report
+labels them as single-host. `TOPOLOGY=vm` (three hosts; `SUT_DOCKER_HOST`, `GW_DOCKER_HOST` as `ssh://user@host`) exists
+but has not been validated.
 
 ## Layout
 

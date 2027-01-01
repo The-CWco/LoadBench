@@ -1,0 +1,77 @@
+{
+ "run": "vendure-c-knee-races-t1-20270101T045616Z",
+ "ladder": [],
+ "buckets": "all",
+ "engine": "vendure",
+ "tier": "c",
+ "mode": "knee",
+ "trial": 1,
+ "suite": "races",
+ "valid": true,
+ "invalid_reasons": [],
+ "k6_exit": 0,
+ "races": {
+  "double_capture:done": 50,
+  "double_submit:adapter_error": 2,
+  "double_submit:lost": 45,
+  "double_submit:won": 53,
+  "last_units:adapter_error": 5,
+  "last_units:lost": 38,
+  "last_units:won": 157,
+  "restock_vs_buy:lost": 20,
+  "restock_vs_buy:restocked": 1,
+  "restock_vs_buy:won": 40,
+  "single_use_coupon:adapter_error": 2,
+  "single_use_coupon:lost": 27,
+  "single_use_coupon:won": 71
+ },
+ "race_errors": {
+  "last_units: checkout_internal 200": 5,
+  "single_use_coupon: checkout_internal 200": 2,
+  "double_submit: checkout_internal 200": 2
+ },
+ "invariants": {
+  "negative_stock_rows": 0,
+  "oversold_units": 245,
+  "duplicate_captures": 0,
+  "coupon_overburns": 1,
+  "orphan_reservations": 0,
+  "ledger_mismatch_rows": 3,
+  "duplicate_orders_per_cart": 0,
+  "info_oversold": [
+   {
+    "variant": 10001,
+    "on_hand": 5,
+    "allocated": 5,
+    "held": 200
+   },
+   {
+    "variant": 10002,
+    "on_hand": 10,
+    "allocated": 7,
+    "held": 60
+   }
+  ],
+  "info_orders_total": 50460,
+  "info_settled_payments": 460,
+  "info_orders_waiting_for_payment": 0
+ },
+ "race_seconds": {
+  "double_submit": [
+   5.8,
+   14.4
+  ],
+  "last_units": [
+   13.8,
+   19.2
+  ],
+  "restock_vs_buy": [
+   6.2,
+   8.3
+  ],
+  "single_use_coupon": [
+   8.3,
+   11.7
+  ]
+ }
+}

@@ -1,0 +1,2 @@
+{"negative_stock_rows" : 0, "oversold_units" : 43, "duplicate_captures" : 0, "coupon_overburns" : 0, "orphan_reservations" : 0, "ledger_mismatch_rows" : 0, "duplicate_orders_per_cart" : 0, "info_oversold" : [{"variant":10002,"quantity":10,"allocated":52}, 
+ {"variant":10001,"quantity":5,"allocated":6}], "info_orders_total" : 50178, "info_charged_transactions" : 460, "info_checkouts_charged_not_ordered" : 282}

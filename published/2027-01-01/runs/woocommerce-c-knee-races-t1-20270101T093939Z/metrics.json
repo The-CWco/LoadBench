@@ -1,0 +1,210 @@
+{
+ "run": "woocommerce-c-knee-races-t1-20270101T093939Z",
+ "ladder": [],
+ "buckets": "all",
+ "engine": "woocommerce",
+ "tier": "c",
+ "mode": "knee",
+ "trial": 1,
+ "suite": "races",
+ "valid": true,
+ "invalid_reasons": [],
+ "k6_exit": 0,
+ "races": {
+  "double_capture:done": 50,
+  "double_submit:lost": 1,
+  "double_submit:won": 99,
+  "last_units:lost": 195,
+  "last_units:won": 5,
+  "restock_vs_buy:lost": 54,
+  "restock_vs_buy:restocked": 1,
+  "restock_vs_buy:won": 6,
+  "single_use_coupon:lost": 99,
+  "single_use_coupon:won": 1
+ },
+ "race_errors": {},
+ "invariants": {
+  "info_oversold": null,
+  "oversold_units": 0,
+  "coupon_overburns": 0,
+  "info_paid_orders": 137,
+  "info_orders_total": 137,
+  "duplicate_captures": 0,
+  "negative_stock_rows": 0,
+  "orphan_reservations": 0,
+  "info_checkout_drafts": 36,
+  "ledger_mismatch_rows": 0,
+  "info_duplicate_orders": [
+   {
+    "email": "guest+0-1798796611917@bench.example",
+    "first": 62208,
+    "second": 62213,
+    "cart_hash": "34cf69ffe387e215f96321547c671ac9"
+   },
+   {
+    "email": "guest+0-1798796609842@bench.example",
+    "first": 62209,
+    "second": 62210,
+    "cart_hash": "2adce5ba93eb30b28121c14ce0ca5146"
+   },
+   {
+    "email": "guest+0-1798796610439@bench.example",
+    "first": 62211,
+    "second": 62220,
+    "cart_hash": "0330c040ec481f564b4d611a7e52bf4d"
+   },
+   {
+    "email": "guest+0-1798796611040@bench.example",
+    "first": 62212,
+    "second": 62222,
+    "cart_hash": "da8df0c1d1a32a594e2b682e0c6717cf"
+   },
+   {
+    "email": "guest+0-1798796610147@bench.example",
+    "first": 62214,
+    "second": 62215,
+    "cart_hash": "39d4ee53f4d8a0ec36e9f826555fb3f4"
+   },
+   {
+    "email": "guest+0-1798796611327@bench.example",
+    "first": 62216,
+    "second": 62217,
+    "cart_hash": "3e250e811fba7750ccaa73b786a325cc"
+   },
+   {
+    "email": "guest+0-1798796610725@bench.example",
+    "first": 62218,
+    "second": 62223,
+    "cart_hash": "a1661b059021d751a989d7983092aec1"
+   },
+   {
+    "email": "guest+0-1798796611620@bench.example",
+    "first": 62219,
+    "second": 62221,
+    "cart_hash": "87c3c2ee0fc94d63f081626808a573db"
+   },
+   {
+    "email": "guest+0-1798796618966@bench.example",
+    "first": 62227,
+    "second": 62229,
+    "cart_hash": "e35e79c761c2636f349031b070405be4"
+   },
+   {
+    "email": "guest+0-1798796619247@bench.example",
+    "first": 62230,
+    "second": 62232,
+    "cart_hash": "7b57ed288a579dd111b0c1a420cbaac9"
+   },
+   {
+    "email": "guest+0-1798796606250@bench.example",
+    "first": 62231,
+    "second": 62233,
+    "cart_hash": "cfc9b1603312aa8cfae23e39565a90d1"
+   },
+   {
+    "email": "guest+0-1798796618074@bench.example",
+    "first": 62237,
+    "second": 62238,
+    "cart_hash": "2327d950e7ea6e19721c5ba400388506"
+   },
+   {
+    "email": "guest+0-1798796614569@bench.example",
+    "first": 62244,
+    "second": 62245,
+    "cart_hash": "dd20c16d81c030176320e8f99e5b1914"
+   },
+   {
+    "email": "guest+0-1798796612507@bench.example",
+    "first": 62247,
+    "second": 62251,
+    "cart_hash": "d5e7ddf0ea0c626f1986710321f2da4b"
+   },
+   {
+    "email": "guest+0-1798796613106@bench.example",
+    "first": 62249,
+    "second": 62250,
+    "cart_hash": "127597857b6aeb0a26bd76fd1e7c9575"
+   },
+   {
+    "email": "guest+0-1798796609249@bench.example",
+    "first": 62256,
+    "second": 62258,
+    "cart_hash": "fcb77c2238eab7e8a04348752438fd86"
+   },
+   {
+    "email": "guest+0-1798796616878@bench.example",
+    "first": 62260,
+    "second": 62263,
+    "cart_hash": "3e398e44500fa28020bc58befa25a2eb"
+   },
+   {
+    "email": "guest+0-1798796615477@bench.example",
+    "first": 62265,
+    "second": 62266,
+    "cart_hash": "5f1c9e03ab305113762ed9fec5c30dca"
+   },
+   {
+    "email": "guest+0-1798796615161@bench.example",
+    "first": 62267,
+    "second": 62268,
+    "cart_hash": "3eb13f2b34a8a173e029f86d6b69af09"
+   },
+   {
+    "email": "guest+0-1798796613991@bench.example",
+    "first": 62270,
+    "second": 62271,
+    "cart_hash": "22a21ec7a85a9947dfc8f306c15b4d48"
+   },
+   {
+    "email": "guest+0-1798796613394@bench.example",
+    "first": 62272,
+    "second": 62273,
+    "cart_hash": "fcb77c2238eab7e8a04348752438fd86"
+   },
+   {
+    "email": "guest+0-1798796607753@bench.example",
+    "first": 62275,
+    "second": 62280,
+    "cart_hash": "a1661b059021d751a989d7983092aec1"
+   },
+   {
+    "email": "guest+0-1798796607158@bench.example",
+    "first": 62276,
+    "second": 62277,
+    "cart_hash": "a97ac3ed30955cf5339ee8cf50d4fc22"
+   },
+   {
+    "email": "guest+0-1798796606846@bench.example",
+    "first": 62278,
+    "second": 62282,
+    "cart_hash": "bc1e2f60187a616e0138cc6b88312b66"
+   },
+   {
+    "email": "guest+0-1798796607453@bench.example",
+    "first": 62279,
+    "second": 62281,
+    "cart_hash": "7d47d22bf37106dffff4eb444859cec1"
+   }
+  ],
+  "duplicate_orders_per_cart": 25,
+  "info_orders_waiting_for_payment": 0
+ },
+ "race_seconds": {
+  "double_submit": [
+   22.7,
+   36.8
+  ],
+  "last_units": [
+   16.7,
+   32.6
+  ],
+  "restock_vs_buy": [
+   4.7,
+   11.1
+  ],
+  "single_use_coupon": [
+   8.2,
+   14.6
+  ]
+ }
+}

@@ -1,0 +1,2 @@
+{"negative_stock_rows" : 0, "oversold_units" : 245, "duplicate_captures" : 0, "coupon_overburns" : 1, "orphan_reservations" : 0, "ledger_mismatch_rows" : 3, "duplicate_orders_per_cart" : 0, "info_oversold" : [{"variant":10001,"on_hand":5,"allocated":5,"held":200}, 
+ {"variant":10002,"on_hand":10,"allocated":7,"held":60}], "info_orders_total" : 50460, "info_settled_payments" : 460, "info_orders_waiting_for_payment" : 0}

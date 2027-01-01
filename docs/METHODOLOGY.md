@@ -1,10 +1,16 @@
 # Methodology: how the spec is implemented, and where it was tightened
 
+## Published setup: one machine
+
+The original spec asked for separate load generator and gateway hosts. **The published results do not use them**: all three
+roles ran on one 4 vCPU virtual machine, separated by CPU pinning and memory limits. The checks that go with this, and what
+it cannot show, are in [published/2027-01-01/README.md](../published/2027-01-01/README.md).
+
 ## Spec coverage
 
 | Spec item | Where | Status |
 |---|---|---|
-| Two tiers (2c/2G, 4c/8G), separate loadgen and gateway hosts | `bench.yaml` tiers, `scripts/topology.sh` (vm, cgroup) | built; vm path untested here |
+| Two tiers (2c/2G, 4c/8G), separate loadgen and gateway hosts | `bench.yaml` tiers, `scripts/topology.sh` (vm, cgroup) | tier C (2c/4G) and one engine at tier A published, on one host (cgroup); vm topology built, never validated |
 | RTT < 1 ms, clock skew < 50 ms | `scripts/netcheck.py` + `gates.py` (vm topology) | wired; unverified until the first VM campaign |
 | Identical edge | `edge/*.template`, rendered per run, `nginx -t` checked | built |
 | Identical PG 17 / MySQL 8 config, durability on | `common/postgresql.conf`, `common/my.cnf`; settings captured per run and shown in Table C/E | built |
