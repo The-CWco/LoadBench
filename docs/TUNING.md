@@ -13,3 +13,10 @@ vendor's documentation. Nothing here changes an engine's code, checkout logic or
 | Vendure | server processes = tier CPUs; `RedisCachePlugin` | Vendure's horizontal-scaling guide. `DefaultCachePlugin` deadlocked the database pool under the races |
 | WooCommerce | Apache `MaxRequestWorkers` 32 | 150 workers do not fit beside MySQL; MySQL was OOM-killed at 2 GB |
 | EverShop | none | one web process; `evershop start` has no multi-process mode |
+
+## Left at default: Cartwright's catalogue circuit breaker
+
+Knee mode switches Cartwright's rate limits and admission control off. Its catalogue read breaker (503 + Retry-After when
+catalogue builds miss their time budget, answered from a stale cache where it can) is a separate mechanism and stays as
+shipped. It refused nothing on the steps that met the SLO; above the knee (48 req/s offered, Dec 31 campaign) it refused
+roughly 4 to 6 % of requests, counted as shed. Read Cartwright's latency past its knee with that in mind.
