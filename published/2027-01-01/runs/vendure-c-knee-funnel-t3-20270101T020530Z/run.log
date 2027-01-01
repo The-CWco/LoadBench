@@ -1,0 +1,14 @@
+[02:05:30] run vendure-c-knee-funnel-t3-20270101T020530Z topology=cgroup ladder=6.0,8.0,12.0 plateau=300 warmup=120
+cgroup bench-sut cpus=0-1 quota=200000us mem=4294967296
+cgroup bench-gw cpus=2 quota=100000us mem=1073741824
+cgroup bench-gen cpus=3-3 quota=100000us mem=8589934592
+[02:05:31] restore snapshot
+[02:05:41] up
+[02:05:54] gateway + edge
+{"rtt_ms": {"n": 300, "p50": 0.071, "p95": 0.125, "max": 1.459}, "clock_skew_ms": {}}
+[02:05:58] idle 15s
+[02:06:13] k6 funnel
+[02:23:13] k6 exit 0
+[02:23:13] cooldown 60s
+{"run": "vendure-c-knee-funnel-t3-20270101T020530Z", "valid": true, "invalid_reasons": [], "knee_offered_rps": 8.0}
+[02:27:27] done /home/bench/commerce-loadbench/results/vendure-c-knee-funnel-t3-20270101T020530Z

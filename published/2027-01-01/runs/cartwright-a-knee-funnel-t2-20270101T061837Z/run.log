@@ -1,0 +1,14 @@
+[06:18:37] run cartwright-a-knee-funnel-t2-20270101T061837Z topology=cgroup ladder=24.0,32.0,48.0 plateau=300 warmup=120
+cgroup bench-sut cpus=0-1 quota=200000us mem=2147483648
+cgroup bench-gw cpus=2 quota=100000us mem=1073741824
+cgroup bench-gen cpus=3-3 quota=100000us mem=8589934592
+[06:18:38] restore snapshot
+[06:18:46] up
+[06:19:00] gateway + edge
+{"rtt_ms": {"n": 300, "p50": 0.066, "p95": 0.097, "max": 1.419}, "clock_skew_ms": {}}
+[06:19:04] idle 15s
+[06:19:19] k6 funnel
+[06:36:20] k6 exit 0
+[06:36:20] cooldown 60s
+{"run": "cartwright-a-knee-funnel-t2-20270101T061837Z", "valid": true, "invalid_reasons": [], "knee_offered_rps": 32.0}
+[06:37:24] done /home/bench/commerce-loadbench/results/cartwright-a-knee-funnel-t2-20270101T061837Z

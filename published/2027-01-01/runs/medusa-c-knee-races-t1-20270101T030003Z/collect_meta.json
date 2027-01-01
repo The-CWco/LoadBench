@@ -1,0 +1,54 @@
+{
+ "containers": {
+  "bench-medusa-server-1": {
+   "role": "app",
+   "cgroup": {
+    "v": 2,
+    "dir": "/sys/fs/cgroup/bench-sut/4102bce1641b86378a7896fc36a63347dcef91fa12c1d044bf50e6773a56dbaf"
+   }
+  },
+  "bench-medusa-worker-1": {
+   "role": "worker",
+   "cgroup": {
+    "v": 2,
+    "dir": "/sys/fs/cgroup/bench-sut/94b94ae9d273e5d374af8634292ad3ebd73453ef255a4b9c6baf2972ea301f96"
+   }
+  },
+  "bench-medusa-db-1": {
+   "role": "db",
+   "cgroup": {
+    "v": 2,
+    "dir": "/sys/fs/cgroup/bench-sut/4869d955c142d86e05e5e3bc4e86fb293b8a20fdf11f9a972f070a5e041cd267"
+   }
+  },
+  "bench-medusa-redis-1": {
+   "role": "cache",
+   "cgroup": {
+    "v": 2,
+    "dir": "/sys/fs/cgroup/bench-sut/7a8ee8b216b66d024fd13fdafd98616eaad080dcc46289094631feabecd3b198"
+   }
+  },
+  "bench-edge": {
+   "role": "edge",
+   "cgroup": {
+    "v": 2,
+    "dir": "/sys/fs/cgroup/bench-sut/b68969d4ecfd17c8203abadd39b0d0d1f998da0294101f30524c8a476e155cb8"
+   }
+  },
+  "bench-gw": {
+   "role": "gateway",
+   "cgroup": {
+    "v": 2,
+    "dir": "/sys/fs/cgroup/bench-gw/789f024c6ea84ff1b831de1881aad9efa6f4e1485d98cfe6b7dcf1533b14bc9e"
+   }
+  },
+  "bench-k6": {
+   "role": "loadgen",
+   "cgroup": {
+    "v": 2,
+    "dir": "/sys/fs/cgroup/bench-gen/95d68035c19470dc0909e0a1906313bf8238e099d8ce491044b61a98659305e4"
+   }
+  }
+ },
+ "ncpu": 4
+}

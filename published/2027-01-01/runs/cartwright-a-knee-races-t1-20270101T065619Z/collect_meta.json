@@ -1,0 +1,61 @@
+{
+ "containers": {
+  "bench-cartwright-web-1": {
+   "role": "app",
+   "cgroup": {
+    "v": 2,
+    "dir": "/sys/fs/cgroup/bench-sut/56866ad10eb3661dc86d2320bbfa5e355bfeb5f81ca0be8b9d875a2a9930934c"
+   }
+  },
+  "bench-cartwright-worker-1": {
+   "role": "worker",
+   "cgroup": {
+    "v": 2,
+    "dir": "/sys/fs/cgroup/bench-sut/60422df13c8521ce58ed83146044586777b78a741f4e9ff4b44a8a98684ec6fe"
+   }
+  },
+  "bench-cartwright-beat-1": {
+   "role": "worker",
+   "cgroup": {
+    "v": 2,
+    "dir": "/sys/fs/cgroup/bench-sut/f7f603adecc8a77065846fa4c24323e5612a82ab5e78523788366b527b444d06"
+   }
+  },
+  "bench-cartwright-db-1": {
+   "role": "db",
+   "cgroup": {
+    "v": 2,
+    "dir": "/sys/fs/cgroup/bench-sut/1876362ad113a4bdbf39e73997b59d1c432d0cba432444f52ba203f1e40d4ed3"
+   }
+  },
+  "bench-cartwright-redis-1": {
+   "role": "cache",
+   "cgroup": {
+    "v": 2,
+    "dir": "/sys/fs/cgroup/bench-sut/ab9a81f48b01ab16274996ab2e61a8e1ae692f596f47bb584e61aa9a1f9af9af"
+   }
+  },
+  "bench-edge": {
+   "role": "edge",
+   "cgroup": {
+    "v": 2,
+    "dir": "/sys/fs/cgroup/bench-sut/07fc53bfd5ae4395646be1bed0af8783f8e875231ed7f082f6e1af8713f9f707"
+   }
+  },
+  "bench-gw": {
+   "role": "gateway",
+   "cgroup": {
+    "v": 2,
+    "dir": "/sys/fs/cgroup/bench-gw/06cff017b5b19b51cfb2628d029290208ceb35dc148888f126df8668a6b24db2"
+   }
+  },
+  "bench-k6": {
+   "role": "loadgen",
+   "cgroup": {
+    "v": 2,
+    "dir": "/sys/fs/cgroup/bench-gen/0c842a1c6af78895eb7fd407bdb3da63a748aeed96116d2812dde89e7b7be9e7"
+   }
+  }
+ },
+ "ncpu": 4
+}

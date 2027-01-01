@@ -1,0 +1,14 @@
+[09:19:08] run woocommerce-c-knee-funnel-t3-20270101T091908Z topology=cgroup ladder=6.0,8.0,12.0 plateau=300 warmup=120
+cgroup bench-sut cpus=0-1 quota=200000us mem=4294967296
+cgroup bench-gw cpus=2 quota=100000us mem=1073741824
+cgroup bench-gen cpus=3-3 quota=100000us mem=8589934592
+[09:19:09] restore snapshot
+[09:20:31] up
+[09:20:38] gateway + edge
+{"rtt_ms": {"n": 300, "p50": 0.128, "p95": 0.194, "max": 1.522}, "clock_skew_ms": {}}
+[09:20:42] idle 15s
+[09:20:57] k6 funnel
+[09:38:01] k6 exit 0
+[09:38:01] cooldown 60s
+{"run": "woocommerce-c-knee-funnel-t3-20270101T091908Z", "valid": true, "invalid_reasons": [], "knee_offered_rps": null}
+[09:39:23] done /home/bench/commerce-loadbench/results/woocommerce-c-knee-funnel-t3-20270101T091908Z

@@ -1,0 +1,14 @@
+[04:56:16] run vendure-c-knee-races-t1-20270101T045616Z topology=cgroup ladder= plateau=300 warmup=120
+cgroup bench-sut cpus=0-1 quota=200000us mem=4294967296
+cgroup bench-gw cpus=2 quota=100000us mem=1073741824
+cgroup bench-gen cpus=3-3 quota=100000us mem=8589934592
+[04:56:16] restore snapshot
+[04:56:27] up
+[04:56:40] gateway + edge
+{"rtt_ms": {"n": 300, "p50": 0.061, "p95": 0.076, "max": 1.463}, "clock_skew_ms": {}}
+[04:56:44] idle 15s
+[04:56:59] k6 races
+[05:28:44] k6 exit 0
+[05:28:44] cooldown 60s
+{"run": "vendure-c-knee-races-t1-20270101T045616Z", "valid": true, "invalid_reasons": []}
+[05:29:47] done /home/bench/commerce-loadbench/results/vendure-c-knee-races-t1-20270101T045616Z

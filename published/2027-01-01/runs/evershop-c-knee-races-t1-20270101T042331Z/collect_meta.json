@@ -1,0 +1,40 @@
+{
+ "containers": {
+  "bench-evershop-app-1": {
+   "role": "app",
+   "cgroup": {
+    "v": 2,
+    "dir": "/sys/fs/cgroup/bench-sut/727ff6441c6aa2bdaafb86d73c921da04b7b17d94f0056ec97a5d8cce9188cfe"
+   }
+  },
+  "bench-evershop-db-1": {
+   "role": "db",
+   "cgroup": {
+    "v": 2,
+    "dir": "/sys/fs/cgroup/bench-sut/1ee995d442198f792811d8965b5a7f2c5df28b001fd672920ab76e3b50b745c0"
+   }
+  },
+  "bench-edge": {
+   "role": "edge",
+   "cgroup": {
+    "v": 2,
+    "dir": "/sys/fs/cgroup/bench-sut/c5bc10e483732937439f354a3d23bdd3f7c7ecc572bd3ac831341dca3c53e307"
+   }
+  },
+  "bench-gw": {
+   "role": "gateway",
+   "cgroup": {
+    "v": 2,
+    "dir": "/sys/fs/cgroup/bench-gw/83f469961b0b434fe02d0ce141704241231f4b33e1e5f9e25a5f60b55ce31b38"
+   }
+  },
+  "bench-k6": {
+   "role": "loadgen",
+   "cgroup": {
+    "v": 2,
+    "dir": "/sys/fs/cgroup/bench-gen/8b1c9dcc67e28cc821781a43dbaeefe3d97b69c6a5752d72515e13613a2b80df"
+   }
+  }
+ },
+ "ncpu": 4
+}

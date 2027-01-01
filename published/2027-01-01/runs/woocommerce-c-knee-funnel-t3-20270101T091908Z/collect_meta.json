@@ -1,0 +1,54 @@
+{
+ "containers": {
+  "bench-woocommerce-web-1": {
+   "role": "app",
+   "cgroup": {
+    "v": 2,
+    "dir": "/sys/fs/cgroup/bench-sut/b02f2589478319417185e64edc8fc8c93c9f7fc307889b958697ad14806c2305"
+   }
+  },
+  "bench-woocommerce-cron-1": {
+   "role": "worker",
+   "cgroup": {
+    "v": 2,
+    "dir": "/sys/fs/cgroup/bench-sut/9502322bf91a4e429c023fcdbe2741ce82033c04ab42e58de9babc1e86391d1f"
+   }
+  },
+  "bench-woocommerce-db-1": {
+   "role": "db",
+   "cgroup": {
+    "v": 2,
+    "dir": "/sys/fs/cgroup/bench-sut/ce472b9bd2f3a7b45395be1d99faa887a9cd5706490a4d2a101f2d49314d21ab"
+   }
+  },
+  "bench-woocommerce-redis-1": {
+   "role": "cache",
+   "cgroup": {
+    "v": 2,
+    "dir": "/sys/fs/cgroup/bench-sut/f3a17558a7948bb2d967be0f6cbf1e19b1df524fb2e76e64f6fffc157d904b18"
+   }
+  },
+  "bench-edge": {
+   "role": "edge",
+   "cgroup": {
+    "v": 2,
+    "dir": "/sys/fs/cgroup/bench-sut/4ec257bc99b3341bb49b4e71364584a7147f17e8677aefef562fdb128a3940c6"
+   }
+  },
+  "bench-gw": {
+   "role": "gateway",
+   "cgroup": {
+    "v": 2,
+    "dir": "/sys/fs/cgroup/bench-gw/669093ba536b6ae4623902338518a0c6180138462d5610816f203e6f7b668313"
+   }
+  },
+  "bench-k6": {
+   "role": "loadgen",
+   "cgroup": {
+    "v": 2,
+    "dir": "/sys/fs/cgroup/bench-gen/bdaf458bc0ec562521908e6ccb412641ec033c08cca32f07e6fd76836391d929"
+   }
+  }
+ },
+ "ncpu": 4
+}
