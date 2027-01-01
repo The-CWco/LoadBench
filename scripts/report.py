@@ -309,6 +309,25 @@ def run(d):
     # 1.06 requests per browse journey that way, against 4.5 on a held step), so that all-steps ratio is never used.
     # The first step is the least overloaded measurement such a probe has; calibrate.py uses it only when no probe held.
     held = [(s["start"], s["end"]) for s in out["stages"] if s["passes_slo"]]
+    # An engine slower than the latency SLO at any load has no such step, and journeys abort on failures, not on slowness.
+    # So when no step with enough requests to be judged meets the SLO, and one misses p95, calibration uses the steps the
+    # engine still answered: no failures or drops beyond the SLO's limits, and p95 within twice the lightest step's (past
+    # that it is queueing). The knee stays empty; this only sizes journeys and says where latency is reported.
+    judged = [s for s in out["stages"] if s["aggregate"]["n"] >= MIN_N["p95"]]
+    unreachable = (not any(s["passes_slo"] for s in judged)
+                   and any((s["aggregate"]["p95"] or 0) > slo["p95_ms"] for s in judged))
+    answering = []
+    if unreachable:
+        floor = out["stages"][0]["aggregate"]["p95"] or 0
+        for s in out["stages"]:
+            a = s["aggregate"]
+            if not (a["p95"] is not None and a["p95"] <= 2 * floor and a["true_fail_pct"] < slo["true_fail_pct"]
+                    and a["dropped_pct"] < slo["dropped_pct"]): break
+            answering.append(s)
+        held = [(s["start"], s["end"]) for s in answering]
+    out["slo_unreachable"] = unreachable
+    out["answering_step"] = answering[-1]["step"] if answering else None
+    out["answering_knee_rps"] = answering[-1]["offered_rps"] if answering else None
     out["req_per_iter_basis"] = "held" if held else "overload"
     held = held or [(s["start"], s["end"]) for s in out["stages"][:1]] or [(-1e18, 1e18)]
     inw = lambda t: any(a <= t <= b for a, b in held)
@@ -488,6 +507,12 @@ def aggregate(results, outdir):
         # the conservative knee: highest step every trial passed; numbers are medians at that step
         kstep = min([m["knee_step"] for m in ms if m["knee_step"] is not None], default=None)
         if any(m["knee_step"] is None for m in ms): kstep = None          # a trial that passed no step has no knee
+        if all(m.get("slo_unreachable") for m in ms):
+            # no knee to report, but the engine still ran: its rows come from the highest step every trial answered
+            kstep = min((m["answering_step"] for m in ms if m.get("answering_step") is not None), default=None)
+            if kstep is not None:
+                T.setdefault("unmet", []).append(f"{e} (tier {tier}): no load level met the latency SLO, so it has no knee; "
+                    f"its rows are measured at {ms[0]['stages'][kstep]['offered_rps']} req/s offered, the highest it answered without failures")
         at = [m["stages"][kstep] for m in ms] if kstep is not None else []
         classes = sorted({c for s in at for c in s["by_cls"]}) + ["aggregate"]
         for c in classes:
@@ -609,6 +634,7 @@ def markdown(T, cfg):
         for r in rows:
             L.append("| " + " | ".join((fmt(r.get(k), nd) if isinstance(r.get(k), dict) or r.get(k) is None else str(r.get(k))) for _, k, nd in cols) + " |")
         L.append("")
+    for note in T.get("unmet", []): L += [f"> **No knee:** {note}.", ""]
     table("Table A: throughput and latency at the knee", T["A"], [("Engine", "engine", 0), ("Tier", "tier", 0), ("Mode", "mode", 0), ("Class", "class", 0),
           ("Knee (offered req/s, excl. fuzz)", "knee_offered_rps", 0), ("Knee, spec rule incl. fuzz", "knee_all_traffic_rps", 0), ("Sustained req/s", "sustained_rps", 1), ("Orders/min (DB, paid)", "orders_per_min", 1),
           ("p50", "p50", 0), ("p95", "p95", 0), ("p99", "p99", 0), ("p99.9", "p999", 0), ("Rejects %", "rejected_pct", 2), ("Shed %", "shed_pct", 2), ("True fail %", "true_fail_pct", 2), ("Unexpected 4xx %", "unexpected_4xx_pct", 2)])

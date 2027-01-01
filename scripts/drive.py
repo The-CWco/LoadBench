@@ -76,7 +76,8 @@ def calibrated_ladder(e, tier, mode):
     if not m.get("valid"): sys.exit(f"calibrated probe for {e} is invalid: {m.get('invalid_reasons')} ({d2})")
     P = CFG["protocol"]
     # no step held: the knee is below the probe's first step, so the measured ladder is centred on half of it
-    k = m.get("knee_offered_rps") or P["probe_ladder"][0] / 2
+    # an engine that never meets the latency SLO is measured around the highest rate it answers without failures
+    k = (m.get("answering_knee_rps") if m.get("slo_unreachable") else m.get("knee_offered_rps")) or P["probe_ladder"][0] / 2
     # measured ladder: the step below the probe knee, the knee, and the next step up (each a full plateau)
     ladder = [round(k * 0.75, 1), round(k, 1), round(k * 1.5, 1)]
     size_calibration(e, tier, mode, done + [d2], ladder[0])

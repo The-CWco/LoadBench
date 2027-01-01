@@ -172,3 +172,9 @@ the fuzz leak count, or the test fails.
 - **Oversell evidence.** `invariants()` also names the oversold items (`info_oversold`).
 - **Images are pinned by digest**, the load generator included.
 - **Tier C** (2 vCPU / 4 GB) and per-engine settings: `docs/TUNING.md`.
+- **An engine that never meets the latency SLO (Dec 31).** If no load step with enough requests to judge p95 meets the
+  SLO, the engine has no knee, and the report says so. Its journeys are still sized, and its latencies still reported,
+  on the steps it answered: failures and drops within the SLO's limits, and p95 no more than twice that of the lightest
+  step. The measured ladder is centred on the highest such rate. Engines that meet the SLO at any judged step are
+  treated as before. WooCommerce at 2 vCPU / 4 GB is the case that needed this: its category and search requests take
+  about 1.2 s with no queueing.

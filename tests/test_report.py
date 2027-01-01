@@ -174,6 +174,14 @@ class T(unittest.TestCase):
         self.assertEqual(m["calibration_drift"], {}); self.assertTrue(m["valid"], m["invalid_reasons"])
         self.assertEqual(m["req_per_iter"]["admin"], 1.0)
 
+    def test_an_engine_slower_than_the_slo_is_still_calibrated_and_reported(self):
+        m = report.run(make_run(self.root, "slow1", (900, 900)))
+        self.assertTrue(m["slo_unreachable"]); self.assertIsNone(m["knee_offered_rps"])
+        self.assertEqual((m["answering_step"], m["req_per_iter_basis"]), (1, "held"))
+        queueing = report.run(make_run(self.root, "slow2", (900, 5000)))   # past twice the lightest p95: not answering
+        self.assertEqual(queueing["answering_step"], 0)
+        self.assertFalse(report.run(make_run(self.root, "fast", (100, 900)))["slo_unreachable"])
+
     def test_admin_kinds_are_weighted_by_the_config_not_by_the_draw(self):
         d = make_run(self.root, "k1", (100, 100))
         T0 = 1_800_000_000.0; pts = []
