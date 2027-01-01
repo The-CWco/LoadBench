@@ -618,7 +618,8 @@ def leaders(T):
 
 def markdown(T, cfg):
     L = ["# Results", ""]
-    topos = sorted({(r.get("topology") or "unknown") for r in T["E"]["runs"]})
+    # contract checks measure nothing and always run in the local topology: they say nothing about where the figures came from
+    topos = sorted({(r.get("topology") or "unknown") for r in T["E"]["runs"] if r.get("suite") != "contract"})
     scales = sorted({str(r.get("dataset_scale")) for r in T["E"]["runs"]})
     if scales != ["1.0"]:
         L += [f"> **Smoke data:** dataset scale {', '.join(scales)} (full scale is 1.0). These numbers only show that the harness and adapter work.", ""]
