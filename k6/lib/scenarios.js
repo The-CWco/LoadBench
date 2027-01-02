@@ -41,6 +41,25 @@ export function funnelScenarios(cfg, env, calib = {}) {
   }
   return sc;
 }
+// Write-only load (k6/writes.js): LADDER is shoppers a second, the same shoppers on every engine, so no calibration is
+// needed. cartShare of them only build and edit a cart; the others place and pay an order.
+export function writeScenarios(cfg, env, cartShare) {
+  const ladder = (env.LADDER || '').split(',').filter(Boolean).map(Number);
+  if (!ladder.length) throw new Error('LADDER (shoppers a second per step) is required');
+  const plateau = Number(env.PLATEAU_S || cfg.protocol.plateau_s), warm = Number(env.WARMUP_S ?? cfg.protocol.warmup_s);
+  const maxVUs = Number(env.MAX_VUS || cfg.loadgen.max_vus), top = Math.max(...ladder);
+  const sc = {};
+  for (const [name, share] of [['cart', cartShare], ['checkout', 1 - cartShare]]) {
+    if (share <= 0) continue;
+    const perHour = (r) => Math.max(1, Math.round(r * share * 3600));
+    // an order waits twice on the payment gateway, so a healthy one takes seconds: VUs for 6 s of arrivals are ready up front
+    const pa = Math.min(maxVUs, Math.max(10, Math.ceil(top * share * 6)));
+    sc[name] = { executor: 'ramping-arrival-rate', exec: name, startRate: perHour(ladder[0]), timeUnit: '1h', preAllocatedVUs: pa,
+      maxVUs: Math.max(pa, Math.ceil(maxVUs * share)), stages: ladderStages(cfg, ladder, plateau, warm, ladder[0]).map((x) => ({ duration: x.duration, target: perHour(x.target) })),
+      tags: { bucket: name } };
+  }
+  return sc;
+}
 export function stepBoundaries(cfg, ladder, plateauS, warmupS) {
   // seconds from test start: [{step, rate, start, end}] for plateau stats (ramp excluded)
   const out = []; let t = warmupS; const ramp = cfg.protocol.ramp_s;

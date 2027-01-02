@@ -2,7 +2,7 @@
 """Every published number comes from here, computed from raw files only.
   report.py run RUN_DIR            -> RUN_DIR/metrics.json
   report.py aggregate RESULTS_DIR OUT_DIR  -> tables.json, REPORT.md, table_*.csv"""
-import csv, datetime as dt, gzip, json, math, os, statistics as st, sys
+import csv, datetime as dt, gzip, json, math, os, re, statistics as st, sys
 from collections import defaultdict
 import report_views
 
@@ -156,6 +156,50 @@ def db_diff(b, a, kind, orders):
     out["wal_bytes_per_1k_orders"] = round(out["wal_bytes"] * k) if k and out.get("wal_bytes") is not None else None
     return out
 
+WRITE_SUITES = ("writes", "orders")
+ORDERS_SHORT_MAX = 0.05     # a step is held only if the paid orders fall short of the offered ones by no more than this share
+NO_STOCK_MAX = 0.01         # more orders refused for stock than this: the dataset ran dry, which is the harness's fault
+
+
+def deadlocks_between(act, a, b):
+    """Deadlocks the database counted from a to b (its own counter, sampled every second), or None when it was not sampled."""
+    xs = [(float(r["ts"]), int(r["deadlocks"])) for r in act if (r.get("deadlocks") or "").isdigit()]
+    upto = [v for t, v in xs if t <= b]
+    if not upto: return None
+    before = [v for t, v in xs if t < a]
+    return max(0, upto[-1] - (before[-1] if before else xs[0][1]))
+
+
+def deadlock_tables(text, kind):
+    """{table: mentions} in what the database logged about its deadlocks: where the locks that crossed were."""
+    out = defaultdict(int)
+    pat = r"of table `[^`]+`\.`([^`]+)`" if kind == "mysql" else r'in relation "([^"]+)"'
+    for t in re.findall(pat, text or ""): out[t] += 1
+    return dict(sorted(out.items(), key=lambda kv: -kv[1]))
+
+
+def write_step(s, sel, results, dl_answers, orders, act, man):
+    """Figures of one step of the write-only load, and whether the step is held: the latency and failure limits of every
+    run, and orders keeping up with the shoppers who came to order (out-of-stock answers are left out of that count)."""
+    a, b = s["start"], s["end"]; dur = b - a
+    w = [x for x in sel if x[5] == "w"]
+    res = defaultdict(int)
+    for t, v, r in results:
+        if a <= t < b: res[r] += int(v)
+    share = 1.0 if man["suite"] == "orders" else 1 - man["bench"]["writes"]["cart_share"]
+    offered = s["offered_rps"] * share * dur
+    paid = sum(1 for o in orders if a <= (o.get("created_at") or 0) < b and o.get("paid_at"))
+    short = offered - res["no_stock"] - paid
+    # arrivals are evenly spaced, and an order that began just before the step's edge lands on the other side of it
+    kept = short <= max(3, ORDERS_SHORT_MAX * offered)
+    s["writes"] = {"shoppers_per_s": s["offered_rps"], "write_rps": round(sum(1 for x in w if x[2] == "ok") / dur, 2),
+                   "write_share_pct": round(100 * len(w) / len(sel), 1) if sel else None,
+                   "orders_offered_rps": round(offered / dur, 3), "orders_paid_rps": round(paid / dur, 3), "orders_kept_up": kept,
+                   "order_results": dict(res), "deadlocks_db": deadlocks_between(act, a - man["ramp_s"], b),
+                   "deadlock_answers": int(sum(v for t, v in dl_answers if a - man["ramp_s"] <= t < b))}
+    s["passes_slo"] = s["passes_slo"] and kept
+
+
 def recovery(gw, orders):
     """share of fault-injected, confirmed intents that the engine marked paid within 60 s of the confirm"""
     if not gw: return None
@@ -208,10 +252,12 @@ def judge_races(races, rcfg):
 def run(d):
     man = jload(os.path.join(d, "manifest.json")); cfg = man["bench"]
     k6p = os.path.join(d, "k6.json.gz")
-    pts = defaultdict(list); drops = []; t0 = None; races = defaultdict(int); race_err = defaultdict(int); iters = defaultdict(float); race_ms = defaultdict(list); empties = []; iter_pts = []; admin_iter = []; jreq = []; jops = defaultdict(float)
+    pts = defaultdict(list); drops = []; t0 = None; races = defaultdict(int); race_err = defaultdict(int); iters = defaultdict(float); race_ms = defaultdict(list); empties = []; iter_pts = []; admin_iter = []; jreq = []; jops = defaultdict(float); order_results = []; dl_answers = []
     for m, t, v, tags in read_k6(k6p):
         t0 = t if t0 is None or t < t0 else t0
-        if m == "lat": pts[tags.get("svc", "internal")].append((t, v, tags.get("outcome"), tags.get("bucket"), tags.get("cls")))
+        if m == "lat": pts[tags.get("svc", "internal")].append((t, v, tags.get("outcome"), tags.get("bucket"), tags.get("cls"), tags.get("rw")))
+        elif m == "order_results": order_results.append((t, v, tags.get("result")))
+        elif m == "deadlock_answers": dl_answers.append((t, v))
         elif m == "dropped_iterations": drops.append((t, v, tags.get("scenario")))
         elif m == "race_outcomes": races[(tags.get("race"), tags.get("result"))] += v
         elif m == "race_errors": race_err[(tags.get("race"), tags.get("detail"))] += v
@@ -242,6 +288,7 @@ def run(d):
         out["race_seconds"] = {k: [round(sorted(x)[len(x) // 2] / 1000, 1), round(max(x) / 1000, 1)] for k, x in sorted(race_ms.items())}
         for r in judge_races(races, cfg.get("races", {})): out["valid"] = False; out["invalid_reasons"].append(r)
         jsave(out, os.path.join(d, "metrics.json")); return out
+    act = [r for r in csv.DictReader(open(os.path.join(d, "dbact.csv")))] if os.path.exists(os.path.join(d, "dbact.csv")) else []
     stages = stages_of(man, t0)
     slo = cfg["slo"]; out["stages"] = []
     deliveries = (gw or {}).get("deliveries", [])
@@ -297,6 +344,7 @@ def run(d):
                          "admin_ops": sum(v for t, v, sc in iter_pts if sc == "admin" and a <= t < b),
                          "admin_op_ms": {"p50": pct([v for t, v in admin_iter if a <= t < b], .5), "p95": pct([v for t, v in admin_iter if a <= t < b], .95)},
                          "p99_sample_count": agg_k["n"], "p95_judged": agg_k["n"] >= MIN_N["p95"], "p99_judged": agg_k["n"] >= MIN_N["p99"]}
+        if out["suite"] in WRITE_SUITES: write_step(s, sel, order_results, dl_answers, orders, act, man)
         out["stages"].append(s)
     knee = None
     for s in out["stages"]:
@@ -459,7 +507,6 @@ def run(d):
     out["idle"] = res_window(idle, -1, t0, ncpu) if idle else None
     w0, w1 = stages[0]["start"] - man["ramp_s"], stages[-1]["end"]
     out["window"] = {"resources": res_window(stats, w0, w1, ncpu)}
-    act = [r for r in csv.DictReader(open(os.path.join(d, "dbact.csv")))] if os.path.exists(os.path.join(d, "dbact.csv")) else []
     actw = [r for r in act if w0 <= float(r["ts"]) <= w1]
     if actw:
         tc = [int(r["total"]) for r in actw]
@@ -470,6 +517,12 @@ def run(d):
     out["db"] = db_diff(jload(os.path.join(d, "catalog_before.json")), jload(os.path.join(d, "catalog_after.json")), man.get("db_kind", "pg"), len(wo))
     out["db_kind"] = man.get("db_kind", "pg")
     out["invariants"] = jload(os.path.join(d, "invariants.json"))
+    if out["suite"] in WRITE_SUITES:
+        p = os.path.join(d, "deadlocks.log")
+        out["deadlock_tables"] = deadlock_tables(open(p, errors="replace").read(), out["db_kind"]) if os.path.exists(p) else {}
+        dry = sum(s["writes"]["order_results"].get("no_stock", 0) for s in out["stages"]); n = sum(sum(s["writes"]["order_results"].values()) for s in out["stages"])
+        if dry > NO_STOCK_MAX * n:
+            out["valid"] = False; out["invalid_reasons"].append(f"stock ran out: {dry} of {n} orders were refused for it, so the load was not the one intended")
     out["webhook_recovery"] = recovery(gw, orders)
     out["gateway_stats"] = (gw or {}).get("stats")
     jsave(out, os.path.join(d, "metrics.json"))
@@ -497,6 +550,9 @@ def aggregate(results, outdir):
     for m in runs:
         # trials are only comparable with the same ladder and the same buckets
         if m["suite"] == "funnel": groups[(m["engine"], m["tier"], m["mode"], tuple(m.get("ladder", [])), m.get("buckets") or "all")].append(m)
+    writes = defaultdict(list)
+    for m in runs:
+        if m["suite"] in WRITE_SUITES: writes[(m["suite"], m["engine"], m["tier"], m["mode"], tuple(m.get("ladder", [])))].append(m)
     races = defaultdict(list)
     for m in runs:
         if m["suite"] == "races": races[(m["engine"], m["tier"])].append(m)
@@ -590,8 +646,9 @@ def aggregate(results, outdir):
     race_cfgs = [(m, ((jload(os.path.join(results, m["run"], "manifest.json"), {}) or {}).get("bench") or cfg).get("races", {}))
                  for ms in races.values() for m in ms]
     slos = {m["run"]: ((jload(os.path.join(results, m["run"], "manifest.json"), {}) or {}).get("bench") or cfg)["slo"]
-            for ms in groups.values() for m in ms}
+            for ms in [*groups.values(), *writes.values()] for m in ms}
     T["G"] = report_views.build(groups, race_cfgs, slos, MIN_N)
+    T["W"] = report_views.build_writes(writes, slos, MIN_N)
     os.makedirs(outdir, exist_ok=True)
     for name, svg in report_views.charts(T["G"]).items(): open(os.path.join(outdir, name), "w").write(svg)
     jsave(T, os.path.join(outdir, "tables.json"))
@@ -634,7 +691,8 @@ def markdown(T, cfg):
         why = "single-host or local runs" if topos != ["vm"] else "the VM harness has not been validated yet (no reviewed vm-validation.json)"
         L += [f"> **Harness validity check, not for publication:** {why}. Topologies in these results: {', '.join(topos)}.", ""]
     L += ["Generated by scripts/report.py from raw files. Values: median (min–max) over valid trials.", ""]
-    L += report_views.markdown(T["G"])
+    L += report_views.markdown(T["G"]) if T["G"]["engines"] or T["G"]["races"] or not T["W"] else []
+    L += report_views.writes_markdown(T["W"], cfg)
     def table(title, rows, cols):
         L.extend([f"## {title}", "", "| " + " | ".join(h for h, _, _ in cols) + " |", "|" + "---|" * len(cols)])
         for r in rows:

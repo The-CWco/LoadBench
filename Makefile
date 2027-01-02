@@ -6,8 +6,9 @@ TRIAL ?= 1
 TRIALS ?= 3
 ENGINES ?= saleor,medusa,vendure   # evershop and woocommerce join once their adapters exist
 SCALE ?= 1.0
+comma := ,
 
-.PHONY: bench admin-fixed prepare dataset test test-unit test-e2e contract run races probe calibrate campaign report plan
+.PHONY: bench writes admin-fixed prepare dataset test test-unit test-e2e contract run races probe calibrate campaign report plan
 
 dataset:                       ## canonical dataset (seed 42) + sha256
 	python3 dataset/generate.py --scale $(SCALE)
@@ -46,6 +47,9 @@ plan:
 
 bench:                         ## THE benchmark, one command: make bench ENGINES=saleor,medusa,vendure TIER=a
 	python3 scripts/drive.py run --engines $(ENGINES) --tier $(TIER) --mode $(MODE) --trials $(TRIALS)
+
+writes:                        ## write-only load until each engine saturates: make writes ENGINES=... TIER=c TRIALS=1 [SUITES=orders]
+	python3 scripts/drive.py writes --engines $(ENGINES) --tier $(TIER) --mode $(MODE) --trials $(TRIALS) --suites $(or $(SUITES),orders$(comma)writes)
 
 admin-fixed:                   ## not gated: admin alone at the same ops/min on each engine (ADMIN_OPS_PER_MIN, default 30)
 	python3 scripts/drive.py admin-fixed --engines $(ENGINES) --tier $(TIER) --mode $(MODE)

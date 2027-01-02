@@ -1,6 +1,7 @@
 'use strict';
 // A tiny in-memory store that speaks a REST API, used to test the harness end to end without a real engine.
-// FAKE_BUGS=oversell,double_capture,coupon,leak plants defects the invariants and classifier must catch.
+// FAKE_WRITE_MS=20 makes writes queue for 20 ms each, so the engine saturates at a known 50 writes a second.
+// FAKE_BUGS=oversell,double_capture,coupon,leak,deadlock plants defects the invariants and classifier must catch.
 const http = require('http');
 const { verify } = require('../../mock-gateway/gateway');
 const BUGS = new Set((process.env.FAKE_BUGS || '').split(',').filter(Boolean));
@@ -16,6 +17,28 @@ function reset() {
   for (const p of db.products) for (const v of p.variants) { db.variants.set(v.sku, { ...v, product: p.id, active: p.active, reserved: 0 }); db.initial.set(v.sku, v.stock); }
 }
 reset();
+const WRITE_MS = Number(process.env.FAKE_WRITE_MS || 0);
+let writeQueue = Promise.resolve();
+const queued = () => (writeQueue = writeQueue.then(() => sleep(WRITE_MS)));
+// Row locks held until release, as a database transaction holds them. A checkout locks its stock rows one after another:
+// sorted by sku, or (bug "deadlock") in the order of the cart's lines. A wait that closes a cycle is the deadlock: that
+// transaction is the victim and gets the error PostgreSQL gives.
+const rows = new Map();   // sku -> { owner, waiters: [] }
+const waitsFor = new Map();   // tx -> sku
+async function lockRow(tx, sku) {
+  const r = rows.get(sku);
+  if (!r) { rows.set(sku, { owner: tx, waiters: [] }); return; }
+  for (let o = r.owner; o !== undefined;) { if (o === tx) throw new Error('deadlock detected'); const w = waitsFor.get(o); o = w === undefined ? undefined : rows.get(w).owner; }
+  waitsFor.set(tx, sku);
+  await new Promise((go) => r.waiters.push({ tx, go }));
+}
+function unlock(held) {
+  for (const sku of held) { const r = rows.get(sku); const n = r.waiters.shift(); if (!n) rows.delete(sku); else { r.owner = n.tx; waitsFor.delete(n.tx); n.go(); } }
+}
+async function stockLocks(lines) {
+  const tx = {}, held = []; let skus = [...new Set(lines.map((l) => l.sku))]; if (!BUGS.has('deadlock')) skus.sort();
+  try { for (const s of skus) { await lockRow(tx, s); held.push(s); await sleep(30); } } finally { unlock(held); }
+}
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const J = (res, st, o, h = {}) => { const b = JSON.stringify(o); res.writeHead(st, { 'content-type': 'application/json', ...h }); res.end(b); };
 const gwPost = (path, body, key) => new Promise((resolve) => {
@@ -31,6 +54,7 @@ function total(c) {
 }
 async function route(m, p, b, h, raw) {
   await sleep(1);
+  if (WRITE_MS && m !== 'GET' && !p.startsWith('/__')) await queued();
   if (p === '/health') return [200, { ok: true }];
   if (p === '/__reset' && m === 'POST') { reset(); return [200, {}]; }
   if (p === '/store/home') return [200, { featured: db.products.slice(0, 8).map((x) => x.id) }];
@@ -60,6 +84,8 @@ async function route(m, p, b, h, raw) {
     if (r[2] === 'checkout' && m === 'POST') {
       if (c.done) return [409, { error: 'already completed', order: c.order }];
       if (!c.lines.length || !c.address || !c.shipping) return [400, { error: 'incomplete' }];
+      await stockLocks(c.lines);
+      if (c.done) return [409, { error: 'already completed', order: c.order }];   // the other tab of a double submit
       for (const l of c.lines) { const v = db.variants.get(l.sku); if (!BUGS.has('oversell') && v.stock < l.qty) return [409, { error: 'out of stock' }]; }
       if (c.coupon) { const k = db.coupons.get(c.coupon); if (!BUGS.has('coupon') && k.usage_limit && k.used >= k.usage_limit) return [409, { error: 'coupon used' }]; }
       // "transaction": no awaits between the checks above and the writes below

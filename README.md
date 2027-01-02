@@ -40,6 +40,12 @@ make prepare ENGINE=vendure  # steps 1-4 for one engine
 make run ENGINE=vendure TIER=a MODE=knee TRIAL=1 LADDER=4,8,12   # one trial
 ```
 
+Writes only, until each engine saturates (orders a second, writes a second, deadlocks):
+
+```
+make writes ENGINES=saleor,medusa,vendure TIER=c TRIALS=1      # SUITES=orders for orders alone
+```
+
 `TOPOLOGY=cgroup` (one host, three cpuset-pinned memory-capped cgroups) is what the published results use; the report
 labels them as single-host. `TOPOLOGY=vm` (three hosts; `SUT_DOCKER_HOST`, `GW_DOCKER_HOST` as `ssh://user@host`) exists
 but has not been validated.
@@ -53,7 +59,7 @@ but has not been validated.
 | `mock-gateway/` | intents, confirm, capture, refund, signed webhooks with retries, seeded 3 % faults, race barrier, event log |
 | `edge/` | the one nginx config every engine sits behind (knee / defense) |
 | `common/` | shared PostgreSQL and MySQL configs, catalog queries |
-| `k6/` | `funnel.js` (open model, all 7 buckets), `races.js` (barrier waves), `fuzzer.js`, `admin_bulk.js`, `contract.js` |
+| `k6/` | `funnel.js` (open model, all 7 buckets), `writes.js` and `orders.js` (write-only load), `races.js` (barrier waves), `fuzzer.js`, `admin_bulk.js`, `contract.js` |
 | `engines/<x>/` | an adapter: `hooks.sh`, `k6.js`, `engine.yaml`, compose, seed, payment plugin, `invariants.sql` |
 | `engines/_fake/` | reference adapter and in-memory engine used by the self-test; it can plant defects |
 | `scripts/` | `run.sh` (one trial), `drive.py` (balanced campaign), collectors, `gates.py`, `report.py` |

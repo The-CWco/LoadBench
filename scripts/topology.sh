@@ -85,6 +85,15 @@ db_catalog() {
   local k; k=$(python3 -c "import json;print(json.load(open('$D/db.json'))['kind'])"); [ "$k" = none ] && { echo null; return 0; }
   if [ "$k" = pg ]; then db_psql < "$ROOT/common/pg_catalog.sql"; else db_mysql < "$ROOT/common/mysql_catalog.sql"; fi
 }
+# What the database itself wrote about deadlocks: PostgreSQL logs each one with its statements and tables; MySQL keeps the
+# latest. The counts come from the counters (dbsample.sh, db_catalog); this says which tables were involved.
+db_deadlocks() {
+  local k c; read -r k c < <(python3 -c "import json;d=json.load(open('$D/db.json'));print(d['kind'],d.get('container','-'))")
+  case "$k" in
+    pg) { sut_docker logs --since "$1" "$c" 2>&1 | grep -A 12 'deadlock detected' || true; } | head -c 2000000 ;;
+    mysql) echo "show engine innodb status\G" | db_mysql | sed -n '/LATEST DETECTED DEADLOCK/,/^TRANSACTIONS/p' | head -c 200000 ;;
+  esac
+}
 db_reset_statements() {
   local k; k=$(python3 -c "import json;print(json.load(open('$D/db.json'))['kind'])"); [ "$k" = none ] && { echo null; return 0; }
   if [ "$k" = pg ]; then echo "select pg_stat_statements_reset();" | db_psql >/dev/null; else echo "truncate performance_schema.events_statements_summary_by_digest;" | db_mysql >/dev/null; fi

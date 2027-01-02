@@ -168,6 +168,9 @@ Ladder: rates are expressed as total requests/s. Default ladder per tier in `ben
 plateau so the knee definition (5-minute plateau) is met; the 15-minute window is three plateaus around the expected
 knee (`make probe` finds it with a short ladder first; the probe is recorded and never reported).
 
+Write-only load (`writes.js`, `orders.js`): the same open model with only carts and orders, at a rate in shoppers a second that
+climbs past saturation; see METHODOLOGY, "Write-only load".
+
 Races (`races.js`, closed model, `per-vu-iterations` + a barrier on the gateway host that answers every VU at the same instant):
 1. last units: 200 buyers on one SKU with stock 5 → exactly 5 orders, 0 negative stock
 2. single-use coupon: 100 buyers apply one single-use code → ≤ 1 order uses it

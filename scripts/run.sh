@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
-# One trial:  run.sh ENGINE TIER MODE TRIAL SUITE        (SUITE: funnel | races | fuzzer | admin_bulk)
-# Env: LADDER (total req/s per plateau, comma list; required for funnel/fuzzer/admin_bulk), PLATEAU_S, WARMUP_S, COOLDOWN_S,
+# One trial:  run.sh ENGINE TIER MODE TRIAL SUITE        (SUITE: funnel | writes | orders | races | fuzzer | admin_bulk)
+# Env: LADDER (total req/s per plateau, comma list; required for funnel/fuzzer/admin_bulk; shoppers/s for writes/orders), PLATEAU_S, WARMUP_S, COOLDOWN_S,
 #      TOPOLOGY=local|cgroup|vm, SUT_SSH / GW_SSH (vm), KEEP=1 (leave stack up), RESULTS (default results/)
 set -euo pipefail
 # The body is a function so bash parses the whole file before running it (editing a running script is then safe).
@@ -96,13 +96,14 @@ gw_dump > "$D/gateway_events.json"
 orders_since "$t_start" > "$D/orders.json" || log "orders_since failed"
 invariants > "$D/invariants.json" || log "invariants failed"
 counts > "$D/counts_after.json" || true
+db_deadlocks "$t_start" > "$D/deadlocks.log" || log "deadlock details not read"
 for c in $(python3 -c "import json,sys;print(' '.join(json.loads(sys.argv[1])))" "$(roles)"); do docker logs --tail 300 "$c" > "$D/logs/$c.log" 2>&1 || true; done
 for p in "${PIDS[@]}"; do kill "$p" 2>/dev/null || true; wait "$p" 2>/dev/null || true; done; PIDS=()   # collectors stop with the run
 
 python3 - "$D" "$RUN_ID" "$E" "$TIER" "$MODE" "$TRIAL" "$SUITE" "${LADDER:-}" "$PLATEAU_S" "$WARMUP_S" "$RAMP_S" "$TOPOLOGY" "$t_start" <<'PY'
 import json, sys, os, platform, subprocess
 d, rid, e, tier, mode, trial, suite, ladder, plat, warm, ramp, topo, t0 = sys.argv[1:]
-man = {"run": rid, "buckets": os.environ.get("BUCKETS") or {"admin_fixed": "admin", "admin_bulk": "admin", "fuzzer": "fuzz"}.get(suite, "all"), "engine": e, "tier": tier, "mode": mode, "trial": int(trial), "suite": suite,
+man = {"run": rid, "buckets": os.environ.get("BUCKETS") or {"admin_fixed": "admin", "admin_bulk": "admin", "fuzzer": "fuzz", "writes": "cart,checkout", "orders": "checkout"}.get(suite, "all"), "engine": e, "tier": tier, "mode": mode, "trial": int(trial), "suite": suite,
        "ladder": [float(x) for x in ladder.split(",") if x], "plateau_s": int(plat), "warmup_s": int(warm), "ramp_s": int(ramp),
        "topology": topo, "t_start": int(t0), "bench": json.load(open(os.path.join(d, "run/bench.json"))),
        "dataset": {"path": os.environ["DATASET"], "sha256": open(os.environ["DATASET"] + ".sha256").read().split()[0],

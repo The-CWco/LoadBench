@@ -5,7 +5,7 @@ up() {
   # shellcheck disable=SC2046
   sut_docker run -d --name bench-fake-app --network host $(cg_args "$SUT_CGROUP") -v "$ROOT:/bench:ro" -w /bench \
     -e DATASET=/bench/dataset/.generated/canonical.json -e PORT=$FAKE_PORT -e GATEWAY_URL=http://$GW_HOST:9099 \
-    -e SELF_URL=http://127.0.0.1:$FAKE_PORT -e FAKE_BUGS="${FAKE_BUGS:-}" node:22-alpine@sha256:83d923b3c7447fd998cbada9d918d67f64efc7375a104f4ce681f0e8cd496400 node engines/_fake/server.js >/dev/null
+    -e SELF_URL=http://127.0.0.1:$FAKE_PORT -e FAKE_BUGS="${FAKE_BUGS:-}" -e FAKE_WRITE_MS="${FAKE_WRITE_MS:-}" node:22-alpine@sha256:83d923b3c7447fd998cbada9d918d67f64efc7375a104f4ce681f0e8cd496400 node engines/_fake/server.js >/dev/null
 }
 down() { sut_docker rm -f bench-fake-app >/dev/null 2>&1 || true; }
 ready() { curl -sf "http://127.0.0.1:$FAKE_PORT/health" >/dev/null; }

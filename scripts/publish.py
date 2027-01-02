@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """publish.py RESULTS_DIR OUT_DIR - copy the measured runs of a campaign into a directory that can be made public.
 
-Kept: every funnel and races run, with the raw files report.py computes from, so anyone can recompute the figures.
+Kept: every funnel, write-only and races run, with the raw files report.py computes from, so anyone can recompute the figures.
 Left out: calibration probes, adapter contract checks, logs/ and run/ (they hold the generated test credentials).
 Redacted: the mock gateway's payment client secrets, and k6's setup_data (session tokens).
 Fails if any password, token or key the harness generated is still present in what was written."""
@@ -33,7 +33,7 @@ def main(src, out):
     secrets, n = set(), 0
     for run in sorted(os.listdir(src)):
         d = os.path.join(src, run); m = os.path.join(d, "manifest.json")
-        if not os.path.isfile(m) or json.load(open(m)).get("suite", "funnel") not in ("funnel", "races"): continue
+        if not os.path.isfile(m) or json.load(open(m)).get("suite", "funnel") not in ("funnel", "races", "writes", "orders"): continue
         h = os.path.join(d, "run", "handles.json")
         if os.path.exists(h): secrets |= secrets_in(json.load(open(h)))
         os.makedirs(os.path.join(out, run))

@@ -207,6 +207,65 @@ class T(unittest.TestCase):
     def test_percentile(self):
         self.assertEqual(report.pct([1, 2, 3, 4], 0.5), 2.5); self.assertIsNone(report.pct([], .5))
 
+class WriteLoad(unittest.TestCase):
+    """The write-only suites: what counts as saturation, what counts as a deadlock, and that neither hides the other."""
+    def setUp(self): self.root = tempfile.mkdtemp()
+    def tearDown(self): shutil.rmtree(self.root)
+    def make(self, name, paid=(55, 110), ms=(50, 50), results=({}, {}), deadlocks=(0, 0), suite="orders", trial=1, log=""):
+        """Two steps of 1 and 2 shoppers a second, 55 s measured each. deadlocks: how many the database counts in each step."""
+        d = os.path.join(self.root, name); os.makedirs(d); T0 = 1_800_000_000.0
+        json.dump({"engine": "x", "tier": "a", "mode": "knee", "trial": trial, "suite": suite, "ladder": [1, 2], "plateau_s": 60, "warmup_s": 10, "ramp_s": 5,
+                   "bench": CFG, "db_kind": "pg", "buckets": "checkout"}, open(os.path.join(d, "manifest.json"), "w"))
+        pt = lambda m, t, v, **tags: json.dumps({"type": "Point", "metric": m, "data": {"time": iso(t), "value": v, "tags": tags}})
+        lines = [pt("vus", T0, 1)]; orders = []; act = ["ts,active,idle_in_tx,lock_waiting,total,deadlocks"]; total = 3   # 3 from before the run
+        for i in (0, 1):
+            a = T0 + 10 + 60 * i + 5; n = 55 * (i + 1)
+            for k in range(n * 4):   # an order here is 3 writes and 1 read
+                lines.append(pt("lat", a + 54.9 * k / (n * 4), ms[i], svc="internal", outcome="ok", bucket="checkout", cls="c", rw="r" if k % 4 == 0 else "w"))
+            for r, c in {"placed": n, **results[i]}.items(): lines.append(pt("order_results", a + 20, c, result=r))
+            orders += [{"id": f"{i}-{k}", "created_at": a + 54.9 * k / max(paid[i], 1), "paid_at": a + 60} for k in range(paid[i])]
+            for s in range(0, 60):
+                if s == 30: total += deadlocks[i]
+                act.append(f"{a - 5 + s},1,0,0,5,{total}")
+        with gzip.open(os.path.join(d, "k6.json.gz"), "wt") as f: f.write("\n".join(lines))
+        open(os.path.join(d, "k6_exit"), "w").write("0"); open(os.path.join(d, "dbact.csv"), "w").write("\n".join(act)); open(os.path.join(d, "deadlocks.log"), "w").write(log)
+        json.dump(orders, open(os.path.join(d, "orders.json"), "w")); json.dump({"deliveries": [], "events": [], "intents": []}, open(os.path.join(d, "gateway_events.json"), "w"))
+        return d
+    def test_rates_and_held_step(self):
+        m = report.run(self.make("a")); w = [s["writes"] for s in m["stages"]]
+        self.assertTrue(m["valid"], m["invalid_reasons"]); self.assertEqual(m["knee_offered_rps"], 2)
+        self.assertEqual([x["orders_paid_rps"] for x in w], [1.0, 2.0]); self.assertEqual([x["write_rps"] for x in w], [3.0, 6.0]); self.assertEqual(w[0]["write_share_pct"], 75.0)
+    def test_fast_answers_but_orders_fall_behind(self):
+        m = report.run(self.make("a", paid=(55, 60)))
+        self.assertEqual(m["knee_offered_rps"], 1); self.assertFalse(m["stages"][1]["writes"]["orders_kept_up"])
+    def test_out_of_stock_is_not_saturation(self):
+        m = report.run(self.make("a", paid=(55, 90), results=({}, {"placed": 90, "no_stock": 20})))
+        self.assertEqual(m["knee_offered_rps"], 2)                              # the engine kept up: 90 paid and 20 refused for stock
+        self.assertFalse(m["valid"]); self.assertIn("stock ran out: 20 of", m["invalid_reasons"][0])   # but the data was wrong for this load
+    def test_deadlocks_are_placed_on_their_step(self):
+        m = report.run(self.make("a", deadlocks=(0, 4), log='ERROR:  deadlock detected\nCONTEXT:  while locking tuple (0,1) in relation "stock_item"\n'))
+        self.assertEqual([s["writes"]["deadlocks_db"] for s in m["stages"]], [0, 4]); self.assertEqual(m["deadlock_tables"], {"stock_item": 1})
+        self.assertEqual(m["knee_offered_rps"], 2)                              # retried in time, so no failure: a finding, not saturation
+    def test_an_unsampled_database_is_not_zero_deadlocks(self):
+        self.assertIsNone(report.deadlocks_between([{"ts": "1", "total": "5"}], 0, 9))
+    def test_report_adds_up_deadlocks_over_trials(self):
+        for t, dl in ((1, (0, 0)), (2, (0, 2))): report.run(self.make(f"r{t}", trial=t, deadlocks=dl, paid=(55, 110 if t == 1 else 20)))
+        out = os.path.join(self.root, "out"); T = report.aggregate(self.root, out); r = T["W"][0]
+        self.assertEqual((r["held"]["shoppers"], r["deadlocks_db"], r["deadlocks_from"], r["trials"]), (1, 2, 2, 2))
+        self.assertIn("orders fell behind at 2", r["why"])
+        md = open(os.path.join(out, "REPORT.md")).read(); self.assertIn("## Write-only load", md); self.assertNotIn("No valid load runs", md)
+    def test_ladder_climbs_past_the_probe_knee(self):
+        import drive
+        seen = []
+        def fake_sh(env, *a):
+            seen.append(env["LADDER"]); lad = [float(x) for x in env["LADDER"].split(",")]; d = os.path.join(drive.ROOT, "results", "_probes", env["RUN_ID"]); os.makedirs(d, exist_ok=True)
+            json.dump({"valid": True, "knee_offered_rps": max([x for x in lad if x <= 40], default=None)}, open(os.path.join(d, "metrics.json"), "w")); return 0
+        root, sh = drive.ROOT, drive.sh; drive.ROOT, drive.sh = self.root, fake_sh
+        try: lad = drive.write_ladder("x", "a", "knee", "orders")
+        finally: drive.ROOT, drive.sh = root, sh
+        self.assertEqual(len(seen), 2)                                          # the first ladder's top (16) was held, so it went on
+        self.assertEqual(lad, [24, 32, 40, 48, 64])
+
 if __name__ == "__main__": unittest.main()
 
 

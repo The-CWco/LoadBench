@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # End-to-end self-test on the fake engine. Proves the whole pipeline and that planted defects are caught.
-# ~12 minutes. Exits non-zero on any failed expectation.
+# ~17 minutes. Exits non-zero on any failed expectation.
 set -uo pipefail
 ROOT=$(cd "$(dirname "$0")/.." && pwd); OUT=${OUT:-/tmp/cwb-e2e-$$}; mkdir -p "$OUT"
 export TOPOLOGY=local IDLE_S=2 COOLDOWN_S=10 RESULTS=$OUT
@@ -44,6 +44,18 @@ expect "$D" "m['invariants']['duplicate_captures'] > 0" "planted double capture 
 
 FAKE_BUGS=leak BUCKETS=fuzz,checkout LADDER=20 PLATEAU_S=40 WARMUP_S=5 RUN_ID=e2e-leak bash "$ROOT/scripts/run.sh" _fake a knee 1 funnel >/dev/null 2>&1
 expect "$OUT/e2e-leak" "m['stages'][0]['by_cls']['fuzzer']['leak'] > 0" "planted 5xx/stack-trace leak on bad input is caught"
+
+# write-only load. The fake engine takes 50 writes a second (20 ms each, one after another): an order is about 8 writes, so 2
+# orders a second fit and 16 do not. Then carts that list shared products in random order, with and without sorted locks.
+FAKE_WRITE_MS=20 LADDER=2,16 PLATEAU_S=40 WARMUP_S=5 RUN_ID=e2e-orders bash "$ROOT/scripts/run.sh" _fake a knee 1 orders >/dev/null 2>&1
+D=$OUT/e2e-orders
+expect "$D" "m['valid'] and m['knee_offered_rps'] == 2" "write-only load finds the step an engine of known capacity holds"
+expect "$D" "40 <= m['stages'][1]['writes']['write_rps'] <= 52" "past it, writes a second level off at that capacity"
+FAKE_BUGS=deadlock LADDER=40 PLATEAU_S=25 WARMUP_S=0 RUN_ID=e2e-deadlock bash "$ROOT/scripts/run.sh" _fake a knee 1 orders >/dev/null 2>&1
+expect "$OUT/e2e-deadlock" "m['stages'][0]['writes']['deadlock_answers'] > 0 and m['stages'][0]['writes']['order_results'].get('failed', 0) > 0" "stock rows locked in cart order: deadlocks are caught"
+LADDER=40 PLATEAU_S=25 WARMUP_S=0 RUN_ID=e2e-sorted bash "$ROOT/scripts/run.sh" _fake a knee 1 orders >/dev/null 2>&1
+expect "$OUT/e2e-sorted" "m['valid'] and m['stages'][0]['writes']['deadlock_answers'] == 0 and m['stages'][0]['writes']['orders_paid_rps'] > 0" "the same carts with sorted locks: none"
+bash "$ROOT/tests/deadlock_counter.sh" || fail=1
 
 python3 "$ROOT/scripts/report.py" aggregate "$OUT" "$OUT/_report" >/dev/null && [ -s "$OUT/_report/REPORT.md" ] && echo "PASS aggregate report renders" || { echo "FAIL aggregate"; fail=1; }
 echo "results in $OUT"; exit $fail

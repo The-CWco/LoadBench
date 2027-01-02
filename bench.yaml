@@ -36,6 +36,16 @@ journey:                 # branching inside buckets (spec section 3)
   auth: { reuse: 0.80, fresh: 0.20, refresh: 0.3, logout: 0.05 }
   admin: { bulk_price: 0.3, bulk_stock: 0.3, order_list: 0.3, export: 0.1 }   # share of admin operations by kind
 zipf_s: 1.1
+# Write-only load (suites writes and orders; docs/METHODOLOGY.md). Rates are shoppers a second, not requests a second.
+writes:
+  cart_share: 0.8          # suite writes: 4 of 5 shoppers only build and edit a cart, 1 in 5 orders. Suite orders: all order
+  lines: [2, 5]            # different products in one cart, in random order
+  max_qty: 2
+  hot_products: 10         # the best sellers; overlapping carts are what makes checkouts collide
+  hot_share: 0.5           # share of cart lines drawn from them (one variant each); the rest follow zipf_s over the catalogue
+  coupon: 0.25
+  probe_ladder: { writes: [0.5, 1, 2, 4, 8, 16, 32], orders: [0.25, 0.5, 1, 2, 4, 8, 16] }   # extended while an engine holds the top
+  ladder_around_knee: [0.75, 1, 1.25, 1.5, 2]   # measured steps, as multiples of the probe's knee: on past saturation
 modes: [knee, defense-native, defense-edge]
 # Until a reviewed VM campaign passes every gate, reports carry a "harness validity check, not for publication" banner.
 races:
