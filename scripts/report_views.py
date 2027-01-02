@@ -87,6 +87,75 @@ def build(funnels, races, slos, min_n):
     return {"min_n": min_n, "engines": rows,
             "races": [race_row(m, cfg) for m, cfg in sorted(races, key=lambda x: (x[0]["engine"], x[0]["run"]))]}
 
+def write_row(key, ms, slo, min_n):
+    """One engine's write-only runs on one ladder. Held step: the highest every trial held, as in the other tables."""
+    suite, engine, tier, mode, ladder = key
+    knees = [m["knee_step"] for m in ms]; k = None if any(x is None for x in knees) else min(knees)
+    steps = []
+    for i, rate in enumerate(ladder):
+        ss = [m["stages"][i] for m in ms]; ws = [s["writes"] for s in ss]
+        why = list(dict.fromkeys(x for s in ss for x in missed(s, slo, min_n) + ([] if s["writes"]["orders_kept_up"] else ["orders fell behind"])))
+        dls = [w["deadlocks_db"] for w in ws if w["deadlocks_db"] is not None]
+        steps.append({"shoppers": rate, "held": all(s["passes_slo"] for s in ss), "why": why,
+                      **{f: med([w[f] for w in ws]) for f in ("orders_offered_rps", "orders_paid_rps", "write_rps", "write_share_pct")},
+                      **{q: med([s["aggregate"][q] for s in ss]) for q in ("p50", "p95", "p99", "true_fail_pct", "dropped_pct", "shed_pct", "unexpected_4xx_pct")},
+                      **{q + "_judged": all(s["aggregate"]["n"] >= min_n[q] for s in ss) for q in ("p95", "p99")},
+                      # deadlocks are added up over trials: one is a finding, and a median would hide it
+                      "deadlocks_db": sum(dls) if dls else None, "deadlock_answers": sum(w["deadlock_answers"] for w in ws),
+                      "orders_failed": sum(w["order_results"].get("failed", 0) for w in ws), "orders_refused": sum(w["order_results"].get("refused", 0) for w in ws),
+                      "no_stock": sum(w["order_results"].get("no_stock", 0) for w in ws), "orders": sum(sum(w["order_results"].values()) for w in ws),
+                      "cpu_ms": med([cpu_ms(s) for s in ss]), "mem_mb": med([mem_mb(s) for s in ss])})
+    top = k is not None and k == len(ladder) - 1
+    nxt = None if top else steps[0 if k is None else k + 1]
+    tables = {}
+    for m in ms:
+        for t, n in (m.get("deadlock_tables") or {}).items(): tables[t] = tables.get(t, 0) + n
+    broken = {r: max((m.get("invariants") or {}).get(r) or 0 for m in ms) for r in
+              ("oversold_units", "negative_stock_rows", "ledger_mismatch_rows", "coupon_overburns", "duplicate_orders_per_cart", "duplicate_captures", "orphan_reservations")}
+    first = next((s for s in steps if s["deadlocks_db"] or s["deadlock_answers"]), None)
+    return {"suite": suite, "engine": engine, "tier": tier, "mode": mode, "buckets": "all", "trials": len(ms), "ladder": list(ladder), "slo": slo, "steps": steps,
+            "held": steps[k] if k is not None else None, "lower_bound": top,
+            "why": "not reached" if top else (", ".join(nxt["why"]) or "not recorded") + f" at {nxt['shoppers']:g}",
+            "peak_orders_rps": max((s["orders_paid_rps"] or 0 for s in steps), default=None), "peak_write_rps": max((s["write_rps"] or 0 for s in steps), default=None),
+            "deadlocks_db": sum(s["deadlocks_db"] for s in steps if s["deadlocks_db"] is not None) if any(s["deadlocks_db"] is not None for s in steps) else None,
+            "deadlock_answers": sum(s["deadlock_answers"] for s in steps), "orders": sum(s["orders"] for s in steps),
+            "deadlocks_from": first["shoppers"] if first else None, "deadlock_tables": tables, "broken": {r: n for r, n in broken.items() if n}}
+
+def build_writes(groups, slos, min_n):
+    return [write_row(key, ms, slos[ms[0]["run"]], min_n) for key, ms in sorted(groups.items())]
+
+def writes_markdown(rows, cfg):
+    if not rows: return []
+    W = cfg.get("writes") or {}; L = ["## Write-only load", "",
+        f"No browsing and no logins: guests fill carts and order, at a rate that climbs until the engine no longer keeps up. Each cart holds {W['lines'][0]} to {W['lines'][1]} different "
+        f"products in random order, {100 * W['hot_share']:.0f}% of them from the {W['hot_products']} best sellers; shopper number n has the same cart on every engine.", ""]
+    title = {"orders": "### Orders only: every shopper places and pays an order",
+             "writes": f"### Carts and orders: {100 * W['cart_share']:.0f}% of shoppers only edit a cart, {100 - 100 * W['cart_share']:.0f}% order"}
+    for suite in ("orders", "writes"):
+        rs = [r for r in rows if r["suite"] == suite]
+        if not rs: continue
+        h = lambda r, f, nd: "none" if r["held"] is None else ("≥ " if r["lower_bound"] else "") + num(r["held"][f], nd)
+        L += [title[suite], ""]
+        table(L, ["Engine (tier)", "Held shoppers/s", "Held orders/s", "Held write requests/s", "p95 ms there", "p99 ms there", "Limit reached because", "Most orders/s at any step", "Most write requests/s", "Peak memory MB", "Trials"],
+              [[name(r), h(r, "shoppers", 2), h(r, "orders_paid_rps", 2), h(r, "write_rps", 1), pctl(r["held"] or {}, "p95"), pctl(r["held"] or {}, "p99"), r["why"],
+                num(r["peak_orders_rps"], 2), num(r["peak_write_rps"], 1), num(med([max((s["mem_mb"] or 0) for s in r["steps"])])), r["trials"]] for r in rs])
+        L += ["Deadlocks and broken rules in the same runs, all steps and trials together:", ""]
+        table(L, ["Engine (tier)", "Deadlocks in the database", "Per 1,000 orders tried", "From shoppers/s", "Answers to shoppers naming a deadlock", "Tables named in the database's log", "Orders refused: no stock", "Rules broken"],
+              [[name(r), num(r["deadlocks_db"]), num(1000 * r["deadlocks_db"] / r["orders"], 2) if r["deadlocks_db"] is not None and r["orders"] else "—",
+                "never" if r["deadlocks_from"] is None else f"{r['deadlocks_from']:g}", r["deadlock_answers"], esc(", ".join(list(r["deadlock_tables"])[:3])) or "—",
+                sum(s["no_stock"] for s in r["steps"]), esc(", ".join(f"{k.replace('_', ' ')}: {n}" for k, n in r["broken"].items())) or "none"] for r in rs])
+        L += ["<details><summary>Every step</summary>", ""]
+        table(L, ["Engine (tier)", "Shoppers/s", "Orders/s wanted", "Orders/s paid", "Write requests/s", "Writes among requests %", "p50", "p95", "p99", "Failed %", "Dropped %", "Shed %", "Unexpected 4xx %", "Orders failed", "Orders refused", "Deadlocks (database)", "CPU ms / request", "Held"],
+              [[name(r), f"{s['shoppers']:g}", num(s["orders_offered_rps"], 2), num(s["orders_paid_rps"], 2), num(s["write_rps"], 1), num(s["write_share_pct"], 0), num(s["p50"]), pctl(s, "p95"), pctl(s, "p99"),
+                num(s["true_fail_pct"], 1), num(s["dropped_pct"], 1), num(s["shed_pct"], 1), num(s["unexpected_4xx_pct"], 1), s["orders_failed"], s["orders_refused"], num(s["deadlocks_db"]), num(s["cpu_ms"], 1),
+                "yes" if s["held"] else "no: " + ", ".join(s["why"])] for r in rs for s in r["steps"]])
+        L += ["</details>", ""]
+    L += [f"**Held**: the highest rate where this and every lower step met the limits ({limits(rows[0]['slo'])}) and at most 5% of the wanted orders went unpaid. \\* too few requests to judge. "
+          "**≥**: the top step was held, so the limit lies higher. Orders/s compares engines directly; write requests/s does not, because engines split the same order into a different number of requests. "
+          "A deadlock the engine retried shows only in the database's count. No deadlocks means none happened in this load; it is consistent with ordered locking but does not prove it. "
+          "An order refused for stock counts neither as saturation nor as a deadlock. Payment webhooks come on top of the write requests counted here. Admin batches are not part of this load.", ""]
+    return L
+
 def num(v, nd=0):
     return "—" if v is None else f"{v:.{nd}f}"
 

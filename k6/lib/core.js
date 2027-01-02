@@ -28,6 +28,11 @@ export const ordersPaid = new Counter('orders_paid');
 // requests one journey made (one point per iteration, tag bucket): the report's mix gate needs their spread, not only
 // their mean, because a bucket whose journeys vary in size (admin: 1 or 100 requests) is noisier than its mean suggests
 export const journeyRequests = new Trend('journey_requests');
+// A failed answer whose body names a database deadlock: the shopper saw it (deadlocks the engine retried show only in the
+// database's own counter, dbsample.sh). tags: bucket, cls
+export const deadlockAnswers = new Counter('deadlock_answers');
+const DEADLOCK = /deadlock|\b40P01\b/i;
+const NO_STOCK = /out.of.stock|insufficient.?stock|insufficient.?inventory|not enough (stock|inventory|items)|no longer available/i;
 let _jn = 0, _jop = null;
 // a journey with kinds of very different size (admin: a 1-request order list or a 20-request batch) names its kind, so
 // calibration can weigh each kind's size by how often it is chosen instead of by the few journeys one probe completes
@@ -46,6 +51,13 @@ export function outsideJourney(bucket, fn) {
 export function journey(bucket, fn) { return (...a) => { _jn = 0; _jop = null; _jb = bucket; try { return fn(...a); } finally { journeyRequests.add(_jn, _jop ? { bucket, op: _jop } : { bucket }); } }; }
 
 const LEAK = /Traceback \(most recent call last\)|\bat [\w.<>]+ \(?\/[^)]+\.(?:js|ts):\d+|SQLSTATE|syntax error at or near|PHP (?:Fatal|Warning|Notice)|Stack trace:|django\.db\.|QueryFailedError|psycopg/;
+
+// Pure: does this request ask the engine to change something? Every GraphQL call is a POST, so its document decides.
+export function isWrite(method, body) {
+  if (method === 'GET' || method === 'HEAD') return false;
+  const q = body && typeof body === 'object' ? body.query : null;
+  return typeof q === 'string' ? /^\s*mutation\b/.test(q) : true;
+}
 
 // Pure: decide the outcome of one response. Exported for unit tests.
 export function classify({ status, errorCode, headers = {}, body = '' }, { bucket, expect = [], bodyError = null }) {
@@ -101,9 +113,11 @@ export function call(method, url, body, opts = {}) {
   // tell it from a malformed request or a lost session, which must stay an error (races.js counts it as never raced).
   if (opts.refusal && outcome !== 'shed' && ((res.status >= 400 && res.status < 500) || (be && res.status < 400)))
     { const v = opts.refusal(res, json, be); outcome = v === 'engine' ? 'fail' : v ? 'rejected' : 'fail_4xx'; refused = v === true; }   // 'engine': the engine failed (a GraphQL internal error on a 200)
-  const t = { bucket, cls, svc, outcome };
+  const t = { bucket, cls, svc, outcome, rw: isWrite(method, body) ? 'w' : 'r' };
+  const text = outcome === 'ok' ? '' : String(res.body || '');
+  if (text && DEADLOCK.test(text)) deadlockAnswers.add(1, { bucket, cls });
   outcomes.add(1, t); _jn += 1;
-  if (_trail && svc === 'internal') _trail.push({ cls, status: res.status, outcome, refused, path: __ENV.DEBUG ? `${method} ${url.split('?')[0]}` : undefined, body: __ENV.DEBUG ? String(res.body).slice(0, 300) : undefined });
+  if (_trail && svc === 'internal') _trail.push({ cls, status: res.status, outcome, refused, noStock: NO_STOCK.test(text), path: __ENV.DEBUG ? `${method} ${url.split('?')[0]}` : undefined, body: __ENV.DEBUG ? String(res.body).slice(0, 300) : undefined });
   latency.add(res.timings.duration, t);
   if (outcome !== 'ok' && __ENV.DEBUG) console.warn(`[${outcome}] ${cls} ${method} ${url} -> ${res.status} ${String(res.body).slice(0, 300)}`);
   return { res, json, outcome, ok: outcome === 'ok', bodyError: be };
@@ -112,6 +126,8 @@ export function call(method, url, body, opts = {}) {
 // --- samplers (deterministic per VU+iteration when SEED set) ---
 let _s = (Number(__ENV.SEED || 42) ^ ((__VU || 0) * 2654435761)) >>> 0;
 export function rnd() { _s = (_s + 0x6d2b79f5) >>> 0; let t = _s; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }
+// restart the sampler: a journey seeded by its own number draws the same choices on every engine, whichever VU runs it
+export function reseed(...parts) { let h = 2166136261; for (const p of parts) { h = Math.imul(h ^ Number(p), 16777619); h ^= h >>> 15; } _s = h >>> 0; }
 export function pick(a) { return a[Math.floor(rnd() * a.length)]; }
 export function chance(p) { return rnd() < p; }
 export function zipfSampler(n, s) {

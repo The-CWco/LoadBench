@@ -185,3 +185,27 @@ the fuzz leak count, or the test fails.
   treated as before. WooCommerce at 2 vCPU / 4 GB is the case that needed this: in the 60 s calibration probes, with a
   cold object cache, its category and search requests take about 1.2 s with no queueing. In the measured trials (120 s
   warmup, 300 s steps) their median is about 0.2 s and steps do meet the SLO, so this fallback only affects its sizing.
+
+## Write-only load (Jan 2, 2027)
+
+Question: how many orders and writes a second does an engine take before it slows down or fails, and do checkouts that
+share products deadlock? `make writes ENGINES=... TIER=c TRIALS=1` prepares each engine, finds roughly where it stops
+keeping up (60 s steps, doubling), then measures 300 s steps from 0.75 to 2 times that rate, on past saturation.
+
+- **Two suites.** `orders`: every shopper fills a cart and pays. `writes`: 4 of 5 shoppers only build and edit a cart, 1 in 5
+  orders. `SUITES=orders` runs one. Settings are under `writes:` in `bench.yaml`. Guests only: no logins, browsing or cart
+  reads; admin batches are left out, because the same batch is 1 request on one engine and 100 on another.
+- **The rate is shoppers a second**, the same shoppers doing the same things on every engine, so nothing is calibrated. Orders
+  a second compares engines; write requests a second does not. Some engines need a read inside an order (Cartwright's and
+  WooCommerce's new cart is a GET, a delivery price is a GET on some): the report gives the share of requests that write.
+- **Carts that collide.** 2 to 5 different products per cart, half of the lines from ten best sellers, in random order. Best
+  sellers are drawn more often and would come first, so lines are shuffled after the draw; otherwise most carts would list
+  the hot rows in one order and hide unsorted locking. Shopper number n has the same cart, address and coupon on every engine.
+- **One address per shopper**, so a limiter that counts per address (EverShop's cannot be switched off) sees separate shoppers.
+- **Held** means the SLO of every other run, and at most 5 % of the wanted orders unpaid (counted in the engine's database).
+- **Deadlocks** are their own result. The database's counter is sampled every second, so they land on the load step where they
+  happen, retried ones included; failed answers that name a deadlock are counted beside it, and the tables come from the
+  database's log (PostgreSQL logs every deadlock, MySQL keeps the latest). `tests/deadlock_counter.sh` plants one in each
+  database. None counted is consistent with ordered locking, not proof of it: a single lock around checkout shows none either.
+- **Out of stock** is counted apart from failures and from saturation. Every variant starts with 100,000 units; a run where
+  more than 1 % of orders are refused for stock is invalid.

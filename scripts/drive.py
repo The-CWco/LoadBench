@@ -4,6 +4,7 @@
   drive.py probe ENGINE --tier a --mode knee      -> short ladder, writes engines/ENGINE/probe-<tier>-<mode>.json with the knee guess
   drive.py run   --engines ... --tier a --mode knee [--trials 3]   -> the whole benchmark, no hand steps:
                  prepare (dataset, image, seed, contract) -> probe -> calibrate -> calibrated probe -> trials -> races -> report
+  drive.py writes --engines ... --tier c [--trials 3] [--suites orders,writes]   -> write-only load: prepare -> probe -> trials -> report
 Order: trial t visits engines forward on odd t and backward on even t (ABBA), so each engine's mean position is the same."""
 import argparse, json, os, subprocess, sys, yaml
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
@@ -85,6 +86,31 @@ def calibrated_ladder(e, tier, mode):
               open(os.path.join(ROOT, "engines", e, f"probe-{tier}-{mode}.json"), "w"), indent=1)
     return ladder
 
+def write_ladder(e, tier, mode, suite):
+    """Finds roughly where an engine stops holding the write-only load (short doubling steps), then places the measured
+    steps from below that point to well past it. No calibration: the load is counted in shoppers, not requests."""
+    W, P = CFG["writes"], CFG["protocol"]; lad = W["probe_ladder"][suite]
+    for i in range(3):
+        rid = f"probe-{e}-{tier}-{mode}-{suite}" + (f"-r{i}" if i else "")
+        sh({"LADDER": ",".join(map(str, lad)), "PLATEAU_S": str(P["probe_plateau_s"]), "WARMUP_S": "30", "RUN_ID": rid,
+            "RESULTS": os.path.join(ROOT, "results", "_probes")}, "bash", "scripts/run.sh", e, tier, mode, "0", suite)
+        d = os.path.join(ROOT, "results", "_probes", rid); m = json.load(open(os.path.join(d, "metrics.json")))
+        if not m.get("valid"): sys.exit(f"{suite} probe for {e} is invalid: {m.get('invalid_reasons')} ({d})")
+        k = m.get("answering_knee_rps") if m.get("slo_unreachable") else m.get("knee_offered_rps")
+        if k != lad[-1]: break
+        lad = [k * f for f in (1, 2, 4, 8)]
+    k = k or lad[0] / 2
+    return [round(k * f, 3) for f in W["ladder_around_knee"]]
+
+def writes(es, tier, mode, trials, suites):
+    for e in es:
+        if sh({}, "bash", "scripts/prepare.sh", e, tier, mode): sys.exit(f"prepare failed for {e}")
+    lad = {(e, s): write_ladder(e, tier, mode, s) for e in es for s in suites}
+    for s in suites:
+        for e, t in order(es, trials):
+            sh({"LADDER": ",".join(map(str, lad[e, s]))}, "bash", "scripts/run.sh", e, tier, mode, str(t), s)
+    sh({}, "python3", "scripts/report.py", "aggregate", "results", "report")
+
 def dataset_path():
     sc = str(os.environ.get("SCALE") or CFG["dataset"]["scale"])
     name = "canonical.json" if float(sc) == 1.0 else f"canonical-s{sc}.json"
@@ -94,6 +120,7 @@ def main():
     os.environ["DATASET"] = dataset_path()   # prepare.sh generates it if missing; every run uses the same frozen file
     a = argparse.ArgumentParser(); a.add_argument("cmd"); a.add_argument("engine", nargs="?")
     a.add_argument("--engines", default=""); a.add_argument("--tier", default="a"); a.add_argument("--mode", default="knee")
+    a.add_argument("--suites", default="orders,writes")
     a.add_argument("--trials", type=int, default=CFG["protocol"]["trials"]); o = a.parse_args()
     es = [x for x in o.engines.split(",") if x]
     if o.cmd == "plan":
@@ -107,6 +134,7 @@ def main():
         for e in es:
             sh({"LADDER": "1", "PLATEAU_S": os.environ.get("PLATEAU_S", str(P["plateau_s"]))}, "bash", "scripts/run.sh", e, o.tier, o.mode, "1", "admin_fixed")
         sh({}, "python3", "scripts/report.py", "aggregate", "results", "report")
+    elif o.cmd == "writes": writes(es, o.tier, o.mode, o.trials, [s for s in o.suites.split(",") if s])
     elif o.cmd == "run":
         import time; started = time.time(); lad = {}
         for e in es:
